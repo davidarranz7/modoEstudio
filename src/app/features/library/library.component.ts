@@ -1,3 +1,5 @@
+import { DwcsSolutionComponent } from '../../shared/dwcs-solution.component';
+import { QuestionReportComponent } from '../../shared/question-report.component';
 import { QuestionSourceComponent } from '../../shared/question-source.component';
 import { ImageViewerComponent } from '../../shared/image-viewer.component';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
@@ -15,7 +17,7 @@ import { selectQuestions } from '../../core/question-selection';
 @Component({
  selector: 'app-library',
  standalone: true,
- imports: [ImageViewerComponent,QuestionSourceComponent,IconComponent, HeaderComponent],
+ imports: [DwcsSolutionComponent,ImageViewerComponent,QuestionSourceComponent,QuestionReportComponent,IconComponent, HeaderComponent],
  templateUrl: './library.component.html',
  changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -94,22 +96,6 @@ export class LibraryComponent {
  isMarked(id: string): boolean {
   const report = this.study.reports()[id];
   return !!(report?.reasons?.length || report?.comment);
- }
- toggleMark(id: string): void {
-  if (this.isMarked(id)) {
-   this.study.clearReport(id);
-   this.feedback.set('Marca retirada.');
-  } else {
-   this.study.reportQuestion(id, ['otro'], '');
-   this.feedback.set('Pregunta marcada. Puedes añadir una nota si quieres.');
-  }
- }
- saveNote(id: string, text: string): void {
-  const old = this.study.reports()[id];
-  if (!old?.reasons?.length) return;
-  if ((old.comment ?? '') === text.trim()) return;
-  this.study.reportQuestion(id, old.reasons, text);
-  this.feedback.set('Observación guardada en este dispositivo.');
  }
  toggleAnswer(id: string): void { this.expanded.update(v => v === id ? null : id); }
  isCorrect(q: Question, index: number): boolean { return q.correct.includes(index); }

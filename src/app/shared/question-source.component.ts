@@ -8,7 +8,7 @@ import { findSubject, themeName } from '../core/subjects';
   <span>{{subjectName()}} · UD{{question.unit}} — {{unitName()}}</span>
   <span>{{question.section || question.activity}}</span>
   @if(question.reference){<small>Fuente: {{question.reference}}</small>}
-  @if(question.subjectId==='dwcs' && question.sourcePage){<a [href]="'/apuntes/dwcs-ud'+question.unit+'.pdf#page='+question.sourcePage" target="_blank" rel="noopener">Consultar este apartado en la guía PDF · pág. {{question.sourcePage}}</a>}
+  @if(question.sourcePage){<a [href]="'/apuntes/'+question.subjectId+'-ud'+question.unit+'.pdf#page='+question.sourcePage" target="_blank" rel="noopener">Consultar este apartado en el PDF · pág. {{question.sourcePage}}</a>}
   @if(question.referenceUrl){<a [href]="question.referenceUrl" target="_blank" rel="noopener">Consultar recurso original citado</a>}
   @if(question.reference?.startsWith('PDF de Juan Pavón')){<a href="/apuntes/dwcs-ud1-original-protocolos.pdf" target="_blank" rel="noopener">Abrir PDF original de clase</a>}
  </aside>

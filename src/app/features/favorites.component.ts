@@ -1,0 +1,6 @@
+import {Component,computed,inject} from '@angular/core';
+import {Router} from '@angular/router';
+import {StudyService} from '../core/study.service';
+import {HeaderComponent} from '../shared/header.component';
+@Component({standalone:true,imports:[HeaderComponent],template:`<app-header title="Favoritas" back="/inicio"/><main class="page with-header"><h2>Preguntas guardadas</h2>@if(cards().length){<button class="primary-button wide" (click)="practice()">Practicar favoritas</button>@for(q of cards();track q.id){<div class="exam-review-item"><p>{{q.subjectId==='dwcs'?'DWCS':'Despregamento'}} · UD{{q.unit}}</p><strong>{{q.prompt}}</strong><button class="text-button" (click)="study.toggleStar(q.id)">★ Quitar de favoritas</button></div>}}@else{<p>Guarda preguntas con la estrella mientras estudias.</p>}</main>`})
+export class FavoritesComponent {readonly study=inject(StudyService);readonly router=inject(Router);readonly cards=computed(()=>this.study.questions().filter(q=>this.study.record(q.id).starred));practice(){if(this.study.hasActiveExam()&&!window.confirm('¿Descartar el examen en curso?'))return;if(this.study.hasActiveExam())this.study.discardActiveExam();if(this.study.startFavorites())void this.router.navigateByUrl('/estudiar');}}

@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-export type IconName = 'home'|'layers'|'chart'|'settings'|'chevron'|'arrow'|'play'|'pause'|'lock'|'check'|'code'|'git'|'moon'|'sun'|'refresh'|'trash'|'close'|'copy'|'download';
+export type IconName = 'star'|'home'|'layers'|'chart'|'settings'|'chevron'|'arrow'|'play'|'pause'|'lock'|'check'|'code'|'git'|'moon'|'sun'|'refresh'|'trash'|'close'|'copy'|'download';
 @Component({selector:'app-icon',standalone:true,changeDetection:ChangeDetectionStrategy.OnPush,
   template:`<svg [attr.width]="size" [attr.height]="size" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   @switch(name){
+    @case('star'){<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/>}
     @case('home'){<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>}
     @case('layers'){<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>}
     @case('chart'){<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>}

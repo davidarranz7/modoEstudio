@@ -1,48 +1,32 @@
-import { ChangeDetectionStrategy, Component, Input, computed, inject, signal } from '@angular/core';
-import { QuestionReport, ReportReason, StudyService } from '../core/study.service';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, signal, viewChild } from '@angular/core';
+import { StudyService } from '../core/study.service';
+import { reportReasonText } from '../core/report-export';
 
 @Component({
  selector:'app-question-report',standalone:true,changeDetection:ChangeDetectionStrategy.OnPush,
  template:`<div class="question-report">
-   <div class="feedback-line">
-     <button type="button" class="question-report-trigger" [class.has-report]="hasReport()" (click)="openEditor()">{{hasReport()?'⚑ Problema reportado · editar':'⚑ Reportar problema'}}</button>
-     <button class="question-report-trigger" type="button" (click)="study.toggleUseful(questionId)" [attr.aria-pressed]="!!isUseful()">{{isUseful()?'♥ Útil':'♡ Útil'}}</button>
-   </div>
-   @if(open()){
-    <section class="question-report-editor"><strong>¿Qué falla? Puedes marcar varios motivos</strong>
-     <div class="report-reasons">
-      @for(item of reasons;track item.id){
-       <label><input type="checkbox" [checked]="selected().includes(item.id)" (change)="toggle(item.id,$any($event.target).checked)"> {{item.label}}</label>
-      }
-     </div>
-     <label>Observación (opcional)<textarea rows="3" maxlength="2000" [value]="comment()" (input)="comment.set($any($event.target).value)" placeholder="Explica en qué parte está el error..."></textarea></label>
-     <div class="question-report-actions"><button type="button" class="question-report-save" [disabled]="!selected().length" (click)="save()">Guardar aviso</button><button type="button" (click)="open.set(false)">Cancelar</button>@if(hasReport()){<button type="button" class="question-report-remove" (click)="remove()">Quitar aviso</button>}</div>
-     <p>Tu reporte queda guardado en este dispositivo. Exporte los reportes desde el banco para revisarlos o corregirlos.</p>
+   <div class="feedback-line"><button type="button" class="question-report-trigger" [class.has-report]="hasReport()" (click)="openEditor()">{{hasReport()?'⚑ Problema reportado · editar':'⚑ Reportar problema'}}</button></div>
+   <dialog #reportDialog class="report-dialog" aria-label="Reportar pregunta" (click)="backdrop($event)">
+    <section class="question-report-editor">
+     <div class="report-dialog-title"><h2>Reportar pregunta</h2><button type="button" class="icon-button" aria-label="Cerrar" (click)="close()">×</button></div>
+     <label>Motivo<textarea rows="4" maxlength="2000" [value]="comment()" (input)="comment.set($any($event.target).value)" placeholder="Explica qué debería corregirse…"></textarea></label>
+     <div class="question-report-actions"><button type="button" class="question-report-save" [disabled]="!comment().trim()" (click)="save()">Guardar reporte</button><button type="button" (click)="close()">Cancelar</button>@if(hasReport()){<button type="button" class="question-report-remove" (click)="remove()">Quitar reporte</button>}</div>
     </section>
-   }
+   </dialog>
  </div>`
 })
 export class QuestionReportComponent {
- @Input({required:true}) questionId='';
+ readonly questionId=input.required<string>();
+ private readonly dialog=viewChild<ElementRef<HTMLDialogElement>>('reportDialog');
  readonly study=inject(StudyService);
- readonly open=signal(false);
- readonly selected=signal<ReportReason[]>([]);
  readonly comment=signal('');
- readonly existing=computed<QuestionReport | undefined>(()=>this.study.reports()[this.questionId]);
- readonly hasReport=computed(()=>!!this.existing()?.reasons.length);
- readonly isUseful=computed(()=>!!this.existing()?.useful);
- readonly reasons:{id:ReportReason;label:string}[]=[
- {id:'enunciado',label:'Enunciado ambiguo'}, {id:'contexto',label:'Falta contexto'},
- {id:'respuesta',label:'Solución incorrecta'}, {id:'respuesta-incompleta',label:'Respuesta incompleta'},
- {id:'referencia',label:'Referencia académica incorrecta'},
- {id:'codigo',label:'Código no corresponde'}, {id:'salida-falta',label:'Falta salida del código'},
- {id:'salida-incorrecta',label:'Salida de código incorrecta'}, {id:'imagen',label:'Imagen equivocada'},
- {id:'opciones',label:'Opciones de test incorrectas'}, {id:'pista',label:'Pista revela la respuesta'},
- {id:'duplicada',label:'Pregunta repetida'}, {id:'fuera-temario',label:'Fuera del temario'},
- {id:'dificultad',label:'Dificultad inadecuada'}, {id:'redaccion',label:'Redacción deficiente'}, {id:'otro',label:'Otro'}
- ];
- openEditor():void {const old=this.existing();this.selected.set(old?.reasons??(old?.reason?[old.reason]:[]));this.comment.set(old?.comment??'');this.open.update(v=>!v);}
- toggle(id:ReportReason,on:boolean):void {this.selected.update(v=>on?[...new Set([...v,id])]:v.filter(r=>r!==id));}
- save():void {this.study.reportQuestion(this.questionId,this.selected(),this.comment());this.open.set(false);}
- remove():void {this.study.clearReport(this.questionId);this.open.set(false);}
+ readonly existing=computed(()=>this.study.reports()[this.questionId()]);
+ readonly hasReport=computed(()=>!!(this.existing()?.reasons.length||this.existing()?.comment));
+ private editingId='';
+ constructor(){effect(()=>{this.questionId();const dialog=this.dialog()?.nativeElement;if(dialog?.open)dialog.close();this.editingId='';this.comment.set('');});}
+ openEditor():void {this.editingId=this.questionId();this.comment.set(reportReasonText(this.existing()));this.dialog()?.nativeElement.showModal();}
+ close():void {this.dialog()?.nativeElement.close();this.editingId='';}
+ backdrop(event:MouseEvent):void {if(event.target===this.dialog()?.nativeElement)this.close();}
+ save():void {if(this.editingId===this.questionId()&&this.comment().trim())this.study.reportQuestion(this.editingId,['otro'],this.comment());this.close();}
+ remove():void {if(this.editingId===this.questionId())this.study.clearReport(this.editingId);this.close();}
 }

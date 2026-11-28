@@ -11,18 +11,18 @@
   },
   {
     "path": "public/apuntes/dwcs-ud1.pdf",
-    "bytes": 1858525,
-    "sha256": "04d33f88dc99adc8bd13177257ccebb33565d71907eeba61e5b511097d58fb89"
+    "bytes": 1141023,
+    "sha256": "27af5bcf90d7920450cb7a9e1074fb30c06967ba397b435cf28bd45470472e6a"
   },
   {
     "path": "public/apuntes/dwcs-ud2.pdf",
-    "bytes": 1123007,
-    "sha256": "56698845d44c7a44d440af59577d7a050e16ae8ea15524a521cbe1b597e7500f"
+    "bytes": 1687951,
+    "sha256": "23b2dc53faf68e1b9fdfb112c56ba35a15287e63ede2a8d8bf834dba1fa3b0f1"
   },
   {
     "path": "public/apuntes/dwcs-ud3.pdf",
-    "bytes": 1795898,
-    "sha256": "d635c32b60f3f07c58ba509f975c5720a2e3d2c8665b1d23920bde2005deb031"
+    "bytes": 1248141,
+    "sha256": "2cba35fbf2f49afe1890b458a292a41ecd4166f1a2aa718375623f292abdd225"
   },
   {
     "path": "public/descargas/material-php-estudio.zip",

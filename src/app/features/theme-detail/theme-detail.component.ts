@@ -1,3 +1,4 @@
+import { LauncherService } from '../../core/launcher.service';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { QuestionKind } from '../../core/questions';
@@ -9,6 +10,8 @@ import { IconComponent, IconName } from '../../shared/icon.component';
 @Component({selector:'app-theme-detail',standalone:true,imports:[HeaderComponent,IconComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./theme-detail.component.html'})
 export class ThemeDetailComponent {
   readonly router = inject(Router);
+  readonly launcher = inject(LauncherService);
+  configure():void {this.launcher.open(this.subjectId,this.unit); }
   readonly route = inject(ActivatedRoute);
   readonly study = inject(StudyService);
   readonly subjectId = this.route.snapshot.paramMap.get('subjectId') ?? '';

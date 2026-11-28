@@ -2,656 +2,199 @@ import type { Question } from '../core/questions';
 
 export const DESPREGAMENTO_QUESTIONS: Question[] = [
   {
-    "id": "DEP-U1-001",
+    "id": "DES-R19-U1-001",
     "subjectId": "despregamento",
     "unit": 1,
-    "kind": "single",
+    "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Un portal tiene una interfaz Angular, una API Java y una base de datos PostgreSQL. ¿Qué asignación a las tres capas es correcta?",
-    "solution": "La capa de presentación muestra la interfaz, la de negocio procesa las reglas y la de datos persiste información.",
-    "options": [
-      "Presentación: PostgreSQL; lógica: Angular; datos: Java",
-      "Presentación: Java; lógica: PostgreSQL; datos: Angular",
-      "Presentación: Angular; lógica: API Java; datos: PostgreSQL",
-      "Presentación: Angular; lógica: PostgreSQL; datos: Java"
-    ],
-    "correct": [
-      2
-    ],
+    "prompt": "¿Qué responsabilidades tienen el cliente y el servidor en una arquitectura web cliente-servidor?",
+    "solution": "Cliente: inicia la comunicación enviando una petición HTTP o HTTPS.\n\nServidor: recibe la petición, la procesa y devuelve una respuesta.\n\nEjemplo: el navegador pide un documento HTML y el servidor lo entrega. Los dos componentes tienen responsabilidades distintas.",
+    "options": [],
+    "correct": [],
     "code": "",
     "check": "",
-    "section": "1. Arquitecturas web"
+    "section": "1. Arquitecturas web — Cliente-servidor",
+    "reference": "PDF original UD1, pág. 1",
+    "sourcePage": 1,
+    "conceptGroup": "U1-cliente"
   },
   {
-    "id": "DEP-U1-002",
+    "id": "DES-R19-U1-002",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "En una web dinámica convencional desarrollada con PHP, ¿qué sucede habitualmente cuando el navegador solicita una página?",
-    "solution": "En el modelo dinámico convencional, la respuesta HTML se produce en el servidor.",
+    "prompt": "Al abrir una página web, ¿qué secuencia representa correctamente el modelo cliente-servidor?",
+    "solution": "La comunicación comienza con la petición del cliente. El servidor la procesa y devuelve una respuesta. La separación de responsabilidades no exige que el cliente tenga acceso directo a la base de datos.",
     "options": [
-      "El servidor solo envía CSS y nunca HTML.",
-      "El servidor ejecuta la lógica y genera HTML para la respuesta.",
-      "Se actualiza siempre la interfaz sin solicitar nuevos documentos.",
-      "El navegador ejecuta PHP directamente."
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-003",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué describe mejor una SPA después de la carga inicial?",
-    "solution": "Una SPA mantiene cargado el documento y modifica la interfaz en el navegador mediante JavaScript.",
-    "options": [
-      "JavaScript actualiza la interfaz y puede solicitar datos a una API sin recargar toda la página.",
-      "Un Service Worker genera siempre el HTML en el servidor.",
-      "Cada clic exige descargar un nuevo documento HTML completo.",
-      "La base de datos actualiza directamente el DOM."
+      "El cliente solicita un recurso; el servidor procesa la petición y responde al cliente.",
+      "El servidor envía una respuesta HTTP antes de recibir la petición correspondiente.",
+      "El servidor solicita un recurso al navegador, que genera la respuesta HTTP.",
+      "El cliente escribe directamente en la base de datos y el servidor se limita a mostrar la interfaz."
     ],
     "correct": [
       0
     ],
     "code": "",
     "check": "",
-    "section": "1. Arquitecturas web"
+    "section": "1. Arquitecturas web — Cliente-servidor",
+    "reference": "PDF original UD1, pág. 1",
+    "sourcePage": 1,
+    "conceptGroup": "U1-cliente"
   },
   {
-    "id": "DEP-U1-004",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Una página recibe HTML ya generado desde el servidor y después se vuelve interactiva en el navegador. ¿Qué técnica se reconoce principalmente?",
-    "solution": "SSR describe dónde se genera inicialmente el HTML; puede coexistir con JavaScript y otras estrategias.",
-    "options": [
-      "NFS: compartición de archivos.",
-      "SSR: renderizado inicial en el servidor.",
-      "Docker: creación de imágenes.",
-      "SPA: necesariamente todos los elementos se crean solo en el cliente."
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-005",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Cuál de estos elementos permite describir cómo se instalará una PWA (nombre, iconos y modo de apertura)?",
-    "solution": "El manifiesto proporciona metadatos para la instalación de la aplicación web.",
-    "options": [
-      "Archivo ports.conf",
-      "Web App Manifest",
-      "Dockerfile",
-      "Cookie de sesión"
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-006",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Dónde se ejecuta normalmente un Service Worker de una PWA?",
-    "solution": "Un Service Worker no es el servidor web; es un script gestionado por el navegador.",
-    "options": [
-      "En el hipervisor de VirtualBox.",
-      "En el entorno del navegador, separado del código principal de la página.",
-      "En la base de datos del servidor.",
-      "Exclusivamente en un proceso Apache en el backend."
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-007",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Una tienda divide usuarios, inventario y pedidos en servicios independientes comunicados por API. ¿Qué arquitectura describe?",
-    "solution": "Los microservicios separan dominios funcionales e interactúan mediante interfaces como APIs REST.",
-    "options": [
-      "Microservicios",
-      "Servidor web estático",
-      "Monolito de una sola capa",
-      "PWA sin backend"
-    ],
-    "correct": [
-      0
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-008",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué modificación del DOM es típica en una SPA?",
-    "solution": "La actualización dinámica del DOM en el navegador evita recargas completas frecuentes.",
-    "options": [
-      "El servidor cambia físicamente el monitor.",
-      "JavaScript cambia partes del contenido visible después de recibir datos.",
-      "El navegador reinicia siempre el sistema operativo.",
-      "La base de datos reescribe el fichero HTML local."
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-009",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Se quiere mejorar la indexación por buscadores y servir HTML inicial al cliente. ¿Qué técnica del temario encaja mejor?",
-    "solution": "SSR permite generar HTML inicial en el servidor, aunque no garantiza por sí solo el SEO.",
-    "options": [
-      "Contenedores exclusivamente",
-      "NAT",
-      "PWA sin caché",
-      "SSR"
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-010",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Cuál es la principal diferencia conceptual entre SPA y PWA?",
-    "solution": "Una aplicación puede ser simultáneamente SPA y PWA.",
-    "options": [
-      "PWA exige siempre microservicios.",
-      "SPA describe cómo se actualiza la interfaz; PWA describe capacidades web instalables y de funcionamiento mejorado.",
-      "SPA se ejecuta siempre en el backend.",
-      "SPA y PWA son nombres diferentes para la misma arquitectura."
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-011",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Marca las afirmaciones correctas sobre las tres capas.",
-    "solution": "El temario distingue presentación, lógica y datos como responsabilidades diferentes.",
-    "options": [
-      "La presentación puede utilizar Angular.",
-      "La capa de presentación es siempre una base de datos.",
-      "La lógica de negocio debe ejecutarse obligatoriamente en el navegador.",
-      "La capa de datos permite almacenar y recuperar información.",
-      "La lógica de negocio contiene validaciones y reglas de la aplicación."
-    ],
-    "correct": [
-      0,
-      3,
-      4
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-012",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "¿Qué posibilidades puede aportar un Service Worker según el temario?",
-    "solution": "No todas las capacidades se activan automáticamente: dependen de la implementación y el soporte del navegador.",
-    "options": [
-      "Ejecutar el kernel del ordenador anfitrión.",
-      "Interceptar peticiones de la aplicación.",
-      "Sustituir obligatoriamente al servidor backend.",
-      "Ayudar a que ciertos recursos funcionen sin conexión.",
-      "Gestionar estrategias de caché."
-    ],
-    "correct": [
-      1,
-      3,
-      4
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-013",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Selecciona afirmaciones correctas sobre microservicios.",
-    "solution": "La independencia es una decisión de arquitectura; se requieren contratos de comunicación bien definidos.",
-    "options": [
-      "No se permite que un servicio consulte a otro.",
-      "Cada servicio puede gestionar su propia lógica y datos.",
-      "Pueden estar implementados con tecnologías distintas.",
-      "Pueden comunicarse mediante API REST sobre HTTP.",
-      "Todos tienen que utilizar el mismo lenguaje de programación."
-    ],
-    "correct": [
-      1,
-      2,
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-014",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Selecciona ventajas o dificultades reales del modelo SPA descritas en el temario.",
-    "solution": "Una SPA realiza peticiones posteriores a la API y necesita decisiones adicionales para caché/SEO/seguridad.",
-    "options": [
-      "La interfaz puede actualizarse sin recargar el documento completo.",
-      "Debe considerarse la seguridad y, según el caso, el SEO.",
-      "Una SPA no utiliza HTTP después de la primera carga.",
-      "Toda SPA funciona desconectada automáticamente.",
-      "La separación entre frontend y backend suele ser más clara."
-    ],
-    "correct": [
-      0,
-      1,
-      4
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-015",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Define arquitectura cliente-servidor e indica el sentido de la petición y la respuesta.",
-    "solution": "El cliente inicia una petición HTTP/HTTPS; el servidor recibe la petición, la procesa y devuelve una respuesta al cliente.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-016",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Compara una web dinámica convencional con una SPA según quién genera o actualiza la interfaz.",
-    "solution": "En la web dinámica convencional, el servidor genera HTML para cada respuesta relevante. En la SPA, JavaScript actualiza gran parte del DOM del navegador y puede pedir datos asíncronamente a una API.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-017",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué diferencia hay entre SSR y una SPA? ¿Pueden combinarse?",
-    "solution": "SSR indica que el HTML inicial se genera en el servidor; SPA describe actualizaciones y navegación realizadas mayoritariamente en el cliente. Pueden combinarse con renderizado inicial en servidor y posteriores interacciones en navegador.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-018",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Explica qué es una PWA e identifica sus dos elementos característicos del temario.",
-    "solution": "Una Progressive Web App es una aplicación web con capacidades próximas a una instalable. Sus elementos habituales son Service Worker (caché, peticiones y posibles funciones sin conexión) y Web App Manifest (nombre, iconos y presentación al instalar).",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-019",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Por qué no es correcto decir que el Service Worker es el servidor de aplicaciones?",
-    "solution": "Porque se ejecuta en el entorno del navegador como intermediario para peticiones y caché; la lógica del backend se ejecuta en infraestructura servidor.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-020",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Un microservicio de pedidos necesita saber si hay stock. Describe una forma de comunicarse.",
-    "solution": "Puede realizar una petición HTTP a la API REST del microservicio de almacén, que devuelve información de disponibilidad. La comunicación depende del contrato de API.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web"
-  },
-  {
-    "id": "DEP-U1-021",
+    "id": "DES-R19-U1-003",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "match",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Relaciona cada término con su función principal.",
-    "solution": "SPA → Actualización de interfaz mediante JavaScript sin recarga completa habitual.; SSR → Generación del HTML inicial en el servidor.; PWA → Capacidades web instalables y uso de Service Worker.; Microservicios → Servicios separados por dominio funcional.",
+    "prompt": "Relaciona cada capa de una aplicación web con su responsabilidad principal.",
+    "solution": "Presentación: muestra la interfaz e interactúa con el usuario.\n\nLógica de negocio: procesa los datos, valida y aplica las reglas de la aplicación.\n\nDatos: almacena y recupera la información.\n\nEjemplo: Angular para la interfaz, PHP para la lógica y una base de datos relacional para persistencia.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "1. Arquitecturas web",
-    "pairs": [
-      {
-        "left": "SPA",
-        "right": "Actualización de interfaz mediante JavaScript sin recarga completa habitual."
-      },
-      {
-        "left": "SSR",
-        "right": "Generación del HTML inicial en el servidor."
-      },
-      {
-        "left": "PWA",
-        "right": "Capacidades web instalables y uso de Service Worker."
-      },
-      {
-        "left": "Microservicios",
-        "right": "Servicios separados por dominio funcional."
-      }
-    ]
-  },
-  {
-    "id": "DEP-U1-022",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "match",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Relaciona cada componente de una arquitectura en tres capas.",
-    "solution": "Presentación → Interfaz y experiencia de usuario.; Lógica de negocio → Reglas, validaciones y procesamiento.; Datos → Persistencia y consultas.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web",
+    "section": "1. Arquitecturas web — Arquitectura en tres capas",
+    "reference": "PDF original UD1, pág. 1",
+    "sourcePage": 1,
+    "conceptGroup": "U1-capas",
     "pairs": [
       {
         "left": "Presentación",
-        "right": "Interfaz y experiencia de usuario."
+        "right": "Interfaz con la que interactúa el usuario"
       },
       {
         "left": "Lógica de negocio",
-        "right": "Reglas, validaciones y procesamiento."
+        "right": "Validaciones, reglas y procesamiento"
       },
       {
         "left": "Datos",
-        "right": "Persistencia y consultas."
+        "right": "Almacenamiento y recuperación de información"
       }
     ]
   },
   {
-    "id": "DEP-U1-023",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "order",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Ordena el recorrido simplificado de una petición de una web dinámica convencional.",
-    "solution": "El navegador envía la petición HTTP. → El servidor recibe la petición y ejecuta la lógica. → El servidor consulta datos si son necesarios. → El servidor genera la respuesta HTML. → El navegador interpreta y muestra el HTML.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "1. Arquitecturas web",
-    "sequence": [
-      "El navegador envía la petición HTTP.",
-      "El servidor recibe la petición y ejecuta la lógica.",
-      "El servidor consulta datos si son necesarios.",
-      "El servidor genera la respuesta HTML.",
-      "El navegador interpreta y muestra el HTML."
-    ]
-  },
-  {
-    "id": "DEP-U1-024",
+    "id": "DES-R19-U1-004",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "develop",
     "level": "alto",
     "origin": "temario",
-    "prompt": "Una academia quiere ofrecer consultas públicas indexables y una zona de ejercicios muy interactiva. Compara web dinámica convencional, SPA y SSR y razona qué elegirías para cada parte.",
-    "solution": "La web convencional genera HTML en el servidor y simplifica una salida inicial. Una SPA actualiza la interfaz en el navegador y resulta adecuada para ejercicios muy interactivos. SSR permite entregar HTML inicial generado en el servidor y puede favorecer la indexación. Las técnicas se pueden combinar; ninguna exige por sí misma una arquitectura de microservicios.",
+    "prompt": "Una tienda web tiene una interfaz Angular, un servicio Java que valida los pedidos y una base de datos relacional. Identifica las tres capas y explica qué responsabilidad cumple cada una.",
+    "solution": "Presentación: Angular recibe las acciones del usuario y muestra los resultados.\n\nLógica de negocio: Java valida los pedidos y aplica las reglas de la tienda.\n\nDatos: la base de datos almacena y recupera la información.\n\nIdea clave: las capas separan responsabilidades; no obligan a desplegar cada una en una máquina diferente.",
     "options": [],
     "correct": [],
     "code": "",
-    "check": "Diferenciar dónde se genera el HTML, cómo se actualiza el DOM, ventajas e inconvenientes y justificar una elección realista.",
-    "section": "1. Arquitecturas web",
-    "scenario": "La academia dispone de un catálogo público de cursos y de una zona privada de simulacros con correcciones dinámicas."
+    "check": "",
+    "section": "1. Arquitecturas web — Arquitectura en tres capas",
+    "reference": "PDF original UD1, pág. 1",
+    "sourcePage": 1,
+    "conceptGroup": "U1-capas"
   },
   {
-    "id": "DEP-U1-025",
+    "id": "DES-R19-U1-005",
     "subjectId": "despregamento",
     "unit": 1,
-    "kind": "develop",
-    "level": "alto",
+    "kind": "single",
+    "level": "medio",
     "origin": "temario",
-    "prompt": "Diseña conceptualmente una plataforma de comercio electrónico con microservicios de usuarios, almacén y pedidos. Explica límites y comunicación.",
-    "solution": "Separar autenticación/perfiles, stock/productos y gestión de pedidos. Cada servicio expone interfaces/API REST. El de pedidos consulta disponibilidad al de almacén e información del cliente al de usuarios. La implementación de cada uno puede usar tecnologías diferentes.",
+    "prompt": "¿En qué capa debe situarse principalmente la regla que impide aceptar un pedido si no hay existencias?",
+    "solution": "Comprobar el stock antes de aceptar el pedido es una regla de negocio.\n\nLa capa de datos proporciona la información de existencias y la presentación muestra el resultado, pero la decisión pertenece a la lógica de la aplicación.",
+    "options": [
+      "Presentación, por ser la capa que contiene el formulario.",
+      "Datos, por ser la capa que muestra el resultado al cliente.",
+      "Lógica de negocio.",
+      "Presentación, porque toda validación debe ejecutarse en JavaScript."
+    ],
+    "correct": [
+      2
+    ],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — Arquitectura en tres capas",
+    "reference": "PDF original UD1, pág. 1",
+    "sourcePage": 1,
+    "conceptGroup": "U1-capas"
+  },
+  {
+    "id": "DES-R19-U1-006",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Describe cómo se genera y entrega una página en una aplicación web dinámica convencional.",
+    "solution": "1. El navegador envía una petición al servidor.\n\n2. El servidor ejecuta la lógica y consulta los datos que necesita.\n\n3. Genera el HTML de la respuesta y lo envía al navegador, que lo representa.\n\nEjemplos: aplicaciones PHP y gestores de contenido como WordPress.",
     "options": [],
     "correct": [],
     "code": "",
-    "check": "Identificar las tres responsabilidades, al menos dos llamadas entre servicios y ventajas o dificultades de coordinación.",
-    "section": "1. Arquitecturas web",
-    "scenario": "La empresa quiere escalar la gestión de pedidos sin desplegar obligatoriamente toda la aplicación."
-  },
-  {
-    "id": "DEP-U1-026",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué componente permite a varias máquinas virtuales utilizar un mismo hardware físico?",
-    "solution": "El hipervisor administra recursos virtualizados para las máquinas virtuales.",
-    "options": [
-      "Hipervisor",
-      "Web App Manifest",
-      "Módulo mod_ssl",
-      "Service Worker"
-    ],
-    "correct": [
-      0
-    ],
-    "code": "",
     "check": "",
-    "section": "2. Virtualización, nube y contedores"
+    "section": "1. Arquitecturas web — Aplicacións web dinámicas convencionais",
+    "reference": "PDF original UD1, pág. 2",
+    "sourcePage": 2,
+    "conceptGroup": "U1-dinamica"
   },
   {
-    "id": "DEP-U1-027",
+    "id": "DES-R19-U1-007",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué comparten normalmente los contenedores Linux en un mismo anfitrión Linux?",
-    "solution": "Los contenedores tienen aislamiento de procesos y dependencias, pero usan el kernel anfitrión.",
+    "prompt": "Una aplicación PHP genera un documento HTML diferente cada vez que el usuario solicita un producto. ¿Qué caracteriza este modelo?",
+    "solution": "En el modelo dinámico convencional el servidor genera la respuesta HTML a partir de la petición, la lógica y los datos. No se exige una SPA ni un Service Worker.",
     "options": [
-      "Una base de datos idéntica y obligatoria",
-      "El kernel del sistema anfitrión",
-      "Las mismas contraseñas de todas las aplicaciones",
-      "El kernel propio e independiente de cada contenedor"
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "2. Virtualización, nube y contedores"
-  },
-  {
-    "id": "DEP-U1-028",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Cuál es la diferencia entre imagen y contenedor Docker?",
-    "solution": "De una misma imagen pueden crearse múltiples contenedores.",
-    "options": [
-      "Un contenedor no puede crearse desde una imagen.",
-      "La imagen siempre contiene un kernel independiente.",
-      "La imagen solo sirve para almacenar datos de un navegador.",
-      "La imagen es la plantilla; el contenedor es una instancia en ejecución o creada desde ella."
+      "El servidor entrega siempre el mismo documento estático sin ejecutar lógica.",
+      "Un Service Worker sustituye necesariamente a la lógica del servidor.",
+      "El navegador recibe únicamente datos y siempre genera todo el HTML con JavaScript.",
+      "El servidor procesa la petición y genera el HTML que recibe el navegador."
     ],
     "correct": [
       3
     ],
     "code": "",
     "check": "",
-    "section": "2. Virtualización, nube y contedores"
+    "section": "1. Arquitecturas web — Aplicacións web dinámicas convencionais",
+    "reference": "PDF original UD1, pág. 2",
+    "sourcePage": 2,
+    "conceptGroup": "U1-dinamica"
   },
   {
-    "id": "DEP-U1-029",
+    "id": "DES-R19-U1-008",
     "subjectId": "despregamento",
     "unit": 1,
-    "kind": "single",
+    "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué servicio de AWS se utiliza en el temario para capacidad de cálculo mediante instancias virtuales?",
-    "solution": "EC2 ofrece recursos de cómputo; S3 almacenamiento de objetos y RDS bases de datos administradas.",
-    "options": [
-      "EC2",
-      "CloudFront",
-      "S3",
-      "RDS"
-    ],
-    "correct": [
-      0
-    ],
+    "prompt": "¿Qué es una SPA y cómo puede cambiar de vista sin recargar completamente el documento?",
+    "solution": "Una SPA carga inicialmente un documento HTML y los recursos de la aplicación.\n\nNavegación: JavaScript modifica el DOM para actualizar la interfaz sin recargar por completo el documento.\n\nDatos: puede obtenerlos del backend mediante peticiones asíncronas a una API.",
+    "options": [],
+    "correct": [],
     "code": "",
     "check": "",
-    "section": "2. Virtualización, nube y contedores"
+    "section": "1. Arquitecturas web — SPA — Single Page Application",
+    "reference": "PDF original UD1, pág. 2",
+    "sourcePage": 2,
+    "conceptGroup": "U1-spa"
   },
   {
-    "id": "DEP-U1-030",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Cuál de los siguientes pares AWS → utilidad es correcto?",
-    "solution": "S3 se orienta al almacenamiento de objetos.",
-    "options": [
-      "RDS → distribución de hojas CSS únicamente",
-      "S3 → almacenamiento de objetos",
-      "EC2 → base de datos administrada",
-      "S3 → kernel para contenedores"
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "2. Virtualización, nube y contedores"
-  },
-  {
-    "id": "DEP-U1-031",
+    "id": "DES-R19-U1-009",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "multi",
-    "level": "alto",
+    "level": "medio",
     "origin": "temario",
-    "prompt": "Selecciona las afirmaciones correctas sobre máquinas virtuales y contenedores.",
-    "solution": "La virtualización de hardware y el aislamiento de procesos presentan modelos distintos.",
+    "prompt": "¿Qué características describen una aplicación web SPA (Single Page Application)? Selecciona todas las correctas.",
+    "solution": "Características correctas\n• JavaScript puede modificar el DOM después de la carga inicial.\n• Puede separar frontend y backend.\n• Puede consultar datos mediante peticiones asíncronas.\n\nPor qué no las demás: una SPA no elimina los problemas de seguridad. Tampoco necesita generar un documento HTML completo en el servidor en cada navegación.",
     "options": [
-      "Un contenedor Linux suele compartir el kernel del anfitrión.",
-      "Los contenedores suelen iniciarse más rápidamente que una VM completa.",
-      "Una máquina virtual ejecuta un sistema operativo propio.",
-      "Cada contenedor Linux necesita un hipervisor independiente.",
-      "Una imagen Docker equivale a un equipo físico."
+      "JavaScript puede modificar el DOM tras la carga inicial.",
+      "Puede separar frontend y backend.",
+      "Puede obtener datos de una API mediante peticiones asíncronas.",
+      "Elimina la necesidad de considerar la seguridad del frontend.",
+      "Necesita generar un documento HTML completo en el servidor en cada cambio de vista."
     ],
     "correct": [
       0,
@@ -660,23 +203,123 @@ export const DESPREGAMENTO_QUESTIONS: Question[] = [
     ],
     "code": "",
     "check": "",
-    "section": "2. Virtualización, nube y contedores"
+    "section": "1. Arquitecturas web — SPA — Single Page Application",
+    "reference": "PDF original UD1, pág. 2",
+    "sourcePage": 2,
+    "conceptGroup": "U1-spa"
   },
   {
-    "id": "DEP-U1-032",
+    "id": "DES-R19-U1-010",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Compara una aplicación web dinámica convencional y una SPA indicando dónde se genera o actualiza la interfaz, cómo se obtienen los datos y una ventaja y un inconveniente de cada modelo.",
+    "solution": "Web dinámica convencional\n• Interfaz: el servidor genera el HTML de respuesta.\n• Datos: la lógica del servidor consulta los datos necesarios.\n• Ventaja: arquitectura relativamente sencilla y despliegue rápido.\n• Inconveniente: dependencia del servidor para generar nuevas respuestas.\n\nSPA\n• Interfaz: JavaScript actualiza el DOM tras la carga inicial.\n• Datos: suele solicitarlos al backend mediante una API.\n• Ventaja: navegación fluida sin recargas completas.\n• Inconveniente: mayor complejidad del frontend y posibles dificultades de SEO.\n\nDiferencia clave: el lugar y la forma en que se actualiza la interfaz.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — SPA — Single Page Application",
+    "reference": "PDF original UD1, pág. 2",
+    "sourcePage": 2,
+    "conceptGroup": "U1-spa"
+  },
+  {
+    "id": "DES-R19-U1-011",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Una aplicación entrega el HTML inicial ya generado en el servidor y después continúa la interacción con JavaScript. ¿Qué técnica utiliza?",
+    "solution": "El SSR genera el HTML inicial en el servidor.\n\nEsto no impide que JavaScript continúe ejecutándose en el cliente después de cargar la página.\n\nNo se debe confundir el lugar del renderizado inicial con la ubicación de la lógica de negocio.",
+    "options": [
+      "Un proxy inverso que sustituye toda la lógica de presentación.",
+      "Una SPA exclusivamente renderizada en el cliente desde el inicio.",
+      "SSR (Server-Side Rendering).",
+      "Una caché del navegador, necesariamente."
+    ],
+    "correct": [
+      2
+    ],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — SSR — Server-Side Rendering",
+    "reference": "PDF original UD1, pág. 3",
+    "sourcePage": 3,
+    "conceptGroup": "U1-ssr"
+  },
+  {
+    "id": "DES-R19-U1-012",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué ventajas y qué coste puede introducir el SSR en comparación con generar inicialmente la interfaz en el cliente?",
+    "solution": "Ventajas: el navegador recibe HTML generado y esto puede favorecer la carga inicial y la indexación en buscadores.\n\nCoste: aumenta la complejidad y parte del procesamiento recae en el servidor.\n\nMatiz: SSR no garantiza por sí solo que todas las cargas sean más rápidas.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — SSR — Server-Side Rendering",
+    "reference": "PDF original UD1, pág. 3",
+    "sourcePage": 3,
+    "conceptGroup": "U1-ssr"
+  },
+  {
+    "id": "DES-R19-U1-013",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Define qué es una PWA y explica por qué sigue siendo una aplicación web aunque pueda instalarse.",
+    "solution": "Una PWA es una aplicación web con capacidades propias de las aplicaciones instalables. Sigue siendo accesible mediante una URL.\n\nService Worker: puede ofrecer caché y funcionamiento offline parcial.\n\nWeb App Manifest: describe la presentación y la instalación.\n\nNo se convierte necesariamente en una aplicación nativa.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — PWA — Progressive Web App",
+    "reference": "PDF original UD1, pág. 3",
+    "sourcePage": 3,
+    "conceptGroup": "U1-pwa"
+  },
+  {
+    "id": "DES-R19-U1-014",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué es un Service Worker y qué papel desempeña entre la aplicación web y la red?",
+    "solution": "Es un script JavaScript que se ejecuta de manera independiente del código principal de la página, en el entorno del navegador.\n\nPuede interceptar peticiones y elegir cómo responder, por ejemplo recurriendo a recursos almacenados en caché o a la red.\n\nNo es el servidor que ejecuta la lógica de negocio.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — PWA — Service Worker",
+    "reference": "PDF original UD1, pág. 3",
+    "sourcePage": 3,
+    "conceptGroup": "U1-sw"
+  },
+  {
+    "id": "DES-R19-U1-015",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "multi",
-    "level": "alto",
+    "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué funciones corresponden al kernel de un sistema operativo?",
-    "solution": "El kernel proporciona servicios básicos a las aplicaciones en espacio de usuario.",
+    "prompt": "¿Cuáles de las siguientes funciones puede realizar un Service Worker en una aplicación web? Selecciona todas las correctas.",
+    "solution": "Funciones del Service Worker\n• Caché e interceptación de peticiones.\n• Disponibilidad de determinados recursos sin conexión.\n• Sincronización en segundo plano y notificaciones push, según el soporte disponible.\n\nNo corresponde al Service Worker definir los iconos o el nombre de instalación (Web App Manifest), ni ejecutar las consultas de la base de datos del servidor.",
     "options": [
-      "Diseñar automáticamente los formularios HTML.",
-      "Almacenar obligatoriamente todas las imágenes Docker.",
-      "Proporcionar servicios de entrada/salida y red a los programas.",
-      "Administrar el acceso a dispositivos y recursos.",
-      "Gestionar memoria y CPU."
+      "Definir el nombre y los iconos de instalación de la aplicación como función propia del script.",
+      "Ejecutar en el servidor todas las consultas de la base de datos.",
+      "Interceptar peticiones y aplicar una estrategia de caché.",
+      "Permitir que ciertos recursos sigan disponibles sin conexión.",
+      "Gestionar determinadas tareas de sincronización en segundo plano y notificaciones push."
     ],
     "correct": [
       2,
@@ -685,3130 +328,4226 @@ export const DESPREGAMENTO_QUESTIONS: Question[] = [
     ],
     "code": "",
     "check": "",
-    "section": "2. Virtualización, nube y contedores"
+    "section": "1. Arquitecturas web — PWA — Service Worker",
+    "reference": "PDF original UD1, pág. 3",
+    "sourcePage": 3,
+    "conceptGroup": "U1-sw"
   },
   {
-    "id": "DEP-U1-033",
+    "id": "DES-R19-U1-016",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Una PWA necesita seguir mostrando recursos cuando se pierde la conexión y realizar determinadas tareas pendientes al recuperarla. Explica qué funciones del Service Worker intervienen y qué límites tiene este funcionamiento.",
+    "solution": "Sin conexión: el Service Worker intercepta las peticiones y, si la estrategia lo permite, devuelve recursos descargados previamente desde la caché.\n\nAl recuperar la conexión: la sincronización en segundo plano puede gestionar determinadas tareas pendientes, si el navegador lo admite.\n\nLímite: no garantiza que todos los recursos funcionen offline ni que el servidor procese peticiones sin red.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — PWA — Service Worker",
+    "reference": "PDF original UD1, pág. 3",
+    "sourcePage": 3,
+    "conceptGroup": "U1-sw"
+  },
+  {
+    "id": "DES-R19-U1-017",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué componente describe el nombre, los iconos, el color y el modo de apertura de una PWA instalada?",
+    "solution": "El manifiesto describe metadatos de instalación y presentación.\n\nEl Service Worker, en cambio, es un script que interviene en peticiones, caché y otras capacidades de la aplicación.\n\nSon componentes complementarios.",
+    "options": [
+      "Web App Manifest.",
+      "Service Worker.",
+      "API REST.",
+      "DOM de la página."
+    ],
+    "correct": [
+      0
+    ],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — PWA — Web App Manifest",
+    "reference": "PDF original UD1, pág. 4",
+    "sourcePage": 4,
+    "conceptGroup": "U1-manifest"
+  },
+  {
+    "id": "DES-R19-U1-018",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Define virtualización e identifica qué recursos virtuales puede tener una VM.",
-    "solution": "La virtualización permite ejecutar varios entornos sobre un mismo hardware, gestionados por un hipervisor. Una VM dispone de CPU, RAM, almacenamiento y red virtuales, y su propio sistema operativo.",
+    "prompt": "Distingue las responsabilidades del Web App Manifest y del Service Worker.",
+    "solution": "Web App Manifest: describe cómo se instala y se presenta la aplicación (nombre, iconos, color y modo de apertura).\n\nService Worker: ejecuta lógica independiente en el navegador; puede interceptar peticiones, utilizar caché y gestionar tareas offline.\n\nSon complementarios. Un manifiesto por sí solo no proporciona caché ni sustituye al Service Worker.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2. Virtualización, nube y contedores"
+    "section": "1. Arquitecturas web — PWA — Web App Manifest",
+    "reference": "PDF original UD1, págs. 3-4",
+    "sourcePage": 4,
+    "conceptGroup": "U1-manifest"
   },
   {
-    "id": "DEP-U1-034",
+    "id": "DES-R19-U1-019",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Explica la diferencia entre kernel y espacio de usuario.",
-    "solution": "El kernel gestiona CPU, memoria, dispositivos, ficheros y red; el espacio de usuario contiene aplicaciones, librerías y herramientas que solicitan servicios al kernel.",
+    "prompt": "En el esquema, ¿qué decide el componente situado entre la aplicación web y las dos posibles fuentes de recursos? Explica qué ocurre si un recurso está en caché y no hay conexión.",
+    "solution": "El Service Worker puede decidir, según su estrategia, si responde con la caché local o solicita el recurso a la red.\n\nSi existe una copia válida y la estrategia admite utilizarla, puede entregar esa copia aunque no haya conexión.\n\nUn recurso no almacenado no queda automáticamente disponible.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2. Virtualización, nube y contedores"
+    "section": "1. Arquitecturas web — PWA — Service Worker",
+    "reference": "PDF original UD1, pág. 4",
+    "sourcePage": 4,
+    "conceptGroup": "U1-sw",
+    "image": "r19-u1-sw.png"
   },
   {
-    "id": "DEP-U1-035",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Por qué un contenedor suele consumir menos recursos que una máquina virtual completa?",
-    "solution": "Porque comparte el kernel del anfitrión y contiene esencialmente procesos y dependencias, en vez de arrancar un sistema operativo completo con kernel independiente.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2. Virtualización, nube y contedores"
-  },
-  {
-    "id": "DEP-U1-036",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Explica la diferencia entre Docker image y Docker container con un ejemplo.",
-    "solution": "Una imagen contiene aplicación y dependencias para arrancar. A partir de una imagen de Nginx se pueden crear dos contenedores separados, cada uno con su propio proceso y configuración.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2. Virtualización, nube y contedores"
-  },
-  {
-    "id": "DEP-U1-037",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Compara EC2, S3 y RDS según su función principal.",
-    "solution": "EC2 proporciona cómputo (instancias), S3 almacenamiento de objetos y RDS bases de datos administradas.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2. Virtualización, nube y contedores"
-  },
-  {
-    "id": "DEP-U1-038",
+    "id": "DES-R19-U1-020",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "match",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Relaciona cada concepto con su definición.",
-    "solution": "Hipervisor → Capa de software que administra máquinas virtuales.; Kernel → Núcleo que gestiona recursos del sistema.; Imagen Docker → Paquete a partir del cual se crea un contenedor.; Contenedor → Entorno de procesos aislado con dependencias.",
+    "prompt": "Relaciona cada técnica con su característica principal.",
+    "solution": "SPA: describe principalmente cómo cambia la interfaz sin recargar todo el documento.\n\nSSR: describe dónde se genera el HTML inicial (en el servidor).\n\nPWA: describe capacidades próximas a las aplicaciones instalables, como disponibilidad offline parcial.\n\nUna aplicación puede combinar estas técnicas; no son necesariamente excluyentes.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2. Virtualización, nube y contedores",
+    "section": "1. Arquitecturas web — Comparativa",
+    "reference": "PDF original UD1, pág. 4",
+    "sourcePage": 4,
+    "conceptGroup": "U1-comparativa",
     "pairs": [
       {
-        "left": "Hipervisor",
-        "right": "Capa de software que administra máquinas virtuales."
+        "left": "SPA",
+        "right": "Actualización de la interfaz sin recargar completamente el documento"
       },
       {
-        "left": "Kernel",
-        "right": "Núcleo que gestiona recursos del sistema."
+        "left": "SSR",
+        "right": "Generación del HTML inicial en el servidor"
       },
       {
-        "left": "Imagen Docker",
-        "right": "Paquete a partir del cual se crea un contenedor."
-      },
-      {
-        "left": "Contenedor",
-        "right": "Entorno de procesos aislado con dependencias."
+        "left": "PWA",
+        "right": "Capacidades web próximas a las de una aplicación instalable"
       }
     ]
   },
   {
-    "id": "DEP-U1-039",
+    "id": "DES-R19-U1-021",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Una aplicación que utiliza SSR no puede continuar ejecutando JavaScript en el navegador.",
+    "solution": "El SSR genera el HTML inicial en el servidor, pero la aplicación puede continuar interactuando mediante JavaScript tras la carga. El renderizado inicial no impide la ejecución posterior en el cliente.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": [
+      1
+    ],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — Comparativa",
+    "reference": "PDF original UD1, pág. 4",
+    "sourcePage": 4,
+    "conceptGroup": "U1-ssr",
+    "format": "true-false"
+  },
+  {
+    "id": "DES-R19-U1-022",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué caracteriza a una arquitectura de microservicios y por qué pueden utilizarse tecnologías distintas en sus servicios?",
+    "solution": "La aplicación se divide en servicios independientes, cada uno centrado en una funcionalidad o dominio.\n\nCada servicio puede implementar su propia lógica y gestionar sus datos.\n\nPueden desarrollarse con tecnologías diferentes siempre que dispongan de interfaces que permitan comunicarse con los demás.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — Microservizos",
+    "reference": "PDF original UD1, pág. 5",
+    "sourcePage": 5,
+    "conceptGroup": "U1-micro"
+  },
+  {
+    "id": "DES-R19-U1-023",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué división de una tienda electrónica se ajusta mejor a una arquitectura de microservicios organizados por dominio funcional?",
+    "solution": "El ejemplo divide la aplicación por dominios funcionales: usuarios, almacén y pedidos.\n\nSeparar simplemente los tipos de archivos de presentación no equivale a dividir la lógica de la aplicación en microservicios.",
+    "options": [
+      "Un servicio de usuarios, otro de almacén y otro de pedidos, cada uno con sus responsabilidades.",
+      "Una máquina virtual por cada usuario del comercio, sin separar funcionalidades.",
+      "Un servicio para todas las páginas HTML, otro para todos los archivos CSS y otro para todos los JavaScript, sin dividir la lógica de negocio.",
+      "Un único servicio que ejecuta todas las funciones y comparte una sola interfaz interna sin servicios independientes."
+    ],
+    "correct": [
+      0
+    ],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — Microservizos",
+    "reference": "PDF original UD1, pág. 5",
+    "sourcePage": 5,
+    "conceptGroup": "U1-micro"
+  },
+  {
+    "id": "DES-R19-U1-024",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué conjunto de operaciones corresponde a CRUD en un servicio que gestiona usuarios?",
+    "solution": "CRUD representa las operaciones básicas de creación, lectura, actualización y eliminación de datos. Un microservicio puede implementar estas operaciones para las entidades de su propio dominio.",
+    "options": [
+      "Crear, consultar, actualizar y eliminar usuarios.",
+      "Crear conexiones, reutilizarlas, cerrarlas y registrar errores.",
+      "Cifrar, redirigir, autenticar y descargar usuarios.",
+      "Compilar, ejecutar, reiniciar y desplegar el servidor."
+    ],
+    "correct": [
+      0
+    ],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — Microservizos",
+    "reference": "PDF original UD1, pág. 5",
+    "sourcePage": 5,
+    "conceptGroup": "U1-micro"
+  },
+  {
+    "id": "DES-R19-U1-025",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Observa el esquema de una tienda electrónica. El servicio de pedidos necesita comprobar el stock y recuperar información del cliente. ¿Cómo puede obtener esos datos sin asumir la lógica interna de los otros servicios?",
+    "solution": "Consulta de stock: pedidos solicita la información al servicio de almacén.\n\nDatos del cliente: pedidos consulta el servicio de usuarios.\n\nComunicación: los servicios pueden utilizar interfaces definidas, como una API REST sobre HTTP.\n\nCada servicio conserva su propia lógica y sus datos. Pedidos no necesita ejecutar internamente la lógica de almacén o usuarios.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — Comunicación entre microservizos",
+    "reference": "PDF original UD1, pág. 6",
+    "sourcePage": 6,
+    "conceptGroup": "U1-micro-api",
+    "image": "r19-u1-micro.png"
+  },
+  {
+    "id": "DES-R19-U1-026",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Para comunicarse mediante una API REST sobre HTTP, todos los microservicios deben estar programados en el mismo lenguaje.",
+    "solution": "La comunicación se basa en una interfaz definida. Un servicio Java puede comunicarse con otro PHP o Python mediante HTTP si ambos respetan el contrato de la interfaz.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": [
+      1
+    ],
+    "code": "",
+    "check": "",
+    "section": "1. Arquitecturas web — Comunicación entre microservizos",
+    "reference": "PDF original UD1, pág. 6",
+    "sourcePage": 6,
+    "conceptGroup": "U1-micro-api",
+    "format": "true-false"
+  },
+  {
+    "id": "DES-R19-U1-027",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué es un hipervisor y qué recursos virtuales puede proporcionar a una máquina virtual?",
+    "solution": "Es una capa de software que gestiona los recursos físicos del anfitrión y permite crear máquinas virtuales independientes.\n\nCada máquina puede disponer de CPU, memoria, almacenamiento y una interfaz de red virtuales, además de ejecutar su propio sistema operativo.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2. Virtualización, nube y contenedores — Virtualización",
+    "reference": "PDF original UD1, pág. 7",
+    "sourcePage": 7,
+    "conceptGroup": "U1-vm"
+  },
+  {
+    "id": "DES-R19-U1-028",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Dos máquinas virtuales Ubuntu funcionan en un equipo físico. ¿Cuál es la función del hipervisor?",
+    "solution": "El hipervisor permite ejecutar sistemas operativos independientes sobre el mismo hardware y gestionar sus recursos virtuales. Cada máquina virtual mantiene su propio sistema operativo y kernel.",
+    "options": [
+      "Atender exclusivamente las peticiones HTTP de las aplicaciones.",
+      "Compartir obligatoriamente un único kernel Ubuntu entre las dos máquinas.",
+      "Sustituir las bibliotecas de espacio de usuario de cada sistema invitado.",
+      "Gestionar los recursos físicos y proporcionar los entornos virtuales para ambos sistemas."
+    ],
+    "correct": [
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2. Virtualización, nube y contenedores — Virtualización",
+    "reference": "PDF original UD1, pág. 7",
+    "sourcePage": 7,
+    "conceptGroup": "U1-vm"
+  },
+  {
+    "id": "DES-R19-U1-029",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Distingue el kernel del espacio de usuario y explica qué componente gestiona la memoria y las comunicaciones de red.",
+    "solution": "Kernel: núcleo del sistema operativo; gestiona CPU, memoria, dispositivos, ficheros y comunicaciones de red.\n\nEspacio de usuario: aplicaciones, herramientas y bibliotecas que se ejecutan sobre el kernel.\n\nLas aplicaciones solicitan al kernel los servicios que necesitan; la memoria y la red las gestiona el kernel.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2. Virtualización, nube y contenedores — O kernel e o espazo de usuario",
+    "reference": "PDF original UD1, pág. 7",
+    "sourcePage": 7,
+    "conceptGroup": "U1-kernel"
+  },
+  {
+    "id": "DES-R19-U1-030",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Una aplicación necesita abrir un archivo y reservar memoria. ¿Qué componente del sistema operativo gestiona esos recursos?",
+    "solution": "El kernel proporciona los servicios de acceso a archivos y gestión de memoria. Las aplicaciones del espacio de usuario pueden solicitar esos servicios a través de las interfaces del sistema operativo.",
+    "options": [
+      "El navegador como parte de la capa de presentación.",
+      "Las bibliotecas de usuario, sin intervención del kernel.",
+      "El gestor de contenidos web.",
+      "El kernel."
+    ],
+    "correct": [
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2. Virtualización, nube y contenedores — O kernel e o espazo de usuario",
+    "reference": "PDF original UD1, pág. 7",
+    "sourcePage": 7,
+    "conceptGroup": "U1-kernel"
+  },
+  {
+    "id": "DES-R19-U1-031",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Compara una máquina virtual y un contenedor Linux respecto al sistema operativo, el kernel, el consumo de recursos y el tiempo de inicio.",
+    "solution": "Máquina virtual\n• Sistema operativo: completo e independiente.\n• Kernel: propio de cada máquina virtual.\n• Recursos: normalmente necesita más memoria y almacenamiento.\n• Inicio: suele tardar más al arrancar el sistema completo.\n\nContenedor Linux\n• Entorno: procesos y dependencias aislados en espacio de usuario.\n• Kernel: compartido con el sistema anfitrión de los contenedores.\n• Recursos: suele ser más ligero.\n• Inicio: generalmente más rápido, al no arrancar un kernel propio.\n\nAmbos proporcionan aislamiento, pero mediante mecanismos diferentes.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2. Virtualización, nube y contenedores — Máquinas virtuais e contedores",
+    "reference": "PDF original UD1, págs. 7-8",
+    "sourcePage": 8,
+    "conceptGroup": "U1-vm-container"
+  },
+  {
+    "id": "DES-R19-U1-032",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Por qué un contenedor Linux suele iniciarse más rápidamente que una máquina virtual?",
+    "solution": "El contenedor usa el kernel del entorno anfitrión y arranca sus procesos y dependencias.\n\nUna máquina virtual debe iniciar su propio sistema operativo.\n\nEsta diferencia explica la ligereza habitual de los contenedores.",
+    "options": [
+      "Porque incorpora un hipervisor independiente para cada proceso.",
+      "Porque sus procesos no necesitan memoria ni CPU.",
+      "Porque no necesita arrancar un sistema operativo completo con un kernel propio.",
+      "Porque siempre se ejecuta directamente en el navegador."
+    ],
+    "correct": [
+      2
+    ],
+    "code": "",
+    "check": "",
+    "section": "2. Virtualización, nube y contenedores — Máquinas virtuais e contedores",
+    "reference": "PDF original UD1, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U1-vm-container"
+  },
+  {
+    "id": "DES-R19-U1-033",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Aunque un contenedor se cree a partir de una imagen Ubuntu, cada contenedor Linux arranca necesariamente un kernel Ubuntu independiente.",
+    "solution": "Falso. La imagen Ubuntu aporta programas, bibliotecas y configuración de espacio de usuario.\n\nLos procesos del contenedor comparten el kernel del sistema que los ejecuta.\n\nMatiz técnico: con Docker Desktop, ese kernel Linux puede estar dentro de una máquina virtual; no es un kernel distinto por cada contenedor.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": [
+      1
+    ],
+    "code": "",
+    "check": "",
+    "section": "2. Virtualización, nube y contenedores — Máquinas virtuais e contedores",
+    "reference": "PDF original UD1, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U1-vm-container",
+    "format": "true-false"
+  },
+  {
+    "id": "DES-R19-U1-034",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "En Docker, ¿qué diferencia hay entre una imagen y un contenedor creado a partir de ella?",
+    "solution": "Imagen: paquete reutilizable que contiene aplicaciones, bibliotecas, archivos y configuración necesarios para crear un contenedor.\n\nContenedor: instancia que utiliza esa imagen para ejecutar procesos en un entorno aislado.\n\nUna misma imagen permite crear varios contenedores independientes.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2. Virtualización, nube y contenedores — Imaxes e contedores",
+    "reference": "PDF original UD1, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U1-image"
+  },
+  {
+    "id": "DES-R19-U1-035",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Un equipo crea tres contenedores a partir de ubuntu:24.04. ¿Qué conclusión es correcta?",
+    "solution": "La imagen es una plantilla reutilizable, mientras que los contenedores son instancias distintas. Compartir una imagen de partida no convierte los contenedores en una única instancia.",
+    "options": [
+      "Cada contenedor debe tener una imagen completamente diferente.",
+      "La imagen pasa a ser tres máquinas virtuales con tres kernels propios.",
+      "Una misma imagen puede servir como base para varios contenedores independientes.",
+      "Los tres contenedores son el mismo entorno de ejecución porque usan la misma etiqueta."
+    ],
+    "correct": [
+      2
+    ],
+    "code": "",
+    "check": "",
+    "section": "2. Virtualización, nube y contenedores — Imaxes e contedores",
+    "reference": "PDF original UD1, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U1-image"
+  },
+  {
+    "id": "DES-R19-U1-036",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "match",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Relaciona los servicios de AWS con su uso.",
-    "solution": "EC2 → Máquinas y capacidad de cómputo.; S3 → Almacenamiento de objetos.; RDS → Bases de datos administradas.",
+    "prompt": "Relaciona EC2, S3 y RDS con el tipo de recurso que ofrece cada servicio de AWS.",
+    "solution": "EC2: capacidad de cálculo.\n\nS3: almacenamiento de objetos.\n\nRDS: servicio de bases de datos relacionales gestionadas.\n\nLos tres son recursos de computación en la nube accesibles a través de una red.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2. Virtualización, nube y contedores",
+    "section": "2. Virtualización, nube y contenedores — Computación na nube",
+    "reference": "PDF original UD1, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U1-cloud",
     "pairs": [
       {
         "left": "EC2",
-        "right": "Máquinas y capacidad de cómputo."
+        "right": "Capacidad de cálculo"
       },
       {
         "left": "S3",
-        "right": "Almacenamiento de objetos."
+        "right": "Almacenamiento"
       },
       {
         "left": "RDS",
-        "right": "Bases de datos administradas."
+        "right": "Bases de datos"
       }
     ]
   },
   {
-    "id": "DEP-U1-040",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "develop",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Una academia quiere desplegar cuatro entornos de prueba en una única máquina física. Compara usar cuatro máquinas virtuales con usar cuatro contenedores.",
-    "solution": "VM: cada una tiene sistema operativo y kernel propios, con mayor aislamiento de sistema completo y mayor consumo. Contenedores: procesos y dependencias aislados sobre kernel compartido, arranque rápido y menor sobrecarga. La opción adecuada depende del aislamiento requerido y de compatibilidad del sistema.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "Explicar hipervisor, kernel propio frente a compartido, consumo y límites de ambas alternativas.",
-    "section": "2. Virtualización, nube y contedores",
-    "scenario": "El equipo dispone de RAM limitada y quiere probar varias instancias de una aplicación web."
-  },
-  {
-    "id": "DEP-U1-041",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué función define mejor un servidor web?",
-    "solution": "Apache, Nginx e IIS pueden atender recursos estáticos y actuar como intermediarios.",
-    "options": [
-      "Compilar siempre Java del cliente.",
-      "Gestionar el hardware como hipervisor.",
-      "Recibir peticiones HTTP/HTTPS y enviar recursos o respuestas.",
-      "Ejecutar necesariamente una base de datos integrada."
-    ],
-    "correct": [
-      2
-    ],
-    "code": "",
-    "check": "",
-    "section": "3. Servidores web"
-  },
-  {
-    "id": "DEP-U1-042",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Cuál de estas tecnologías del temario es un servidor web y proxy inverso?",
-    "solution": "Nginx puede servir contenido HTTP y reenviar peticiones a otros servicios.",
-    "options": [
-      "Nginx",
-      "Angular",
-      "Django",
-      "PostgreSQL"
-    ],
-    "correct": [
-      0
-    ],
-    "code": "",
-    "check": "",
-    "section": "3. Servidores web"
-  },
-  {
-    "id": "DEP-U1-043",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "En una arquitectura con Apache, PHP y base de datos, ¿qué componente ejecuta el código PHP?",
-    "solution": "PHP es lenguaje/runtime del lado servidor, no un servidor HTTP por sí mismo.",
-    "options": [
-      "El compilador CSS",
-      "El runtime/intérprete de PHP",
-      "El navegador por defecto",
-      "La base de datos como servidor web"
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "3. Servidores web"
-  },
-  {
-    "id": "DEP-U1-044",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué plataforma del temario está orientada a ejecutar aplicaciones Java basadas en servlets?",
-    "solution": "Tomcat es un contenedor de servlets y servidor web ligero para aplicaciones Java.",
-    "options": [
-      "Nginx como intérprete Java",
-      "Docker Hub",
-      "Microsoft IIS exclusivamente",
-      "Apache Tomcat"
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "4. Servidores de aplicacións"
-  },
-  {
-    "id": "DEP-U1-045",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Cuál se corresponde con un servidor de aplicaciones Jakarta EE?",
-    "solution": "WildFly es un servidor de aplicaciones para Jakarta EE.",
-    "options": [
-      "Git Bash",
-      "Cloudflare CDN",
-      "IIS como único entorno Jakarta",
-      "WildFly"
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "4. Servidores de aplicacións"
-  },
-  {
-    "id": "DEP-U1-046",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Señala las funciones que puede desempeñar un servidor web.",
-    "solution": "La frontera web/aplicaciones puede variar según el software usado.",
-    "options": [
-      "Sustituir siempre a la base de datos.",
-      "Recibir solicitudes HTTP/HTTPS.",
-      "Garantizar que todo frontend esté escrito en PHP.",
-      "Entregar recursos HTML/CSS/JS.",
-      "Actuar como intermediario hacia una aplicación."
-    ],
-    "correct": [
-      1,
-      3,
-      4
-    ],
-    "code": "",
-    "check": "",
-    "section": "3. Servidores web"
-  },
-  {
-    "id": "DEP-U1-047",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Selecciona ejemplos de servidores de aplicaciones enumerados en el temario.",
-    "solution": "Se enumeran en el apartado dedicado a servidores de aplicaciones.",
-    "options": [
-      "Apache Tomcat",
-      "WebLogic",
-      "Visual Studio Code",
-      "WildFly",
-      "Amazon S3",
-      "Payara"
-    ],
-    "correct": [
-      0,
-      1,
-      3,
-      5
-    ],
-    "code": "",
-    "check": "",
-    "section": "4. Servidores de aplicacións"
-  },
-  {
-    "id": "DEP-U1-048",
+    "id": "DES-R19-U1-037",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Explica brevemente qué es Cloudflare y menciona dos funciones.",
-    "solution": "Es una plataforma externa de servicios web que puede proporcionar CDN, proxy inverso y protección frente a DDoS; complementa al servidor de origen, no es simplemente un ejecutable Apache.",
+    "prompt": "Una aplicación necesita ejecutar su servidor, almacenar archivos como objetos y utilizar una base de datos relacional gestionada. ¿Qué servicio de AWS elegirías para cada necesidad?",
+    "solution": "EC2: ejecutar el servidor utilizando capacidad de cálculo.\n\nS3: guardar archivos como objetos.\n\nRDS: utilizar una base de datos relacional gestionada.\n\nSon servicios diferentes que pueden combinarse en una infraestructura en la nube.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "3. Servidores web"
+    "section": "2. Virtualización, nube y contenedores — Computación na nube",
+    "reference": "PDF original UD1, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U1-cloud"
   },
   {
-    "id": "DEP-U1-049",
+    "id": "DES-R19-U1-038",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Diferencia un servidor web de un servidor de aplicaciones con un ejemplo.",
-    "solution": "El servidor web atiende HTTP y recursos (Apache/Nginx); el servidor de aplicaciones proporciona el entorno que ejecuta lógica de aplicación (Tomcat/WildFly). Pueden estar separados o integrados.",
+    "prompt": "Define qué es un servidor web e indica qué tipos de recursos puede entregar al cliente.",
+    "solution": "Es software que recibe peticiones HTTP o HTTPS y devuelve recursos o respuestas.\n\nPuede servir HTML, CSS, JavaScript, imágenes y otros recursos estáticos, o proporcionar respuestas dinámicas generadas por otros componentes.\n\nTambién puede actuar como intermediario entre el cliente y la aplicación.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "3. Servidores web"
+    "section": "3. Servidores web — Que é un servidor web?",
+    "reference": "PDF original UD1, pág. 9",
+    "sourcePage": 9,
+    "conceptGroup": "U1-web"
   },
   {
-    "id": "DEP-U1-050",
-    "subjectId": "despregamento",
-    "unit": 1,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué responsabilidades suelen ofrecer los servidores de aplicaciones además de ejecutar lógica?",
-    "solution": "Pueden ofrecer gestión de sesiones, seguridad, autenticación, conexión a datos y administración de componentes/servicios.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "4. Servidores de aplicacións"
-  },
-  {
-    "id": "DEP-U1-051",
+    "id": "DES-R19-U1-039",
     "subjectId": "despregamento",
     "unit": 1,
     "kind": "match",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Relaciona cada producto con su categoría principal en el temario.",
-    "solution": "Apache HTTP Server → Servidor web.; Nginx → Servidor web y proxy inverso.; Microsoft IIS → Servidor web del ecosistema Windows.; Tomcat → Contenedor de servlets y servidor de aplicaciones ligero.",
+    "prompt": "Relaciona Apache HTTP Server, Nginx e IIS con la característica que mejor distingue cada producto de los otros dos.",
+    "solution": "Apache HTTP Server: servidor web altamente configurable.\n\nNginx: servidor web y proxy inverso, especialmente utilizado con numerosas conexiones simultáneas.\n\nMicrosoft IIS: servidor web integrado en el ecosistema Windows Server.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "3. Servidores web",
+    "section": "3. Servidores web — Que é un servidor web?",
+    "reference": "PDF original UD1, pág. 9",
+    "sourcePage": 9,
+    "conceptGroup": "U1-web",
     "pairs": [
       {
         "left": "Apache HTTP Server",
-        "right": "Servidor web."
+        "right": "Altamente configurable y ampliamente utilizado"
       },
       {
         "left": "Nginx",
-        "right": "Servidor web y proxy inverso."
+        "right": "Servidor web y proxy inverso para numerosas conexiones simultáneas"
       },
       {
         "left": "Microsoft IIS",
-        "right": "Servidor web del ecosistema Windows."
-      },
-      {
-        "left": "Tomcat",
-        "right": "Contenedor de servlets y servidor de aplicaciones ligero."
+        "right": "Integrado en el ecosistema Windows Server"
       }
     ]
   },
   {
-    "id": "DEP-U1-052",
+    "id": "DES-R19-U1-040",
     "subjectId": "despregamento",
     "unit": 1,
-    "kind": "order",
+    "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Ordena los pasos de comunicación cuando un navegador solicita una página que requiere datos.",
-    "solution": "El navegador envía una petición HTTP. → El servidor web recibe la petición. → La aplicación procesa la solicitud y consulta los datos necesarios. → El servidor envía la respuesta al navegador. → El navegador interpreta y muestra el resultado.",
+    "prompt": "En una arquitectura Navegador → Apache/Nginx → PHP → Base de datos, ¿qué responsabilidad corresponde a cada uno de los tres componentes del servidor?",
+    "solution": "Apache/Nginx: recibe las peticiones HTTP y entrega las respuestas.\n\nPHP: ejecuta el código de la aplicación y genera contenido dinámico.\n\nBase de datos: almacena y recupera la información.\n\nPHP es un lenguaje y entorno de ejecución, no el servidor web que cumple el papel de Apache o Nginx en este esquema.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "3. Servidores web",
-    "sequence": [
-      "El navegador envía una petición HTTP.",
-      "El servidor web recibe la petición.",
-      "La aplicación procesa la solicitud y consulta los datos necesarios.",
-      "El servidor envía la respuesta al navegador.",
-      "El navegador interpreta y muestra el resultado."
-    ]
+    "section": "3. Servidores web — Servidor web e aplicación web",
+    "reference": "PDF original UD1, pág. 10",
+    "sourcePage": 10,
+    "conceptGroup": "U1-php-web"
   },
   {
-    "id": "DEP-U1-053",
+    "id": "DES-R19-U1-041",
     "subjectId": "despregamento",
     "unit": 1,
-    "kind": "develop",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Una empresa sirve imágenes con Nginx y operaciones de negocio con una aplicación Java. Explica cómo cooperan servidor web, servidor de aplicaciones y base de datos.",
-    "solution": "Nginx recibe solicitudes, puede servir imágenes y CSS directamente y actuar como proxy inverso hacia el servidor de aplicaciones. Este ejecuta la lógica y consulta la base de datos cuando corresponda. La respuesta vuelve al navegador.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "Identificar función de cada componente y que sus responsabilidades pueden integrarse según la arquitectura.",
-    "section": "4. Servidores de aplicacións",
-    "scenario": "La web muestra un catálogo y permite operaciones privadas de clientes."
-  },
-  {
-    "id": "DEP-U2-001",
-    "subjectId": "despregamento",
-    "unit": 2,
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué código HTTP indica que el servidor no ha encontrado el recurso solicitado?",
-    "solution": "404 significa que el recurso no ha sido localizado por el servidor.",
+    "prompt": "En una arquitectura formada por Apache, PHP y una base de datos, PHP sustituye a Apache en su función de servidor web por el mero hecho de generar HTML.",
+    "solution": "Generar HTML mediante PHP no equivale a asumir el papel del servidor web en esa arquitectura.\n\nApache atiende HTTP y PHP ejecuta código de la aplicación.\n\nLos productos pueden integrar funciones, pero sus responsabilidades conceptuales son distintas.",
     "options": [
-      "404 Not Found",
-      "401 Unauthorized",
-      "200 OK",
-      "301 Moved Permanently"
-    ],
-    "correct": [
-      0
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Introdución aos servidores web"
-  },
-  {
-    "id": "DEP-U2-002",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué puerto utiliza HTTP por defecto en un servidor web convencional?",
-    "solution": "HTTP utiliza habitualmente el puerto TCP 80; HTTPS suele usar 443.",
-    "options": [
-      "22/TCP",
-      "389/TCP",
-      "443/UDP obligatoriamente",
-      "80/TCP"
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "1. Introdución aos servidores web"
-  },
-  {
-    "id": "DEP-U2-003",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué comando instala Apache en Ubuntu después de actualizar el índice de paquetes?",
-    "solution": "apt install instala el paquete; a2ensite habilita sitios, no instala Apache.",
-    "options": [
-      "sudo a2ensite apache2",
-      "sudo apt install apache2 -y",
-      "sudo service install apache2",
-      "sudo apt install nginx-conf"
+      "Verdadero",
+      "Falso"
     ],
     "correct": [
       1
     ],
     "code": "",
     "check": "",
-    "section": "2. Servidor web Apache"
+    "section": "3. Servidores web — Servidor web e aplicación web",
+    "reference": "PDF original UD1, pág. 10",
+    "sourcePage": 10,
+    "conceptGroup": "U1-php-web",
+    "format": "true-false"
   },
   {
-    "id": "DEP-U2-004",
+    "id": "DES-R19-U1-042",
     "subjectId": "despregamento",
-    "unit": 2,
+    "unit": 1,
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué comando verifica la sintaxis de la configuración de Apache sin reiniciar el servicio?",
-    "solution": "apache2ctl -t y apache2ctl configtest comprueban la configuración.",
+    "prompt": "¿Cuál es la diferencia principal entre un servidor web y uno de aplicaciones?",
+    "solution": "La diferencia es la responsabilidad principal.\n\nEl servidor web atiende HTTP/HTTPS y puede delegar el procesamiento dinámico; el servidor de aplicaciones proporciona un entorno para la lógica y los servicios.\n\nAlgunos productos integran ambas funciones.",
     "options": [
-      "a2enmod syntax",
-      "apache2ctl -S site",
-      "service apache2 stop",
-      "apache2ctl configtest"
+      "El servidor web no puede devolver respuestas dinámicas en ninguna arquitectura.",
+      "El servidor de aplicaciones se ocupa únicamente de almacenar datos.",
+      "El primero atiende principalmente HTTP y sirve recursos; el segundo ofrece un entorno para ejecutar la lógica y los servicios de la aplicación.",
+      "El primero solo funciona en Linux y el segundo solo en Windows."
+    ],
+    "correct": [
+      2
+    ],
+    "code": "",
+    "check": "",
+    "section": "3. Servidores web — Servidor web e servidor de aplicacións",
+    "reference": "PDF original UD1, págs. 10–12",
+    "sourcePage": 10,
+    "conceptGroup": "U1-web-app"
+  },
+  {
+    "id": "DES-R19-U1-043",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Explica cómo se reparten las responsabilidades en una arquitectura formada por navegador, servidor web, servidor de aplicaciones y base de datos. Indica si las funciones tienen que estar siempre en productos separados.",
+    "solution": "Navegador: solicita recursos y presenta la respuesta.\n\nServidor web: recibe peticiones HTTP/HTTPS, sirve recursos estáticos o reenvía las peticiones que requieren procesamiento.\n\nServidor de aplicaciones: ejecuta la lógica y los servicios de la aplicación.\n\nBase de datos: almacena y recupera la información que necesita la aplicación.\n\nEstas responsabilidades pueden estar distribuidas en varios productos o integradas en uno, según la tecnología.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "3. Servidores web — Servidor web e servidor de aplicacións",
+    "reference": "PDF original UD1, págs. 10–12",
+    "sourcePage": 10,
+    "conceptGroup": "U1-web-app"
+  },
+  {
+    "id": "DES-R19-U1-044",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "multi",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué capacidades puede proporcionar un servidor de aplicaciones? Selecciona todas las correctas.",
+    "solution": "Un servidor de aplicaciones puede proporcionar\n• Ejecución de lógica y gestión de componentes de aplicación.\n• Gestión de sesiones, seguridad y autenticación.\n• Acceso a bases de datos y otros recursos.\n\nNo tiene que sustituir al navegador ni virtualizar todo el hardware como un hipervisor.",
+    "options": [
+      "Sustitución necesaria del navegador para presentar la interfaz al usuario.",
+      "Acceso a bases de datos y otros recursos.",
+      "Virtualización obligatoria de todo el hardware mediante un hipervisor.",
+      "Gestión de sesiones y mecanismos de seguridad y autenticación.",
+      "Ejecución de la lógica y gestión de componentes de la aplicación."
+    ],
+    "correct": [
+      1,
+      3,
+      4
+    ],
+    "code": "",
+    "check": "",
+    "section": "4. Servidores de aplicacións",
+    "reference": "PDF original UD1, pág. 11",
+    "sourcePage": 11,
+    "conceptGroup": "U1-app-server"
+  },
+  {
+    "id": "DES-R19-U1-045",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "match",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Relaciona cada servidor de aplicaciones con su ámbito tecnológico o su fabricante.",
+    "solution": "Apache Tomcat: aplicaciones Java basadas en servlets.\n\nWildFly y Payara: aplicaciones del ecosistema Jakarta EE.\n\nWebLogic: servidor empresarial de Oracle.\n\nWebSphere: plataforma empresarial de IBM.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "4. Servidores de aplicacións",
+    "reference": "PDF original UD1, pág. 11",
+    "sourcePage": 11,
+    "conceptGroup": "U1-app-server",
+    "pairs": [
+      {
+        "left": "Apache Tomcat",
+        "right": "Aplicaciones Java basadas en servlets"
+      },
+      {
+        "left": "WildFly",
+        "right": "Ecosistema Jakarta EE"
+      },
+      {
+        "left": "WebLogic",
+        "right": "Servidor empresarial de Oracle"
+      },
+      {
+        "left": "WebSphere",
+        "right": "Plataforma empresarial de IBM"
+      }
+    ]
+  },
+  {
+    "id": "DES-R19-U1-046",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué producto de la lista está orientado a ejecutar aplicaciones Java basadas en servlets?",
+    "solution": "Tomcat proporciona un entorno para aplicaciones Java basadas en servlets.\n\nLos otros tres se presentan en el apartado de servidores web y tienen como responsabilidad principal atender peticiones HTTP y servir recursos.",
+    "options": [
+      "Apache HTTP Server.",
+      "Microsoft IIS.",
+      "Nginx.",
+      "Apache Tomcat."
     ],
     "correct": [
       3
     ],
     "code": "",
     "check": "",
-    "section": "2.1. Iniciar, parar e reiniciar Apache"
+    "section": "4. Servidores de aplicacións",
+    "reference": "PDF original UD1, pág. 11",
+    "sourcePage": 11,
+    "conceptGroup": "U1-app-server"
   },
   {
-    "id": "DEP-U2-005",
+    "id": "DES-R19-U1-047",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Cita dos servidores de aplicaciones que implementen tecnologías de la plataforma Jakarta EE.",
+    "solution": "Dos ejemplos: WildFly y Payara.\n\nAmbos están orientados a aplicaciones Jakarta EE. Tomcat se caracteriza por ejecutar aplicaciones Java basadas en servlets; no equivale a Apache HTTP Server.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "4. Servidores de aplicacións",
+    "reference": "PDF original UD1, pág. 11",
+    "sourcePage": 11,
+    "conceptGroup": "U1-jakarta"
+  },
+  {
+    "id": "DES-R19-U2-001",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "order",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Ordena las operaciones del ciclo básico de atención de una petición HTTP en un servidor web.",
+    "solution": "1. Escuchar en el puerto TCP configurado.\n\n2. Recibir la petición del cliente.\n\n3. Localizar el recurso solicitado.\n\n4. Enviar la respuesta por la conexión correspondiente.\n\nSi el recurso no se encuentra, el ejemplo básico devuelve 404 Not Found.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "1. Introdución aos servidores web — Funcionamento básico",
+    "reference": "PDF original UD2, pág. 1",
+    "sourcePage": 1,
+    "conceptGroup": "U2-http",
+    "sequence": [
+      "Escuchar en el puerto TCP configurado",
+      "Recibir la petición del cliente",
+      "Buscar el recurso solicitado",
+      "Enviar el recurso o devolver un error 404 si no se encuentra"
+    ]
+  },
+  {
+    "id": "DES-R19-U2-002",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué operación vuelve a cargar la configuración sin detener completamente el servicio?",
-    "solution": "reload aplica los cambios de configuración sin realizar una parada completa.",
+    "prompt": "Un cliente se conecta a Apache por el puerto correcto y recibe una respuesta HTTP 404. ¿Qué indica ese código de estado?",
+    "solution": "404 Not Found indica que el recurso solicitado no se ha encontrado. El servidor sí ha podido responder a la petición. No equivale a 401 Unauthorized ni a 403 Forbidden.",
     "options": [
-      "reload",
-      "disable",
-      "stop",
-      "purge"
+      "El servidor no está escuchando en ese puerto.",
+      "El cliente no ha superado la autenticación.",
+      "El recurso existe pero se ha prohibido necesariamente el acceso.",
+      "El servidor no ha encontrado el recurso solicitado."
     ],
     "correct": [
-      0
+      3
     ],
     "code": "",
     "check": "",
-    "section": "2.1. Iniciar, parar e reiniciar Apache"
+    "section": "1. Introdución aos servidores web — Funcionamento básico",
+    "reference": "PDF original UD2, pág. 1",
+    "sourcePage": 1,
+    "conceptGroup": "U2-http"
   },
   {
-    "id": "DEP-U2-006",
+    "id": "DES-R19-U2-003",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "multi",
-    "level": "alto",
+    "level": "medio",
     "origin": "temario",
-    "prompt": "Selecciona los comandos válidos del temario para comprobar la configuración de Apache.",
-    "solution": "Ambos comandos de Apache permiten verificar la sintaxis.",
+    "prompt": "¿Qué afirmaciones sobre Apache HTTP Server, IIS y Nginx son correctas? Selecciona todas las que correspondan.",
+    "solution": "Apache HTTP Server: código abierto, disponible para Windows y Linux.\n\nIIS: software propietario de Microsoft integrado en Windows Server.\n\nNginx: código abierto y adecuado para numerosas conexiones simultáneas.\n\nNginx no es un contenedor Java de servlets (ese papel corresponde a Tomcat) e IIS no es un módulo de Apache.",
     "options": [
-      "apache2ctl configtest",
-      "apache2ctl checkphp",
-      "a2ensite -t",
-      "sudo apache2 syntax",
-      "apache2ctl -t"
+      "Apache es de código abierto y dispone de versiones para Windows y Linux.",
+      "Nginx es un servidor de aplicaciones Java basado en servlets.",
+      "IIS es software propietario de Microsoft integrado en Windows Server.",
+      "Nginx es de código abierto y resulta adecuado para numerosos accesos.",
+      "IIS es un módulo de Apache disponible solo en Linux."
     ],
     "correct": [
       0,
-      4
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.1. Iniciar, parar e reiniciar Apache"
-  },
-  {
-    "id": "DEP-U2-007",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Cuál es la diferencia entre restart y reload?",
-    "solution": "restart detiene y arranca de nuevo el servicio; reload vuelve a cargar la configuración, normalmente sin una parada completa.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.1. Iniciar, parar e reiniciar Apache"
-  },
-  {
-    "id": "DEP-U2-008",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Indica dos comandos de Apache para inspeccionar módulos y sitios virtuales.",
-    "solution": "apache2ctl -M muestra los módulos cargados; apache2ctl -S muestra la configuración de los sitios virtuales.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.1. Iniciar, parar e reiniciar Apache"
-  },
-  {
-    "id": "DEP-U2-009",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Escribe los comandos para comprobar la sintaxis y, solo si está correcta, recargar Apache dentro de un contenedor Ubuntu sin systemd.",
-    "solution": "apache2ctl configtest\nservice apache2 reload",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "Debe haber configtest antes de service apache2 reload.",
-    "section": "2.1. Iniciar, parar e reiniciar Apache",
-    "scenario": "Has editado un VirtualHost dentro de un contenedor Docker. El profesor pide que primero compruebes la configuración y después apliques los cambios.",
-    "hints": [
-      "Recuerda qué comando comprueba errores de configuración sin reiniciar.",
-      "En el contenedor se trabajó con service, no con systemctl."
-    ],
-    "codeTask": "write",
-    "exampleInput": "Configuración Apache editada; servicio apache2 ya iniciado.",
-    "exampleOutput": "Si hay Syntax OK, Apache recarga la configuración."
-  },
-  {
-    "id": "DEP-U2-010",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Cuál es el directorio base de configuración de Apache en Ubuntu 24 según el temario?",
-    "solution": "La configuración principal está bajo /etc/apache2; el DocumentRoot por defecto es /var/www/html.",
-    "options": [
-      "/etc/apache2",
-      "/usr/bin/httpd.conf",
-      "/home/ubuntu/sites",
-      "/var/www/html"
-    ],
-    "correct": [
-      0
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.2. Ficheiros de configuración"
-  },
-  {
-    "id": "DEP-U2-011",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué archivo suele contener las directivas Listen de Apache en Ubuntu?",
-    "solution": "ports.conf define la escucha de puertos; apache2.conf incorpora otras configuraciones.",
-    "options": [
-      "access.log",
-      "envvars",
-      "ports.conf",
-      "000-default.html"
-    ],
-    "correct": [
-      2
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.2. Ficheiros de configuración"
-  },
-  {
-    "id": "DEP-U2-012",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué diferencia tienen sites-available y sites-enabled?",
-    "solution": "a2ensite suele crear enlaces de enabled hacia la configuración disponible.",
-    "options": [
-      "available contiene configuraciones disponibles y enabled enlaces simbólicos a sitios activados.",
-      "Son directorios idénticos sin función distinta.",
-      "enabled almacena los logs y available ejecutables PHP.",
-      "Solo available contiene los recursos HTML."
-    ],
-    "correct": [
-      0
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.2. Ficheiros de configuración"
-  },
-  {
-    "id": "DEP-U2-013",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué comando habilita un módulo de Apache que está disponible pero no activo?",
-    "solution": "a2enmod es para módulos; a2ensite para VirtualHosts y a2enconf para configuraciones adicionales.",
-    "options": [
-      "a2ensite",
-      "a2dissite",
-      "a2enmod",
-      "a2enconf"
-    ],
-    "correct": [
-      2
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.2. Ficheiros de configuración"
-  },
-  {
-    "id": "DEP-U2-014",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Selecciona afirmaciones correctas sobre los archivos de configuración de Apache.",
-    "solution": "Algunos argumentos sí pueden distinguir mayúsculas/minúsculas; la barra invertida al fin de línea permite continuidad bajo condiciones concretas.",
-    "options": [
-      "Los comentarios pueden añadirse al final de cualquier directiva.",
-      "apache2.conf es el archivo principal en Ubuntu.",
-      "Los comentarios pueden empezar por # en una línea aparte.",
-      "Los nombres de las directivas no distinguen mayúsculas/minúsculas.",
-      "Los espacios en un argumento no requieren nunca comillas."
-    ],
-    "correct": [
-      1,
       2,
       3
     ],
     "code": "",
     "check": "",
-    "section": "2.2. Ficheiros de configuración"
+    "section": "1. Introdución aos servidores web — Software de servidor web",
+    "reference": "PDF original UD2, pág. 1",
+    "sourcePage": 1,
+    "conceptGroup": "U2-servers"
   },
   {
-    "id": "DEP-U2-015",
+    "id": "DES-R19-U2-004",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Relaciona los pares sites, mods y conf con el propósito de sus carpetas available/enabled.",
-    "solution": "sites organiza VirtualHosts; mods gestiona módulos; conf organiza configuraciones adicionales. available almacena configuraciones y enabled referencias a las habilitadas.",
+    "prompt": "¿Qué diferencia existe entre Cloudflare y un servidor web como Apache o Nginx instalado en nuestro servidor?",
+    "solution": "Cloudflare: plataforma externa de servicios en la nube que puede complementar la infraestructura web con CDN, proxy inverso y protección frente a determinados ataques.\n\nApache y Nginx: software que podemos instalar en nuestro servidor para atender peticiones web.\n\nUna plataforma intermediaria no sustituye necesariamente al servidor de origen.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2.2. Ficheiros de configuración"
+    "section": "1. Introdución aos servidores web — Cloudflare",
+    "reference": "PDF original UD2, pág. 2",
+    "sourcePage": 2,
+    "conceptGroup": "U2-cloudflare"
   },
   {
-    "id": "DEP-U2-016",
+    "id": "DES-R19-U2-005",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Un sitio recibe visitantes de varios países y su servidor de origen sufre picos de tráfico. Explica cómo pueden ayudar las funciones de CDN, proxy inverso y seguridad de Cloudflare.",
+    "solution": "CDN: distribuye copias de determinados recursos en ubicaciones próximas a los visitantes, reduciendo latencia y parte de la carga del origen.\n\nProxy inverso: recibe las peticiones por delante del servidor de origen y las reenvía cuando es necesario.\n\nSeguridad: puede ayudar a mitigar ataques como DDoS.\n\nEstas funciones se complementan; el servidor de origen sigue siendo necesario para las solicitudes que debe procesar.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "1. Introdución aos servidores web — Cloudflare",
+    "reference": "PDF original UD2, pág. 2",
+    "sourcePage": 2,
+    "conceptGroup": "U2-cloudflare"
+  },
+  {
+    "id": "DES-R19-U2-006",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Interpreta estos comandos en una máquina virtual Ubuntu. Distingue iniciar el servicio ahora de configurar su inicio automático.",
+    "solution": "Preparación\n• apt update: actualiza la información de los repositorios.\n• apt install apache2 -y: instala Apache y acepta automáticamente las confirmaciones.\n\nGestión del servicio\n• systemctl start: inicia Apache en ese momento.\n• systemctl enable: configura su inicio automático.\n• systemctl status: consulta el estado (active (running) indica que está en ejecución).\n\nDiferencia clave: enable no implica necesariamente que el servicio se inicie inmediatamente.",
+    "options": [],
+    "correct": [],
+    "code": "sudo apt update\nsudo apt install apache2 -y\nsudo systemctl start apache2\nsudo systemctl enable apache2\nsudo systemctl status apache2",
+    "check": "",
+    "section": "2. Servidor web Apache — Instalación de Apache",
+    "reference": "PDF original UD2, pág. 3",
+    "sourcePage": 3,
+    "conceptGroup": "U2-install"
+  },
+  {
+    "id": "DES-R19-U2-007",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Una máquina virtual Ubuntu utiliza systemd, pero un contenedor Ubuntu ejecuta una consola sin systemd como proceso de inicio. ¿Por qué se utiliza systemctl en la primera y service apache2 start en el segundo?",
+    "solution": "Máquina virtual: dispone de systemd como sistema de inicio; systemctl gestiona sus servicios.\n\nContenedor: en el entorno indicado no se está ejecutando systemd como proceso de inicio; se utiliza service para gestionar Apache.\n\nLa diferencia depende del entorno, no de que Apache sea un servidor distinto.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2. Servidor web Apache — Instalación de Apache",
+    "reference": "PDF original UD2, págs. 3-4",
+    "sourcePage": 3,
+    "conceptGroup": "U2-install"
+  },
+  {
+    "id": "DES-R19-U2-008",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "match",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Relaciona los ficheros o directorios de Apache con su función.",
-    "solution": "apache2.conf → Configuración principal.; ports.conf → Puertos de escucha y Listen.; envvars → Variables de entorno de los scripts de Apache.; sites-enabled → Enlaces a VirtualHosts activados.",
+    "prompt": "Relaciona las operaciones de gestión de Apache con su efecto.",
+    "solution": "start: inicia Apache.\n\nstop: detiene Apache.\n\nrestart: detiene y vuelve a iniciar el servicio.\n\nreload: recarga la configuración sin detener completamente el servicio.\n\nstatus: consulta el estado sin aplicar cambios.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2.2. Ficheiros de configuración",
+    "section": "2.1. Iniciar, parar e reiniciar Apache",
+    "reference": "PDF original UD2, pág. 4",
+    "sourcePage": 4,
+    "conceptGroup": "U2-service",
+    "pairs": [
+      {
+        "left": "start",
+        "right": "Inicia el servicio"
+      },
+      {
+        "left": "stop",
+        "right": "Detiene el servicio"
+      },
+      {
+        "left": "restart",
+        "right": "Detiene e inicia de nuevo el servicio"
+      },
+      {
+        "left": "reload",
+        "right": "Vuelve a cargar la configuración sin detener completamente el servicio"
+      },
+      {
+        "left": "status",
+        "right": "Consulta el estado del servicio"
+      }
+    ]
+  },
+  {
+    "id": "DES-R19-U2-009",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Has modificado un fichero de Apache y el servicio está funcionando. ¿Qué diferencia hay entre recargarlo y reiniciarlo?",
+    "solution": "reload: recarga la configuración sin detener completamente Apache.\n\nrestart: detiene y vuelve a iniciar el servicio.\n\nAmbos pueden aplicar cambios. Antes conviene validar la sintaxis para evitar introducir una configuración incorrecta.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.1. Iniciar, parar e reiniciar Apache",
+    "reference": "PDF original UD2, pág. 4",
+    "sourcePage": 4,
+    "conceptGroup": "U2-reload"
+  },
+  {
+    "id": "DES-R19-U2-010",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué comprueba el siguiente comando? Explica qué significa Syntax OK y si confirma por sí solo que una página es accesible.",
+    "solution": "Comprueba la sintaxis de los archivos de configuración de Apache; apache2ctl -t realiza la misma comprobación. Syntax OK significa que no se han encontrado errores sintácticos en la configuración.\n\nNo demuestra que el servicio esté iniciado ni que DNS, permisos o acceso a una página funcionen. Es recomendable ejecutarlo antes de recargar o reiniciar.",
+    "options": [],
+    "correct": [],
+    "code": "apache2ctl configtest",
+    "check": "",
+    "section": "2.1. Iniciar, parar e reiniciar Apache — Comprobar a configuración",
+    "reference": "PDF original UD2, pág. 5",
+    "sourcePage": 5,
+    "conceptGroup": "U2-configtest",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-011",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Quieres consultar los sitios virtuales configurados en Apache, no sus módulos. ¿Qué comando es el adecuado?",
+    "solution": "La opción -S muestra información de los VirtualHosts. -M muestra módulos cargados; -t comprueba la sintaxis y status informa del estado del servicio.",
+    "options": [
+      "apache2ctl -t",
+      "apache2ctl -M",
+      "apache2ctl -S",
+      "service apache2 status"
+    ],
+    "correct": [
+      2
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.1. Iniciar, parar e reiniciar Apache — Comprobar a configuración",
+    "reference": "PDF original UD2, pág. 5",
+    "sourcePage": 5,
+    "conceptGroup": "U2-diagnostic"
+  },
+  {
+    "id": "DES-R19-U2-012",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "order",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Ordena las acciones para aplicar de forma prudente un cambio en la configuración de Apache que está en ejecución.",
+    "solution": "Primero se guarda el cambio, después se valida la sintaxis y solo si es correcta se aplica la configuración.\n\nVerificar el sitio permite distinguir una configuración sintácticamente válida de un funcionamiento correcto.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.1. Iniciar, parar e reiniciar Apache — Comprobar a configuración",
+    "reference": "PDF original UD2, pág. 5",
+    "sourcePage": 5,
+    "conceptGroup": "U2-apply",
+    "sequence": [
+      "Editar y guardar el fichero de configuración",
+      "Comprobar la sintaxis con apache2ctl configtest",
+      "Si la comprobación es correcta, recargar el servicio Apache",
+      "Comprobar el funcionamiento del sitio afectado"
+    ]
+  },
+  {
+    "id": "DES-R19-U2-013",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "multi",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Selecciona las reglas correctas de escritura de directivas en los archivos de configuración de Apache.",
+    "solution": "Reglas correctas\n• Los nombres de las directivas no distinguen mayúsculas de minúsculas, pero algunos argumentos sí.\n• Una barra invertida al final de la línea, sin espacios posteriores, permite continuar la directiva.\n• Las comillas agrupan argumentos que contienen espacios.\n\nLos comentarios deben ocupar una línea independiente; no se añaden al final de una directiva.",
+    "options": [
+      "Los nombres de las directivas no distinguen mayúsculas y minúsculas.",
+      "Se pueden añadir comentarios con # al final de cualquier directiva.",
+      "Una barra invertida al final de la línea puede continuar una directiva en la siguiente.",
+      "Los argumentos que contienen espacios se escriben entre comillas.",
+      "Todos los argumentos de las directivas son siempre insensibles a mayúsculas y minúsculas."
+    ],
+    "correct": [
+      0,
+      2,
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.2. Ficheiros de configuración de Apache — Regras de sintaxe",
+    "reference": "PDF original UD2, pág. 5",
+    "sourcePage": 5,
+    "conceptGroup": "U2-syntax"
+  },
+  {
+    "id": "DES-R19-U2-014",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Se quiere configurar una ruta física que contiene espacios y añadir un comentario. Localiza los dos problemas de escritura del ejemplo.",
+    "solution": "Problema 1: /var/www/mi sitio contiene un espacio. Se debe escribir entre comillas para que sea un solo argumento.\n\nProblema 2: el comentario no debe estar al final de la directiva; necesita su propia línea.\n\nConfiguración corregida:\n# contenido principal\nDocumentRoot \"/var/www/mi sitio\"",
+    "options": [],
+    "correct": [],
+    "code": "DocumentRoot /var/www/mi sitio # contenido principal",
+    "check": "",
+    "section": "2.2. Ficheiros de configuración de Apache — Regras de sintaxe",
+    "reference": "PDF original UD2, pág. 5",
+    "sourcePage": 5,
+    "conceptGroup": "U2-syntax-comment",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-015",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Relaciona los elementos de /etc/apache2 con su función.",
+    "solution": "apache2.conf: archivo principal e inclusiones de configuración.\n\nports.conf: directivas de escucha.\n\nsites-available: configuraciones de sitios disponibles.\n\nmods-available: configuraciones de módulos disponibles.\n\nconf-available: configuraciones adicionales disponibles.\n\nQue un archivo esté disponible no significa que esté habilitado.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.2. Ficheiros de configuración de Apache — Directorio de configuración",
+    "reference": "PDF original UD2, pág. 6",
+    "sourcePage": 6,
+    "conceptGroup": "U2-configfiles",
     "pairs": [
       {
         "left": "apache2.conf",
-        "right": "Configuración principal."
+        "right": "Configuración principal que incorpora otros ficheros"
       },
       {
         "left": "ports.conf",
-        "right": "Puertos de escucha y Listen."
+        "right": "Configuración de los puertos de escucha"
       },
       {
-        "left": "envvars",
-        "right": "Variables de entorno de los scripts de Apache."
+        "left": "sites-available",
+        "right": "Ficheros disponibles de sitios virtuales"
       },
       {
-        "left": "sites-enabled",
-        "right": "Enlaces a VirtualHosts activados."
+        "left": "mods-available",
+        "right": "Configuración disponible de módulos"
+      },
+      {
+        "left": "conf-available",
+        "right": "Configuraciones adicionales disponibles"
       }
     ]
   },
   {
-    "id": "DEP-U2-017",
+    "id": "DES-R19-U2-016",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Explica la diferencia entre los directorios available y enabled de Apache en Ubuntu.",
+    "solution": "available: contiene configuraciones que se pueden habilitar.\n\nenabled: contiene enlaces simbólicos hacia las configuraciones de available que están habilitadas.\n\nSe usa en sites, mods y conf. Crear un fichero en available no implica que Apache lo cargue automáticamente.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.2. Ficheiros de configuración de Apache — Directorio de configuración",
+    "reference": "PDF original UD2, pág. 6",
+    "sourcePage": 6,
+    "conceptGroup": "U2-configfiles"
+  },
+  {
+    "id": "DES-R19-U2-017",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Se ha creado este archivo de sitio, pero no existe el enlace correspondiente en sites-enabled. ¿Está habilitado el sitio por el mero hecho de existir el fichero?",
+    "solution": "No. En la organización de Ubuntu que describen los apuntes, sites-available contiene configuraciones disponibles y sites-enabled contiene los enlaces de las habilitadas.\n\nSe puede habilitar mediante a2ensite web1.conf y, tras validar la configuración, aplicarla al servicio. Se presupone la configuración estándar de inclusiones.",
+    "options": [],
+    "correct": [],
+    "code": "/etc/apache2/sites-available/web1.conf",
+    "check": "",
+    "section": "2.2. Ficheiros de configuración de Apache — Directorio de configuración",
+    "reference": "PDF original UD2, pág. 6",
+    "sourcePage": 6,
+    "conceptGroup": "U2-site-enable",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-018",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "En una instalación estándar de Apache en Ubuntu, ¿qué fichero contiene la configuración del sitio virtual HTTP predeterminado?",
+    "solution": "000-default.conf contiene la configuración del sitio virtual por defecto. /var/www/html es su directorio raíz habitual, no el fichero de configuración. ports.conf controla escuchas y mpm_prefork.conf configura el módulo de procesamiento.",
+    "options": [
+      "/var/www/html/index.html",
+      "/etc/apache2/sites-available/000-default.conf",
+      "/etc/apache2/ports.conf",
+      "/etc/apache2/mods-enabled/mpm_prefork.conf"
+    ],
+    "correct": [
+      1
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.2. Ficheiros de configuración de Apache — Directorio de configuración",
+    "reference": "PDF original UD2, pág. 6",
+    "sourcePage": 6,
+    "conceptGroup": "U2-configfiles"
+  },
+  {
+    "id": "DES-R19-U2-019",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "match",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Relaciona los comandos con su propósito.",
-    "solution": "a2ensite → Activar sitio virtual.; a2dismod → Desactivar módulo.; a2enconf → Activar configuración adicional.; a2dissite → Desactivar sitio virtual.",
+    "prompt": "Relaciona cada comando con el elemento de configuración que habilita o deshabilita.",
+    "solution": "Sitios: a2ensite / a2dissite.\n\nMódulos: a2enmod / a2dismod.\n\nConfiguraciones adicionales: a2enconf / a2disconf.\n\nGestionan los enlaces de los directorios enabled. No equivalen a start, stop o reload, que gestionan el servicio Apache.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2.2. Ficheiros de configuración",
+    "section": "2.2. Ficheiros de configuración de Apache — envvars e habilitación",
+    "reference": "PDF original UD2, pág. 7",
+    "sourcePage": 7,
+    "conceptGroup": "U2-enable",
     "pairs": [
       {
-        "left": "a2ensite",
-        "right": "Activar sitio virtual."
+        "left": "a2ensite / a2dissite",
+        "right": "Sitios virtuales"
       },
       {
-        "left": "a2dismod",
-        "right": "Desactivar módulo."
+        "left": "a2enmod / a2dismod",
+        "right": "Módulos"
       },
       {
-        "left": "a2enconf",
-        "right": "Activar configuración adicional."
-      },
-      {
-        "left": "a2dissite",
-        "right": "Desactivar sitio virtual."
+        "left": "a2enconf / a2disconf",
+        "right": "Configuraciones adicionales"
       }
     ]
   },
   {
-    "id": "DEP-U2-018",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "order",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Ordena el procedimiento seguro para activar un nuevo sitio virtual en Apache.",
-    "solution": "Crear su fichero de configuración en sites-available. → Habilitar el sitio con a2ensite. → Comprobar configuración mediante apache2ctl configtest. → Aplicar los cambios con reload. → Probar su respuesta HTTP en el navegador.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.2. Ficheiros de configuración",
-    "sequence": [
-      "Crear su fichero de configuración en sites-available.",
-      "Habilitar el sitio con a2ensite.",
-      "Comprobar configuración mediante apache2ctl configtest.",
-      "Aplicar los cambios con reload.",
-      "Probar su respuesta HTTP en el navegador."
-    ]
-  },
-  {
-    "id": "DEP-U2-019",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Has creado el archivo web1.conf en sites-available. Escribe los comandos para habilitar ese sitio, validar la sintaxis y recargar Apache.",
-    "solution": "sudo a2ensite web1.conf\nsudo apache2ctl configtest\nsudo systemctl reload apache2",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "a2ensite, comprobación de sintaxis y reload deben aparecer en ese orden.",
-    "section": "2.2. Ficheiros de configuración",
-    "scenario": "Trabajas en una máquina virtual Ubuntu 24 con Apache en ejecución. La configuración del sitio ya existe.",
-    "hints": [
-      "Primero activa la configuración disponible.",
-      "No apliques cambios sin comprobar la sintaxis."
-    ],
-    "codeTask": "write",
-    "exampleInput": "Fichero /etc/apache2/sites-available/web1.conf",
-    "exampleOutput": "El VirtualHost queda habilitado tras un Syntax OK y recarga."
-  },
-  {
-    "id": "DEP-U2-020",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué permite un VirtualHost en Apache?",
-    "solution": "Un servidor puede servir varios dominios mediante VirtualHosts, incluso con la misma IP.",
-    "options": [
-      "Iniciar varias máquinas virtuales Ubuntu.",
-      "Alojar varios sitios con configuraciones y DocumentRoot propios en un mismo servidor.",
-      "Cifrar todos los puertos automáticamente.",
-      "Convertir PHP en un navegador."
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.3. Sitios virtuais"
-  },
-  {
-    "id": "DEP-U2-021",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué directiva establece dónde se buscan los archivos del sitio?",
-    "solution": "DocumentRoot es la raíz de documentos web; ServerRoot es el directorio base de configuración.",
-    "options": [
-      "ErrorLog",
-      "DocumentRoot",
-      "ServerName",
-      "ServerRoot"
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.4. Directivas básicas"
-  },
-  {
-    "id": "DEP-U2-022",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué directiva controla los nombres de archivo de inicio al visitar un directorio?",
-    "solution": "DirectoryIndex permite buscar index.html, index.php, etc. en el orden indicado.",
-    "options": [
-      "Listen",
-      "DirectoryIndex",
-      "CustomLog",
-      "DocumentRoot"
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.4. Directivas básicas"
-  },
-  {
-    "id": "DEP-U2-023",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué directiva permite asociar una URL con un directorio físico fuera de DocumentRoot?",
-    "solution": "Alias realiza un mapeo URL a una ruta del sistema de archivos.",
-    "options": [
-      "Alias",
-      "AuthName",
-      "Options",
-      "KeepAlive"
-    ],
-    "correct": [
-      0
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.4. Directivas básicas"
-  },
-  {
-    "id": "DEP-U2-024",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué directiva devuelve una respuesta para que el navegador visite otra URL?",
-    "solution": "Redirect provoca una nueva petición a otra URL; Alias no obliga a cambiar la URL visible.",
-    "options": [
-      "Redirect",
-      "Alias",
-      "DirectoryIndex",
-      "ServerRoot"
-    ],
-    "correct": [
-      0
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.4. Directivas básicas"
-  },
-  {
-    "id": "DEP-U2-025",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Selecciona afirmaciones correctas sobre las directivas básicas de Apache.",
-    "solution": "Cada directiva actúa sobre una responsabilidad distinta.",
-    "options": [
-      "Alias y Redirect producen exactamente el mismo comportamiento en el navegador.",
-      "DocumentRoot indica el directorio de configuración global.",
-      "ErrorDocument permite personalizar páginas de error.",
-      "ServerName identifica el nombre del servidor, pero no configura por sí mismo DNS.",
-      "Listen determina puertos/IP donde Apache escucha."
-    ],
-    "correct": [
-      2,
-      3,
-      4
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.4. Directivas básicas"
-  },
-  {
-    "id": "DEP-U2-026",
+    "id": "DES-R19-U2-020",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Explica cómo elige Apache el VirtualHost cuando varios comparten una IP y puerto.",
-    "solution": "Puede utilizar el nombre de dominio indicado en la petición HTTP (Host) para seleccionar el VirtualHost configurado con ese nombre. Si no hay coincidencia, se aplica el sitio por defecto de esa IP:puerto.",
+    "prompt": "¿Qué tipo de información contiene envvars y cómo se diferencia de ports.conf?",
+    "solution": "envvars: contiene variables de entorno usadas por los scripts de Apache, como el usuario, grupo y directorio de registros.\n\nports.conf: contiene directivas Listen que determinan las escuchas del servidor.\n\nEl primero establece parámetros del entorno; el segundo, dónde escucha Apache.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2.3. Sitios virtuais"
+    "section": "2.2. Ficheiros de configuración de Apache — envvars e habilitación",
+    "reference": "PDF original UD2, pág. 7",
+    "sourcePage": 7,
+    "conceptGroup": "U2-enable"
   },
   {
-    "id": "DEP-U2-027",
+    "id": "DES-R19-U2-021",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Compara Alias y Redirect indicando qué ocurre con la URL del navegador.",
-    "solution": "Alias sirve internamente un recurso de otra ruta física manteniendo la URL solicitada; Redirect responde con un código de redirección para que el cliente haga una nueva petición a otra URL.",
+    "prompt": "¿Qué es un VirtualHost y cómo puede Apache alojar varios dominios en una sola dirección IP?",
+    "solution": "Un VirtualHost permite configurar varios sitios web dentro de una misma instancia de Apache, cada uno con su propia configuración y directorio raíz.\n\nEn sitios virtuales basados en nombre, Apache utiliza el nombre solicitado por el cliente para seleccionar el sitio entre los que corresponden a la IP y puerto.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2.4. Directivas básicas"
-  },
-  {
-    "id": "DEP-U2-028",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué diferencia hay entre ServerRoot y DocumentRoot?",
-    "solution": "ServerRoot es la base de configuración/archivos internos de Apache; DocumentRoot es el directorio desde donde se sirven documentos web.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.4. Directivas básicas"
-  },
-  {
-    "id": "DEP-U2-029",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "match",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Relaciona cada directiva con su finalidad.",
-    "solution": "ServerName → Nombre del servidor o sitio.; Listen → Puerto o IP de escucha.; DirectoryIndex → Archivos de inicio en directorios.; ErrorLog → Ruta de registro de errores.; ErrorDocument → Respuesta personalizada de error.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.4. Directivas básicas",
-    "pairs": [
-      {
-        "left": "ServerName",
-        "right": "Nombre del servidor o sitio."
-      },
-      {
-        "left": "Listen",
-        "right": "Puerto o IP de escucha."
-      },
-      {
-        "left": "DirectoryIndex",
-        "right": "Archivos de inicio en directorios."
-      },
-      {
-        "left": "ErrorLog",
-        "right": "Ruta de registro de errores."
-      },
-      {
-        "left": "ErrorDocument",
-        "right": "Respuesta personalizada de error."
-      }
-    ]
-  },
-  {
-    "id": "DEP-U2-030",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Analiza esta configuración. ¿Qué archivo buscará Apache cuando el cliente visite / si ambos archivos existen?",
-    "solution": "Buscará /var/www/html/index.html antes de index.php porque aparece primero en DirectoryIndex.",
-    "options": [],
-    "correct": [],
-    "code": "DocumentRoot \"/var/www/html\"\nDirectoryIndex index.html index.php",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.4. Directivas básicas",
-    "scenario": "El directorio /var/www/html contiene index.html e index.php.",
-    "codeTask": "interpret"
-  },
-  {
-    "id": "DEP-U2-031",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Interpreta la configuración y explica qué ocurre cuando se solicita /docs/info.html.",
-    "solution": "Apache intentará servir /srv/manuales/info.html, sujeto a permisos y reglas de acceso; la URL /docs/info.html permanece igual.",
-    "options": [],
-    "correct": [],
-    "code": "DocumentRoot /var/www/html\nAlias /docs/ /srv/manuales/",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.4. Directivas básicas",
-    "scenario": "Existe el archivo /srv/manuales/info.html y los permisos permiten acceder.",
-    "codeTask": "interpret"
-  },
-  {
-    "id": "DEP-U2-032",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Escribe un VirtualHost de Apache para www.tenda.test en el puerto 80, con DocumentRoot /var/www/tenda.",
-    "solution": "<VirtualHost *:80>\n    ServerName www.tenda.test\n    DocumentRoot /var/www/tenda\n</VirtualHost>",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "Incluir bloque VirtualHost, ServerName y DocumentRoot correctos.",
     "section": "2.3. Sitios virtuais",
-    "scenario": "Tienes un servidor Apache Ubuntu que debe servir los ficheros de una tienda alojados en /var/www/tenda.",
-    "hints": [
-      "El bloque necesita la dirección y el puerto.",
-      "El dominio se indica con ServerName, no con Listen."
-    ],
-    "codeTask": "write",
-    "exampleInput": "Dominio: www.tenda.test; puerto: 80; raíz: /var/www/tenda.",
-    "exampleOutput": "Apache utiliza ese VirtualHost para peticiones dirigidas a www.tenda.test cuando el nombre se resuelve hasta el servidor y los permisos permiten el acceso."
+    "reference": "PDF original UD2, pág. 7",
+    "sourcePage": 7,
+    "conceptGroup": "U2-vhost"
   },
   {
-    "id": "DEP-U2-033",
+    "id": "DES-R19-U2-022",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "www.tenda.com y www.blog.com resuelven a la misma IP y se sirven desde directorios distintos. ¿Qué mecanismo permite a Apache distinguir los dos sitios?",
+    "solution": "Los VirtualHosts pueden compartir IP y puerto y tener diferentes ServerName y DocumentRoot.\n\nDirectoryIndex elige un archivo de inicio, Alias asocia una ruta URL y un certificado no sustituye la configuración del sitio virtual.",
+    "options": [
+      "Un fichero de certificados que selecciona por sí solo el DocumentRoot.",
+      "Un único Alias que convierte automáticamente cada dominio en un directorio.",
+      "Dos valores distintos de DirectoryIndex en un único sitio sin distinguir nombres.",
+      "Sitios virtuales basados en el nombre solicitado."
+    ],
+    "correct": [
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.3. Sitios virtuais",
+    "reference": "PDF original UD2, pág. 7",
+    "sourcePage": 7,
+    "conceptGroup": "U2-vhost"
+  },
+  {
+    "id": "DES-R19-U2-023",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Analiza las directivas. ¿En qué puertos escucha Apache y qué responsabilidad tiene ServerName? ¿Se crea automáticamente un registro DNS?",
+    "solution": "Listen 80 y Listen 8080: configuran escuchas en ambos puertos, en todas las interfaces si se pueden abrir.\n\nServerName: indica el nombre con el que se identifica el servidor.\n\nNo crea registros DNS. Ese nombre debe resolverse mediante DNS u otro mecanismo; tampoco abre por sí solo los puertos del firewall.",
+    "options": [],
+    "correct": [],
+    "code": "ServerName servidorweb.daw.lan\nListen 80\nListen 8080",
+    "check": "",
+    "section": "2.4. Directivas de configuración básicas — Identificación e escoita",
+    "reference": "PDF original UD2, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U2-listen"
+  },
+  {
+    "id": "DES-R19-U2-024",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Apache tiene únicamente Listen 8080, sin dirección IP explícita. ¿Qué describe esa directiva?",
+    "solution": "Listen indica en qué dirección y puerto Apache acepta conexiones. Si solo se especifica el puerto, se aplica a todas las interfaces. No configura dominios, redirecciones ni reglas del firewall.",
+    "options": [
+      "Redirige las peticiones del puerto 80 al 8080.",
+      "Crea un sitio virtual de nombre 8080.",
+      "Escucha en el puerto 8080 en todas las interfaces disponibles.",
+      "Permite automáticamente el tráfico 8080 en el firewall."
+    ],
+    "correct": [
+      2
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.4. Directivas de configuración básicas — Identificación e escoita",
+    "reference": "PDF original UD2, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U2-listen"
+  },
+  {
+    "id": "DES-R19-U2-025",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Con esta configuración, ¿qué ruta física corresponde a /exemplo.html y desde dónde se resuelve el Include relativo?",
+    "solution": "DocumentRoot: /var/www/html. Por tanto, /exemplo.html se asocia a /var/www/html/exemplo.html si no existen reglas especiales.\n\nServerRoot: /etc/apache2. Include ports.conf incorpora /etc/apache2/ports.conf porque la ruta relativa se resuelve desde ServerRoot.\n\nNo deben confundirse la raíz de configuración y la raíz del contenido web.",
+    "options": [],
+    "correct": [],
+    "code": "ServerRoot \"/etc/apache2\"\nInclude ports.conf\nDocumentRoot \"/var/www/html\"",
+    "check": "",
+    "section": "2.4. Directivas de configuración básicas — Localización dos ficheiros",
+    "reference": "PDF original UD2, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U2-roots"
+  },
+  {
+    "id": "DES-R19-U2-026",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Diferencia ServerRoot y DocumentRoot en Apache. Indica un ejemplo de ruta para cada una en Ubuntu.",
+    "solution": "ServerRoot: directorio base de configuración del servidor, por ejemplo /etc/apache2.\n\nDocumentRoot: directorio físico desde el que se sirven los documentos web, por ejemplo /var/www/html.\n\nCambiar DocumentRoot cambia la raíz del contenido, no la base de configuración de Apache.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.4. Directivas de configuración básicas — Localización dos ficheiros",
+    "reference": "PDF original UD2, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U2-roots"
+  },
+  {
+    "id": "DES-R19-U2-027",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "code",
     "level": "alto",
     "origin": "temario",
-    "prompt": "Configura una página de error personalizada para las respuestas 404 de tu sitio Apache.",
-    "solution": "ErrorDocument 404 /erros/404.html",
+    "prompt": "En un directorio existen inicio.php e index.html, pero no portada.html. ¿Qué archivo entrega Apache cuando se solicita la URL del directorio sin indicar un archivo?",
+    "solution": "Entrega inicio.php, siempre que sea accesible y no intervenga otra regla.\n\nApache busca los nombres en el orden indicado: portada.html no existe, inicio.php sí y por ello no necesita probar index.html.\n\nEl orden de DirectoryIndex, no el alfabético, determina la prioridad.",
+    "options": [],
+    "correct": [],
+    "code": "DirectoryIndex portada.html inicio.php index.html",
+    "check": "",
+    "section": "2.4. Directivas de configuración básicas — DirectoryIndex",
+    "reference": "PDF original UD2, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U2-index",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-028",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "En el directorio existen index.html e index.php. ¿Qué recurso se selecciona al solicitar /? ¿Qué cambiaría si se intercambiase el orden de los dos nombres?",
+    "solution": "Se selecciona index.php, suponiendo que ambos archivos son accesibles.\n\nSi se configura DirectoryIndex index.html index.php, se seleccionará index.html.\n\nDirectoryIndex determina el orden en que Apache prueba los recursos de inicio; no controla el acceso directo a los demás archivos.",
+    "options": [],
+    "correct": [],
+    "code": "DirectoryIndex index.php index.html",
+    "check": "",
+    "section": "2.4. Directivas de configuración básicas — DirectoryIndex",
+    "reference": "PDF original UD2, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U2-index",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-029",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué diferencia existe entre las dos directivas del ejemplo? ¿Qué recibe el cliente al pedir un recurso que no existe?",
+    "solution": "ErrorLog: establece el archivo donde Apache escribe los errores.\n\nErrorDocument 404: define el contenido personalizado que se entrega al producirse un 404.\n\nResultado: el cliente recibe /erros/error404.html si está disponible, conservándose el estado 404 al tratarse de una ruta local. La directiva no convierte en existente el recurso que faltaba.",
+    "options": [],
+    "correct": [],
+    "code": "ErrorLog \"/var/log/apache2/error.log\"\nErrorDocument 404 /erros/error404.html",
+    "check": "",
+    "section": "2.4. Directivas de configuración básicas — Rexistro e tratamento de erros",
+    "reference": "PDF original UD2, pág. 9",
+    "sourcePage": 9,
+    "conceptGroup": "U2-error",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-030",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Se quiere mostrar un mensaje personalizado cuando se deniega el acceso a un recurso, sin cambiar quién tiene permiso para acceder. ¿Qué directiva corresponde?",
+    "solution": "ErrorDocument personaliza el contenido asociado a un estado de error.\n\nRequire cambia la autorización; ErrorLog determina el archivo de registro; Redirect envía al navegador hacia otra URL.\n\nPersonalizar un 403 no concede acceso.",
+    "options": [
+      "ErrorLog \"Acceso non permitido\"",
+      "Require all granted",
+      "Redirect /privado /erros/403",
+      "ErrorDocument 403 \"Acceso non permitido\""
+    ],
+    "correct": [
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.4. Directivas de configuración básicas — Rexistro e tratamento de erros",
+    "reference": "PDF original UD2, pág. 9",
+    "sourcePage": 9,
+    "conceptGroup": "U2-error"
+  },
+  {
+    "id": "DES-R19-U2-031",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Suponiendo que los permisos permiten el acceso, ¿qué archivo físico se solicita al abrir /ciclos/daw/guia.pdf? ¿El navegador necesita cambiar de URL?",
+    "solution": "La petición se asocia a /home/usuario/daw/guia.pdf.\n\nAlias cambia la correspondencia entre la URL y el sistema de archivos, permitiendo servir contenido fuera de DocumentRoot.\n\nNo necesita redirigir al navegador a una nueva URL.",
+    "options": [],
+    "correct": [],
+    "code": "DocumentRoot /var/www/html\nAlias /ciclos/daw /home/usuario/daw",
+    "check": "",
+    "section": "2.4. Directivas de configuración básicas — Alias e Redirect",
+    "reference": "PDF original UD2, pág. 9",
+    "sourcePage": 9,
+    "conceptGroup": "U2-alias",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-032",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué sucede cuando un cliente solicita /antigo con esta configuración? Distingue el efecto de Redirect del de Alias.",
+    "solution": "Redirect: Apache envía una respuesta de redirección hacia https://servidor/novo. El navegador solicita la nueva URL.\n\nAlias: asocia una ruta URL a una ubicación física del servidor sin obligar al cliente a solicitar una URL diferente.",
+    "options": [],
+    "correct": [],
+    "code": "Redirect /antigo https://servidor/novo",
+    "check": "",
+    "section": "2.4. Directivas de configuración básicas — Alias e Redirect",
+    "reference": "PDF original UD2, pág. 9",
+    "sourcePage": 9,
+    "conceptGroup": "U2-redirect",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-033",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Un administrador quiere publicar documentos que están fuera del DocumentRoot manteniendo una ruta URL del mismo sitio. ¿Qué directiva debe elegir y por qué no le sirve Redirect para ese objetivo?",
+    "solution": "Debe utilizar Alias para asociar una ruta URL a la ubicación física de los documentos, y configurar los permisos correspondientes.\n\nRedirect comunica al navegador que debe solicitar otro destino; no establece por sí mismo una correspondencia entre una URL y un directorio físico.",
     "options": [],
     "correct": [],
     "code": "",
-    "check": "Debe usarse ErrorDocument, no Redirect.",
-    "section": "2.4. Directivas básicas",
-    "scenario": "En /var/www/html/erros/404.html existe una página creada para recursos no encontrados.",
-    "hints": [
-      "La respuesta personalizada no debe convertir 404 en 200."
-    ],
-    "codeTask": "write",
-    "exampleInput": "Petición a /recurso-que-no-existe",
-    "exampleOutput": "Se muestra la página /erros/404.html con estado 404 (si la configuración y el archivo son correctos)."
-  },
-  {
-    "id": "DEP-U2-034",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué bloque de Apache permite definir reglas para rutas físicas del sistema de archivos?",
-    "solution": "Directory selecciona rutas físicas; Location selecciona URLs.",
-    "options": [
-      "<Location>",
-      "<ProxyUser>",
-      "<VirtualHostName>",
-      "<Directory>"
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
     "check": "",
-    "section": "2.5. Directivas de bloque"
+    "section": "2.4. Directivas de configuración básicas — Alias e Redirect",
+    "reference": "PDF original UD2, pág. 9",
+    "sourcePage": 9,
+    "conceptGroup": "U2-alias"
   },
   {
-    "id": "DEP-U2-035",
+    "id": "DES-R19-U2-034",
     "subjectId": "despregamento",
     "unit": 2,
-    "kind": "single",
-    "level": "medio",
+    "kind": "code",
+    "level": "alto",
     "origin": "temario",
-    "prompt": "¿Qué bloque aplica reglas según el nombre de un archivo, sin importar su directorio dentro del ámbito configurado?",
-    "solution": "Files compara el nombre del fichero; FilesMatch permite expresiones regulares.",
-    "options": [
-      "<Location>",
-      "<KeepAlive>",
-      "<Listen>",
-      "<Files>"
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
+    "prompt": "¿Qué dos funcionalidades modifica esta directiva? Explica la diferencia entre los signos + y -.",
+    "solution": "+Indexes: habilita el listado automático cuando no existe un fichero de índice.\n\n-FollowSymLinks: deshabilita el seguimiento de enlaces simbólicos.\n\nLos signos + y - modifican las opciones heredadas en lugar de reemplazar todo el conjunto. El listado sigue dependiendo del módulo y de los permisos.",
+    "options": [],
+    "correct": [],
+    "code": "Options +Indexes -FollowSymLinks",
     "check": "",
-    "section": "2.5. Directivas de bloque"
+    "section": "2.4. Directivas de configuración básicas — Options",
+    "reference": "PDF original UD2, pág. 9",
+    "sourcePage": 9,
+    "conceptGroup": "U2-options",
+    "codeTask": "interpret"
   },
   {
-    "id": "DEP-U2-036",
+    "id": "DES-R19-U2-035",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué significa Require all denied?",
-    "solution": "Require all denied es autorización, no un sistema completo de autenticación.",
+    "prompt": "Desactivar Indexes impide siempre acceder a los archivos individuales de un directorio.",
+    "solution": "Options -Indexes solo impide el listado automático del directorio cuando no se encuentra un fichero de índice. Si se conoce la URL de un archivo y los permisos lo permiten, puede accederse directamente a él.",
     "options": [
-      "Permitir solo archivos HTML.",
-      "Denegar el acceso a todos los clientes para el recurso seleccionado.",
-      "Pedir automáticamente usuario y contraseña por HTTP Basic.",
-      "Mostrar un índice de directorios."
+      "Verdadero",
+      "Falso"
     ],
     "correct": [
       1
     ],
     "code": "",
     "check": "",
-    "section": "2.5. Directivas de bloque"
+    "section": "2.4. Directivas de configuración básicas — Options",
+    "reference": "PDF original UD2, pág. 9",
+    "sourcePage": 9,
+    "conceptGroup": "U2-options",
+    "format": "true-false"
   },
   {
-    "id": "DEP-U2-037",
+    "id": "DES-R19-U2-036",
     "subjectId": "despregamento",
     "unit": 2,
-    "kind": "single",
+    "kind": "match",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué efecto tiene Options -Indexes en un directorio sin archivo índice?",
-    "solution": "Con Options -Indexes y sin index, normalmente habrá 403 para el listado, pero un fichero conocido puede ser accesible si la autorización lo permite.",
-    "options": [
-      "Deniega el acceso a cualquier fichero por nombre.",
-      "Desactiva el listado automático del directorio; no prohíbe por sí solo acceder a archivos conocidos.",
-      "Desactiva completamente HTTP.",
-      "Borra todos los archivos del directorio."
-    ],
-    "correct": [
-      1
-    ],
+    "prompt": "Relaciona cada bloque de Apache con el criterio que utiliza para seleccionar recursos.",
+    "solution": "Directory: selecciona una ruta física del sistema de archivos y sus descendientes.\n\nFiles: selecciona por nombre de archivo dentro de su ámbito.\n\nLocation: selecciona una ruta URL, independientemente de dónde esté el recurso.\n\nLos tres determinan el ámbito de las directivas contenidas en el bloque.",
+    "options": [],
+    "correct": [],
     "code": "",
     "check": "",
-    "section": "2.5. Directivas de bloque"
+    "section": "2.5. Directivas de bloque — Directory, Files e Location",
+    "reference": "PDF original UD2, págs. 10–12",
+    "sourcePage": 10,
+    "conceptGroup": "U2-blocks",
+    "pairs": [
+      {
+        "left": "Directory",
+        "right": "Ruta física absoluta de un directorio"
+      },
+      {
+        "left": "Files",
+        "right": "Nombre de archivo dentro del ámbito del bloque"
+      },
+      {
+        "left": "Location",
+        "right": "Ruta URL solicitada"
+      }
+    ]
   },
   {
-    "id": "DEP-U2-038",
+    "id": "DES-R19-U2-037",
     "subjectId": "despregamento",
     "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Dónde puede aplicarse un bloque Directory si se quiere afectar globalmente a distintos sitios virtuales?",
-    "solution": "La ubicación dentro o fuera de VirtualHost define el ámbito, no el nombre del archivo.",
-    "options": [
-      "Solo dentro del archivo web1.conf aunque esté dentro de VirtualHost.",
-      "Fuera del bloque <VirtualHost>, en un contexto global admitido.",
-      "En los comentarios al final de una línea.",
-      "Dentro de cualquier etiqueta <Location> como regla general."
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.6. Contexto das directivas"
-  },
-  {
-    "id": "DEP-U2-039",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
+    "kind": "develop",
     "level": "alto",
     "origin": "temario",
-    "prompt": "Selecciona las correspondencias correctas entre ámbitos Apache y recursos.",
-    "solution": "La confusión entre rutas físicas y rutas URL es una de las distinciones principales del apartado.",
-    "options": [
-      "Location utiliza rutas URL.",
-      "Directory identifica una URL aunque no exista ruta física.",
-      "Directory utiliza rutas del sistema de archivos.",
-      "Files selecciona nombres de archivo.",
-      "Location siempre exige una ruta absoluta del disco."
-    ],
-    "correct": [
-      0,
-      2,
-      3
-    ],
+    "prompt": "Explica las diferencias entre Directory, Files y Location indicando qué selecciona cada bloque y cómo utilizarías cada uno para restringir el acceso.",
+    "solution": "Directory: selecciona una ruta física absoluta, sus subdirectorios y sus archivos. Ejemplo: /var/www/html/privado.\n\nFiles: selecciona archivos cuyo nombre coincide dentro del ámbito correspondiente. Ejemplo: privado.html.\n\nLocation: selecciona una ruta URL, como /privado, con independencia de su ubicación física.\n\nPara restringir el acceso, en cualquiera de los bloques puede utilizarse Require all denied. La diferencia está en qué recurso selecciona cada bloque, no en la acción de denegación.",
+    "options": [],
+    "correct": [],
     "code": "",
     "check": "",
-    "section": "2.5. Directivas de bloque"
+    "section": "2.5. Directivas de bloque — Directory, Files e Location",
+    "reference": "PDF original UD2, págs. 10-12",
+    "sourcePage": 10,
+    "conceptGroup": "U2-blocks"
   },
   {
-    "id": "DEP-U2-040",
+    "id": "DES-R19-U2-038",
     "subjectId": "despregamento",
     "unit": 2,
-    "kind": "multi",
+    "kind": "develop",
     "level": "alto",
     "origin": "temario",
-    "prompt": "Selecciona afirmaciones correctas sobre Options y Require.",
-    "solution": "Las directivas Options y Require afectan a cuestiones distintas.",
-    "options": [
-      "Options -Indexes desactiva el listado de directorios sin índice.",
-      "Require all denied deniega el acceso al recurso seleccionado.",
-      "Options -Indexes equivale siempre a Require all denied.",
-      "Require all granted permite el acceso desde la perspectiva de autorización Apache, sujeto a otros controles.",
-      "Require all granted corrige automáticamente permisos de Linux."
-    ],
-    "correct": [
-      0,
-      1,
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.5. Directivas de bloque"
-  },
-  {
-    "id": "DEP-U2-041",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Explica la diferencia entre Directory, Files y Location con un ejemplo de uso de cada uno.",
-    "solution": "Directory aplica reglas a /var/www/html/privado (ruta física); Files protege un nombre como privado.html; Location afecta a una URL como /admin, independientemente del archivo físico.",
+    "prompt": "Un usuario solicita /ciclos/ y después /ciclos/daw/guia.pdf. No hay fichero de índice en /ciclos/ y guia.pdf existe. El DocumentRoot es /var/www/html, no hay otras reglas que modifiquen el acceso y los permisos del sistema de archivos son suficientes. ¿Qué respuesta obtiene en cada caso?",
+    "solution": "Petición /ciclos/: no se genera el listado automático porque Options -Indexes lo deshabilita. Al no existir índice, Apache devuelve normalmente 403 Forbidden.\n\nPetición /ciclos/daw/guia.pdf: puede entregar el archivo existente porque Require all granted permite el acceso y los permisos son suficientes.\n\nIdea clave: desactivar el listado no equivale a prohibir el acceso directo a archivos.",
     "options": [],
     "correct": [],
-    "code": "",
+    "code": "<Directory /var/www/html/ciclos>\n    Options -Indexes\n    Require all granted\n</Directory>",
     "check": "",
-    "section": "2.5. Directivas de bloque"
+    "section": "2.5. Directivas de bloque — Directory, Files e Location",
+    "reference": "PDF original UD2, págs. 10–12",
+    "sourcePage": 10,
+    "conceptGroup": "U2-directory-noindex"
   },
   {
-    "id": "DEP-U2-042",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué determina el ámbito de un bloque Directory: el nombre del archivo .conf o su ubicación dentro/fuera de VirtualHost?",
-    "solution": "El ámbito lo determina el contexto donde se declara: si está dentro de VirtualHost se aplica a ese sitio; si está fuera, tiene ámbito global conforme a las reglas y precedencias de Apache.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.6. Contexto das directivas"
-  },
-  {
-    "id": "DEP-U2-043",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Por qué Options -Indexes no impide descargar un archivo cuyo nombre se conoce?",
-    "solution": "Porque solo desactiva el listado automático del directorio. Si la URL apunta a un fichero y Require/permisos no lo prohíben, puede seguir sirviéndose.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.7. Exemplo de contexto da directiva"
-  },
-  {
-    "id": "DEP-U2-044",
+    "id": "DES-R19-U2-039",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "code",
     "level": "alto",
     "origin": "temario",
-    "prompt": "¿Qué sucede cuando se pide /privado/ sin index.html y después /privado/info.txt?",
-    "solution": "La petición al directorio /privado/ no muestra un listado y normalmente devuelve 403 si no hay índice; /privado/info.txt puede devolver 200 si existe y no hay otras restricciones.",
+    "prompt": "¿Qué directorios selecciona el siguiente patrón? Distingue /var/www/html/ciclos, /var/www/html/cursos y /var/www/html/imagenes.",
+    "solution": "Coinciden\n• /var/www/html/ciclos\n• /var/www/html/cursos\n\nNo coincide: /var/www/html/imagenes.\n\nEl patrón selecciona las rutas que empiezan por ciclos o cursos bajo /var/www/html, incluidos sus descendientes. Deshabilita el listado en esas rutas.\n\nMatiz técnico: la expresión no exige un separador al final, por lo que también puede coincidir con nombres que comiencen por esos textos.",
     "options": [],
     "correct": [],
-    "code": "<Directory /var/www/html/privado>\n    Options -Indexes\n    Require all granted\n</Directory>",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.5. Directivas de bloque",
-    "scenario": "Existen /var/www/html/privado/info.txt; no hay DirectoryIndex para el directorio. Los permisos de Linux permiten lectura.",
-    "codeTask": "interpret",
-    "expectedOutput": "Listado desactivado en /privado/; acceso al fichero concreto permitido si existe."
+    "code": "<DirectoryMatch \"^/var/www/html/(ciclos|cursos)\">\n    Options -Indexes\n</DirectoryMatch>",
+    "check": "",
+    "section": "2.5. Directivas de bloque — Directory, Files e Location",
+    "reference": "PDF original UD2, págs. 10–12",
+    "sourcePage": 10,
+    "conceptGroup": "U2-dirmatch",
+    "codeTask": "interpret"
   },
   {
-    "id": "DEP-U2-045",
+    "id": "DES-R19-U2-040",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "code",
     "level": "alto",
     "origin": "temario",
-    "prompt": "¿Qué recursos bloquea la siguiente configuración?",
-    "solution": "Deniega el acceso a archivos cuyos nombres terminan en .bak o .old en el ámbito donde se aplica, por ejemplo config.bak y web.old.",
+    "prompt": "Este bloque está en la configuración global. Existen /privado.html, /ciclos/privado.html y /ciclos/daw/privado.html bajo el DocumentRoot. ¿A cuáles afecta la regla y por qué?",
+    "solution": "Afecta a los tres archivos porque Files selecciona por nombre, independientemente del directorio dentro del ámbito de configuración.\n\nRequire all denied deniega el acceso.\n\nNo afecta por el mero nombre a otros archivos, como /imagenes/logo.png.",
+    "options": [],
+    "correct": [],
+    "code": "<Files \"privado.html\">\n    Require all denied\n</Files>",
+    "check": "",
+    "section": "2.5. Directivas de bloque — Files e FilesMatch",
+    "reference": "PDF original UD2, pág. 11",
+    "sourcePage": 11,
+    "conceptGroup": "U2-files",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-041",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Cuáles de estos nombres quedan seleccionados por el patrón: config.bak, web.old, copia.bak.txt e index.html? Explica la función del símbolo $.",
+    "solution": "Coinciden: config.bak y web.old.\n\nNo coinciden: copia.bak.txt e index.html.\n\nEl patrón \\. representa un punto literal y $ exige que la extensión esté al final del nombre. Require all denied deniega el acceso a los archivos seleccionados.",
     "options": [],
     "correct": [],
     "code": "<FilesMatch \"\\.(bak|old)$\">\n    Require all denied\n</FilesMatch>",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.5. Directivas de bloque",
-    "scenario": "La directiva está en la configuración general y dentro de un contexto donde está permitida.",
+    "check": "",
+    "section": "2.5. Directivas de bloque — Files e FilesMatch",
+    "reference": "PDF original UD2, pág. 11",
+    "sourcePage": 11,
+    "conceptGroup": "U2-filesmatch",
     "codeTask": "interpret"
   },
   {
-    "id": "DEP-U2-046",
+    "id": "DES-R19-U2-042",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "code",
     "level": "alto",
     "origin": "temario",
-    "prompt": "En la imagen se ve que se accede a un directorio compartido desde un sitio. Explica por qué un fichero conocido podría seguir abriéndose aunque el listado de directorios se bloquee.",
-    "solution": "Options -Indexes evita enumerar archivos de un directorio sin índice, pero no deniega automáticamente las URLs de archivos individuales.",
+    "prompt": "El administrador coloca el siguiente bloque dentro de Directory. ¿Se deniega también /var/www/html/publico/privado.html?",
+    "solution": "No por este bloque.\n\nFiles está limitado por el Directory exterior, de modo que afecta a los archivos llamados privado.html situados en ciclos y sus descendientes.\n\nEl archivo de publico queda fuera de ese ámbito.\n\nPuede haber otras reglas que lo afecten, pero no esta.",
     "options": [],
     "correct": [],
-    "code": "<Directory /var/www/compartido>\n    Options -Indexes\n    Require all granted\n</Directory>",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.7. Exemplo de contexto da directiva",
-    "scenario": "Imagen real del caso web1.test: se ve un recurso concreto solicitado por su URL.",
-    "image": "despregamento-directory-1.png",
-    "imageCaption": "Ejemplo de acceso a recurso de Apache /compartido/",
+    "code": "<Directory /var/www/html/ciclos>\n    <Files \"privado.html\">\n        Require all denied\n    </Files>\n</Directory>",
+    "check": "",
+    "section": "2.5. Directivas de bloque — Files e FilesMatch",
+    "reference": "PDF original UD2, pág. 11",
+    "sourcePage": 11,
+    "conceptGroup": "U2-files-scope",
     "codeTask": "interpret"
   },
   {
-    "id": "DEP-U2-047",
+    "id": "DES-R19-U2-043",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "code",
     "level": "alto",
     "origin": "temario",
-    "prompt": "En la captura aparecen nombres de sitios web y rutas. Explica qué efecto tendría mover Directory desde el interior del VirtualHost de web1 a un ámbito global.",
-    "solution": "Dentro de web1 la regla afecta a ese VirtualHost; fuera, en contexto global, puede afectar también a otros VirtualHosts como web2 que utilicen ese directorio físico.",
+    "prompt": "Con el siguiente bloque y sin otras reglas que lo anulen, ¿puede un cliente abrir /privado1/documentos.html? ¿Cambiaría la decisión si Alias asignase esa URL a un archivo fuera del DocumentRoot?",
+    "solution": "Sí.\n\nLocation selecciona la ruta de la URL, por lo que /privado1/documentos.html queda dentro del ámbito.\n\nRequire all denied deniega el acceso aunque el recurso físico se encuentre en otra ubicación gracias a Alias.\n\nDirectory, por el contrario, selecciona rutas físicas.",
     "options": [],
     "correct": [],
-    "code": "<Directory /var/www/compartido>\n    Options -Indexes\n    Require all granted\n</Directory>",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.7. Exemplo de contexto da directiva",
-    "scenario": "El mismo directorio /var/www/compartido se publica por web1.test y web2.test.",
-    "image": "despregamento-directory-2.png",
-    "imageCaption": "Ejemplo de visualización de la ruta /compartido/",
+    "code": "<Location /privado1>\n    Require all denied\n</Location>",
+    "check": "",
+    "section": "2.5. Directivas de bloque — Location",
+    "reference": "PDF original UD2, pág. 11",
+    "sourcePage": 11,
+    "conceptGroup": "U2-location",
     "codeTask": "interpret"
   },
   {
-    "id": "DEP-U2-048",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "La captura muestra que el mismo directorio compartido se presenta de forma distinta. ¿Puede Options -Indexes actuar solo en un sitio virtual y por qué?",
-    "solution": "Sí, si la directiva se encuentra en Directory dentro del VirtualHost web1 se aplica a ese sitio; web2 puede mantener el listado si otras reglas permiten Indexes.",
-    "options": [],
-    "correct": [],
-    "code": "<VirtualHost *:80>\n    ServerName web1.test\n    <Directory /var/www/compartido>\n        Options -Indexes\n    </Directory>\n</VirtualHost>",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.7. Exemplo de contexto da directiva",
-    "scenario": "Comparas dos sitios que sirven el mismo recurso físico.",
-    "image": "despregamento-directory-3.png",
-    "imageCaption": "Captura del ejemplo Apache sobre directorio compartido",
-    "codeTask": "interpret"
-  },
-  {
-    "id": "DEP-U2-049",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "A partir de la captura de un recurso del directorio compartido, explica cómo comprobarías si un bloqueo afecta solo al listado del directorio o también al acceso a archivos conocidos.",
-    "solution": "Probaría /compartido/ y /compartido/ficheiro1.txt por separado. Sin DirectoryIndex, la primera puede devolver 403 por la ausencia de listado; la segunda puede ser accesible si existe y no hay otras restricciones. Si la segunda también da 403, revisaría Require, permisos y configuración heredada.",
-    "options": [],
-    "correct": [],
-    "code": "<Directory /var/www/compartido>\n    Options -Indexes\n    Require all granted\n</Directory>",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.7. Exemplo de contexto da directiva",
-    "scenario": "El mismo directorio se publica por los dos VirtualHosts.",
-    "image": "despregamento-directory-4.png",
-    "imageCaption": "Captura del ejemplo de acceso al directorio compartido",
-    "codeTask": "interpret"
-  },
-  {
-    "id": "DEP-U2-050",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Escribe un bloque Directory que deniegue todo acceso HTTP al directorio /var/www/html/privado y su contenido.",
-    "solution": "<Directory /var/www/html/privado>\n    Require all denied\n</Directory>",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "Usar una ruta física absoluta en Directory y Require all denied.",
-    "section": "2.5. Directivas de bloque",
-    "scenario": "En un sitio corporativo hay documentos internos que no deben servirse públicamente, incluso cuando se conoce el nombre del archivo.",
-    "hints": [
-      "No confundas ocultar el listado con denegar el acceso.",
-      "La directiva de autorización del temario es Require."
-    ],
-    "codeTask": "write",
-    "exampleInput": "Directorio físico /var/www/html/privado",
-    "exampleOutput": "Toda petición a ese directorio queda denegada por la autorización Apache (normalmente 403)."
-  },
-  {
-    "id": "DEP-U2-051",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Escribe un bloque FilesMatch que bloquee archivos con extensión .bak o .old.",
-    "solution": "<FilesMatch \"\\.(bak|old)$\">\n    Require all denied\n</FilesMatch>",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "Usar FilesMatch, patrón con anclaje final y Require all denied.",
-    "section": "2.5. Directivas de bloque",
-    "scenario": "El equipo deja copias de seguridad de configuración en la carpeta web y quiere evitar que se descarguen.",
-    "hints": [
-      "La condición se refiere al nombre del archivo, no a la URL de una carpeta.",
-      "El símbolo $ exige fin de nombre."
-    ],
-    "codeTask": "write",
-    "exampleInput": "Rutas como /config.bak, /index.old y /index.html",
-    "exampleOutput": "Las extensiones .bak y .old quedan denegadas; .html no coincide con ese patrón."
-  },
-  {
-    "id": "DEP-U2-052",
+    "id": "DES-R19-U2-044",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué módulo de Apache se utiliza para HTTPS/TLS?",
-    "solution": "mod_ssl gestiona funcionalidades TLS de Apache.",
+    "prompt": "Quieres restringir las solicitudes a una ruta URL que puede corresponder a recursos dinámicos o a archivos situados en directorios diferentes. ¿Qué bloque es más adecuado?",
+    "solution": "Location actúa sobre rutas URL. Directory necesita una ruta física y Files selecciona por nombre de archivo. Un recurso dinámico puede no corresponder directamente a un archivo físico del nombre solicitado.",
     "options": [
-      "mod_status",
-      "mod_ssl",
-      "mod_cache",
-      "mod_userdir"
+      "Directory.",
+      "FilesMatch aplicado únicamente a la extensión .html.",
+      "Files.",
+      "Location."
+    ],
+    "correct": [
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.5. Directivas de bloque — Location",
+    "reference": "PDF original UD2, pág. 11",
+    "sourcePage": 11,
+    "conceptGroup": "U2-location"
+  },
+  {
+    "id": "DES-R19-U2-045",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué ocurre al solicitar directamente un archivo existente en el directorio protegido por este bloque? Compara el resultado con Options -Indexes.",
+    "solution": "Require all denied: deniega el acceso a los recursos del directorio, incluso si el archivo existe y se solicita directamente. La respuesta habitual es 403.\n\nOptions -Indexes: solo impide generar un listado automático cuando no hay índice; no deniega por sí misma la descarga de un archivo autorizado.",
+    "options": [],
+    "correct": [],
+    "code": "<Directory /var/www/html/privado>\n    Require all denied\n</Directory>",
+    "check": "",
+    "section": "2.5. Directivas de bloque — Control básico de acceso",
+    "reference": "PDF original UD2, pág. 12",
+    "sourcePage": 12,
+    "conceptGroup": "U2-require",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-046",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué significa el contexto de una directiva de Apache? ¿Por qué no es correcto colocar cualquier directiva dentro de cualquier bloque?",
+    "solution": "El contexto determina dónde está permitido utilizar una directiva.\n\nContextos habituales\n• Configuración global del servidor.\n• Dentro de VirtualHost.\n• Dentro de bloques de directorios, archivos o URL, cuando la directiva lo admite.\n\nUna directiva fuera de su contexto permitido puede provocar errores. Por eso conviene comprobar la documentación y validar la sintaxis.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.6. Contexto das directivas",
+    "reference": "PDF original UD2, pág. 12",
+    "sourcePage": 12,
+    "conceptGroup": "U2-context"
+  },
+  {
+    "id": "DES-R19-U2-047",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Compara el ámbito de estas dos declaraciones de Alias. ¿Cuál puede afectar a todos los sitios y cuál es específica de web1.test?",
+    "solution": "Alias /recursos/: está fuera de VirtualHost; tiene ámbito global y puede aplicarse a los sitios que lo heredan.\n\nAlias /imagenes/: está dentro del VirtualHost de web1.test; es específico de ese sitio.\n\nEl ámbito depende de la posición de la directiva y no del nombre del archivo de configuración.",
+    "options": [],
+    "correct": [],
+    "code": "Alias /recursos/ /var/www/recursos/\n\n<VirtualHost *:80>\n    ServerName web1.test\n    Alias /imagenes/ /var/www/imagenes/\n</VirtualHost>",
+    "check": "",
+    "section": "2.6. Contexto das directivas",
+    "reference": "PDF original UD2, pág. 12",
+    "sourcePage": 12,
+    "conceptGroup": "U2-context",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-048",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Dos sitios virtuales, web1.test y web2.test, utilizan el mismo Alias /compartido/ hacia /var/www/compartido/. El bloque Directory solo aparece en web1. No hay fichero de índice, mod_autoindex está disponible, Indexes está habilitado globalmente y los permisos son suficientes. ¿Qué muestra cada sitio al solicitar /compartido/?",
+    "solution": "web1.test: no muestra el listado; Options -Indexes lo desactiva dentro de su VirtualHost. Sin índice, devuelve normalmente 403.\n\nweb2.test: puede mostrar el listado porque Indexes está habilitado globalmente y el bloque de web1 no se aplica allí.\n\nLos dos sitios comparten la ruta física, pero no necesariamente las reglas de configuración. Un archivo individual sigue siendo accesible si los permisos lo permiten.\n\nNota sobre los apuntes: la frase de la página 15 sobre Indexes contradice la tabla de la página 17. Este caso fija explícitamente que está habilitado globalmente.",
+    "options": [],
+    "correct": [],
+    "code": "<VirtualHost *:80>\n    ServerName web1.test\n    DocumentRoot /var/www/web1\n    Alias /compartido/ /var/www/compartido/\n    <Directory /var/www/compartido>\n        Options -Indexes\n        Require all granted\n    </Directory>\n</VirtualHost>",
+    "check": "",
+    "section": "2.7. Exemplo de contexto da directiva",
+    "reference": "PDF original UD2, págs. 13-17",
+    "sourcePage": 14,
+    "conceptGroup": "U2-vhost-dir"
+  },
+  {
+    "id": "DES-R19-U2-049",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "web1.test y web2.test tienen el mismo Alias /compartido/ hacia /var/www/compartido/. El siguiente bloque Directory se ha movido fuera de VirtualHost. No hay índices ni reglas que lo sustituyan y los permisos son suficientes. ¿Qué respuesta se obtiene en cada sitio al solicitar /compartido/?",
+    "solution": "web1.test: no muestra el listado del directorio compartido.\n\nweb2.test: tampoco muestra el listado.\n\nEl bloque Directory se encuentra fuera de VirtualHost, por lo que su ámbito es global aunque se escriba en web1.conf. En ausencia de índice, ambas peticiones al directorio pueden devolver 403. Los archivos individuales siguen siendo accesibles si los permisos lo permiten.",
+    "options": [],
+    "correct": [],
+    "code": "<VirtualHost *:80>\n    ServerName web1.test\n    DocumentRoot /var/www/web1\n    Alias /compartido/ /var/www/compartido/\n</VirtualHost>\n\n<Directory /var/www/compartido>\n    Options -Indexes\n    Require all granted\n</Directory>",
+    "check": "",
+    "section": "2.7. Exemplo de contexto da directiva",
+    "reference": "PDF original UD2, págs. 15-17",
+    "sourcePage": 15,
+    "conceptGroup": "U2-vhost-dir"
+  },
+  {
+    "id": "DES-R19-U2-050",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "La captura muestra un 403 al solicitar /compartido/ tras mover el bloque Directory fuera de VirtualHost. El bloque contiene Options -Indexes y Require all granted, y no existe un fichero de índice. ¿Demuestra el 403 que se ha prohibido descargar todos los archivos del directorio?",
+    "solution": "No. El 403 significa que Apache no entrega el recurso correspondiente a esa petición.\n\nOptions -Indexes: impide generar el listado si no existe índice.\n\nRequire all granted: permite el acceso según esa regla de autorización.\n\nAcceso directo: /compartido/ficheiro1.txt podría seguir funcionando si existe y los permisos son suficientes. El 403 de la URL del directorio no demuestra que todos sus archivos estén bloqueados.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.7. Exemplo de contexto da directiva",
+    "reference": "PDF original UD2, pág. 16",
+    "sourcePage": 16,
+    "conceptGroup": "U2-vhost-dir",
+    "image": "r19-u2-403.png"
+  },
+  {
+    "id": "DES-R19-U2-051",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Una directiva Directory escrita en web1.conf siempre afecta exclusivamente a web1.test, aunque aparezca fuera del bloque VirtualHost.",
+    "solution": "El ámbito depende de la posición respecto a VirtualHost, no del nombre del fichero. Fuera de VirtualHost, el bloque puede aplicarse globalmente a varios sitios que utilicen esa ruta física.",
+    "options": [
+      "Verdadero",
+      "Falso"
     ],
     "correct": [
       1
     ],
     "code": "",
     "check": "",
-    "section": "2.8. Módulos de Apache"
+    "section": "2.7. Exemplo de contexto da directiva",
+    "reference": "PDF original UD2, pág. 17",
+    "sourcePage": 17,
+    "conceptGroup": "U2-vhost-dir",
+    "format": "true-false"
   },
   {
-    "id": "DEP-U2-053",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué módulo de Apache permite reescribir URLs mediante reglas?",
-    "solution": "mod_rewrite ofrece reglas de reescritura y redirección de URL.",
-    "options": [
-      "mod_status",
-      "mod_auth_basic",
-      "mod_rewrite",
-      "mod_deflate"
-    ],
-    "correct": [
-      2
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.8. Módulos de Apache"
-  },
-  {
-    "id": "DEP-U2-054",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Cuál es la finalidad habitual de mod_userdir?",
-    "solution": "En el temario se menciona el directorio /home/usuario/public_html.",
-    "options": [
-      "Descifrar certificados TLS.",
-      "Mostrar exclusivamente estadísticas de MPM.",
-      "Comprimir ficheros PHP.",
-      "Publicar sitios en rutas como /~usuario desde carpetas del usuario."
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.8. Módulos de Apache"
-  },
-  {
-    "id": "DEP-U2-055",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Marca las correspondencias válidas entre módulos y funcionalidades.",
-    "solution": "Apache amplía funcionalidades mediante módulos activables.",
-    "options": [
-      "mod_proxy → proxy inverso",
-      "mod_rewrite → crear máquinas virtuales",
-      "mod_userdir → sustituir la base de datos",
-      "mod_ssl → HTTPS/TLS",
-      "mod_status → estado del servidor",
-      "mod_headers → cabeceras HTTP"
-    ],
-    "correct": [
-      0,
-      3,
-      4,
-      5
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.8. Módulos de Apache"
-  },
-  {
-    "id": "DEP-U2-056",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué diferencia hay entre mods-available y mods-enabled?",
-    "solution": "mods-available contiene módulos y configuraciones disponibles; mods-enabled incluye enlaces a los módulos habilitados que Apache carga según su configuración.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.8. Módulos de Apache"
-  },
-  {
-    "id": "DEP-U2-057",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Escribe los comandos para habilitar el módulo ssl en Apache y comprobar la configuración antes de recargar.",
-    "solution": "sudo a2enmod ssl\nsudo apache2ctl configtest\nsudo systemctl reload apache2",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "a2enmod ssl, configtest y reload.",
-    "section": "2.8. Módulos de Apache",
-    "scenario": "Acabas de preparar HTTPS en una máquina virtual Ubuntu y necesitas habilitar mod_ssl.",
-    "hints": [
-      "Activar un módulo no se hace con a2ensite."
-    ],
-    "codeTask": "write",
-    "exampleInput": "Módulo mod_ssl disponible",
-    "exampleOutput": "mod_ssl se habilita y sus cambios se aplican si Syntax OK."
-  },
-  {
-    "id": "DEP-U2-058",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué tipo de criptografía utiliza la misma clave para cifrar y descifrar?",
-    "solution": "La clave simétrica debe compartirse de forma segura.",
-    "options": [
-      "Asimétrica de clave pública y privada",
-      "Firma digital exclusivamente",
-      "Hashing unidireccional",
-      "Simétrica"
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.9. Fundamentos de criptografía"
-  },
-  {
-    "id": "DEP-U2-059",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "En una firma digital, ¿con qué clave firma el emisor?",
-    "solution": "La firma se verifica con la clave pública correspondiente.",
-    "options": [
-      "La clave de sesión TLS de cualquier usuario",
-      "La clave pública del receptor",
-      "Una contraseña compartida en la URL",
-      "Su clave privada"
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.9. Fundamentos de criptografía"
-  },
-  {
-    "id": "DEP-U2-060",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué garantiza por sí mismo un certificado autoasinado aceptado manualmente, sin CA de confianza?",
-    "solution": "El navegador muestra una advertencia de confianza si no conoce una CA que avale el certificado.",
-    "options": [
-      "Equivale a un certificado emitido por una CA pública reconocida.",
-      "Impide todos los ataques de red.",
-      "Puede permitir cifrado, pero no aporta validación automática de identidad por una CA reconocida.",
-      "Garantiza que el dominio es legítimo para todos los navegadores."
-    ],
-    "correct": [
-      2
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.9. Fundamentos de criptografía"
-  },
-  {
-    "id": "DEP-U2-061",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué puerto es habitual para HTTPS?",
-    "solution": "HTTPS sobre TLS utiliza habitualmente el puerto 443.",
-    "options": [
-      "22/UDP",
-      "389/TCP",
-      "443/TCP",
-      "80/UDP"
-    ],
-    "correct": [
-      2
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.9. Fundamentos de criptografía"
-  },
-  {
-    "id": "DEP-U2-062",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué extensión de un certificado identifica los nombres de dominio para los que es válido actualmente?",
-    "solution": "La validación moderna de nombres de dominio se basa en SAN, no solo en CN.",
-    "options": [
-      "DocumentRoot",
-      "ServerRoot",
-      "KeepAliveTimeout",
-      "subjectAltName (SAN)"
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.10. Creación dun certificado dixital"
-  },
-  {
-    "id": "DEP-U2-063",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué archivo contiene la clave privada generada con -keyout en el ejemplo de OpenSSL?",
-    "solution": "El fichero .key es privado; el .crt contiene el certificado que se presenta a los navegadores.",
-    "options": [
-      "ports.conf",
-      "apache-https.crt",
-      "index.html",
-      "apache-https.key"
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.10. Creación dun certificado dixital"
-  },
-  {
-    "id": "DEP-U2-064",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Selecciona afirmaciones correctas sobre TLS y certificados.",
-    "solution": "El establecimiento de TLS incorpora autenticación y negociación de claves; luego se emplean claves simétricas de sesión.",
-    "options": [
-      "El navegador verifica la validez del certificado y el dominio solicitado.",
-      "HTTPS funciona con una clave pública enviando todos los datos en abierto.",
-      "Un certificado autoasinado es automáticamente de confianza para cualquier navegador.",
-      "La criptografía simétrica se utiliza para cifrar los datos durante la comunicación.",
-      "TLS protege la comunicación HTTPS."
-    ],
-    "correct": [
-      0,
-      3,
-      4
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.9. Fundamentos de criptografía"
-  },
-  {
-    "id": "DEP-U2-065",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "¿Qué parámetros y significados del comando openssl req del temario son correctos?",
-    "solution": "-nodes evita cifrar la clave con passphrase en el ejemplo presentado.",
-    "options": [
-      "-nodes almacena la clave con una contraseña obligatoria.",
-      "-keyout indica la ruta de salida de la clave privada.",
-      "-out guarda siempre el registro access.log.",
-      "-x509 genera un certificado autofirmado directamente.",
-      "-days 365 establece una validez de 365 días."
-    ],
-    "correct": [
-      1,
-      3,
-      4
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.10. Creación dun certificado dixital"
-  },
-  {
-    "id": "DEP-U2-066",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Diferencia cifrado simétrico, asimétrico y hash en una frase cada uno.",
-    "solution": "Simétrico: misma clave para cifrar y descifrar. Asimétrico: par de claves pública/privada con funciones complementarias. Hash: genera una huella para comprobar integridad, no para descifrar.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.9. Fundamentos de criptografía"
-  },
-  {
-    "id": "DEP-U2-067",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Describe de forma resumida cómo se verifica una firma digital.",
-    "solution": "El emisor firma con su clave privada; el receptor verifica la firma con la clave pública del emisor y detecta si los datos se han alterado.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.9. Fundamentos de criptografía"
-  },
-  {
-    "id": "DEP-U2-068",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué diferencia hay entre CN y SAN de un certificado TLS actual?",
-    "solution": "El CN es un nombre común del titular; para comprobar los dominios cubiertos se usa la extensión SAN con uno o varios nombres DNS.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.10. Creación dun certificado dixital"
-  },
-  {
-    "id": "DEP-U2-069",
+    "id": "DES-R19-U2-052",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "match",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Relaciona los argumentos de OpenSSL con su efecto.",
-    "solution": "-x509 → Emitir directamente certificado autofirmado.; -days 365 → Fijar validez de 365 días.; -keyout → Ruta de la clave privada.; -out → Ruta del certificado de salida.; -addext → Añadir extensión como subjectAltName.",
+    "prompt": "Relaciona cada módulo con su función principal.",
+    "solution": "mod_ssl: soporte HTTPS mediante TLS.\n\nmod_rewrite: reescritura de URL.\n\nmod_headers: modificación de cabeceras HTTP.\n\nmod_status: monitorización del estado del servidor.\n\nmod_proxy: intermediación entre clientes y otros servicios.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2.10. Creación dun certificado dixital",
+    "section": "2.8. Módulos de Apache",
+    "reference": "PDF original UD2, pág. 18",
+    "sourcePage": 18,
+    "conceptGroup": "U2-modules",
+    "pairs": [
+      {
+        "left": "mod_ssl",
+        "right": "Comunicación HTTPS mediante TLS"
+      },
+      {
+        "left": "mod_rewrite",
+        "right": "Reescritura o redirección de URL mediante reglas"
+      },
+      {
+        "left": "mod_headers",
+        "right": "Configuración de cabeceras HTTP"
+      },
+      {
+        "left": "mod_status",
+        "right": "Información de actividad y estado del servidor"
+      },
+      {
+        "left": "mod_proxy",
+        "right": "Intermediación con otros servidores"
+      }
+    ]
+  },
+  {
+    "id": "DES-R19-U2-053",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Un usuario llamado maria quiere publicar archivos de /home/maria/public_html mediante una URL del tipo /~maria. ¿Qué módulo corresponde a este mecanismo?",
+    "solution": "mod_userdir permite publicar contenido asociado a las cuentas de usuario mediante URL del tipo /~usuario.\n\nEn el ejemplo de los apuntes el directorio habitual es public_html bajo su carpeta personal.\n\nLos demás módulos tienen otras finalidades.",
+    "options": [
+      "mod_userdir.",
+      "mod_status.",
+      "mod_proxy.",
+      "mod_headers."
+    ],
+    "correct": [
+      0
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.8. Módulos de Apache",
+    "reference": "PDF original UD2, pág. 18",
+    "sourcePage": 18,
+    "conceptGroup": "U2-userdir"
+  },
+  {
+    "id": "DES-R19-U2-054",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué función cumple el módulo php8.3 de Apache y en qué se diferencia de mod_ssl?",
+    "solution": "php8.3: integra PHP con Apache para ejecutar los archivos PHP.\n\nmod_ssl: incorpora soporte HTTPS mediante TLS para proteger la comunicación.\n\nUno interviene en la ejecución del código; el otro en la seguridad del transporte.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.8. Módulos de Apache",
+    "reference": "PDF original UD2, pág. 18",
+    "sourcePage": 18,
+    "conceptGroup": "U2-php-module"
+  },
+  {
+    "id": "DES-R19-U2-055",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Explica qué comprueba cada comando y cuál utilizarías para saber si un módulo está cargado por Apache.",
+    "solution": "mods-available: muestra los módulos disponibles para habilitar.\n\nmods-enabled: muestra los módulos habilitados mediante sus enlaces.\n\napache2ctl -M: muestra los módulos que Apache carga al procesar la configuración. Es la opción adecuada para consultar esa lista.\n\nPara que los cambios afecten al proceso que está en ejecución, hay que aplicar la configuración.",
+    "options": [],
+    "correct": [],
+    "code": "ls /etc/apache2/mods-available/\nls /etc/apache2/mods-enabled/\napache2ctl -M",
+    "check": "",
+    "section": "2.8. Módulos de Apache — Consultar e habilitar módulos",
+    "reference": "PDF original UD2, pág. 19",
+    "sourcePage": 19,
+    "conceptGroup": "U2-mod-enable"
+  },
+  {
+    "id": "DES-R19-U2-056",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "order",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Apache está en ejecución en un contenedor Ubuntu y ya dispone de la configuración y el certificado necesarios para un sitio HTTPS. Ordena los pasos para habilitar mod_ssl y aplicar el cambio.",
+    "solution": "Se habilita primero el módulo, se comprueba que la configuración es válida y se recarga Apache para aplicar los cambios.\n\nHabilitar un módulo por sí solo no configura un sitio HTTPS ni su certificado; la comprobación final debe tener en cuenta el resto de la configuración.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.8. Módulos de Apache — Consultar e habilitar módulos",
+    "reference": "PDF original UD2, pág. 19",
+    "sourcePage": 19,
+    "conceptGroup": "U2-mod-enable",
+    "sequence": [
+      "Habilitar el módulo con a2enmod ssl",
+      "Validar la configuración con apache2ctl configtest",
+      "Si no hay errores, ejecutar service apache2 reload",
+      "Comprobar el funcionamiento de la configuración HTTPS"
+    ]
+  },
+  {
+    "id": "DES-R19-U2-057",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Define confidencialidad, integridad y autenticidad en el contexto de una comunicación. Distingue claramente qué protege cada propiedad.",
+    "solution": "Confidencialidad: protege la información frente a la lectura por personas no autorizadas.\n\nIntegridad: permite detectar modificaciones de los datos.\n\nAutenticidad: permite comprobar la identidad de quien participa en la comunicación.\n\nEjemplo: un documento puede ser público (sin confidencialidad) y tener una firma que permita comprobar su integridad y autenticidad.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — Propiedades",
+    "reference": "PDF original UD2, pág. 20",
+    "sourcePage": 20,
+    "conceptGroup": "U2-crypto-properties"
+  },
+  {
+    "id": "DES-R19-U2-058",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Un archivo se descarga públicamente y se verifica que no ha sido alterado desde que fue publicado. ¿Qué propiedad se está comprobando principalmente?",
+    "solution": "Se está comprobando que el contenido no se ha modificado: esa es la integridad.\n\nLa confidencialidad se refiere a quién puede leer los datos, que en este caso son públicos.\n\nLa verificación de la identidad es un objetivo diferente.",
+    "options": [
+      "Confidencialidad.",
+      "Disponibilidad del servidor.",
+      "Autenticación del usuario que descarga.",
+      "Integridad."
+    ],
+    "correct": [
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — Propiedades",
+    "reference": "PDF original UD2, pág. 20",
+    "sourcePage": 20,
+    "conceptGroup": "U2-crypto-properties"
+  },
+  {
+    "id": "DES-R19-U2-059",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Compara criptografía simétrica y asimétrica indicando cuántas claves utilizan, cómo deben protegerse y qué problema plantea cada esquema al comunicar información de forma segura.",
+    "solution": "Criptografía simétrica\n• Claves: una misma clave secreta cifra y descifra.\n• Ventaja: rapidez.\n• Dificultad: las partes tienen que compartir la clave de forma segura.\n\nCriptografía asimétrica\n• Claves: par de claves relacionadas, pública y privada.\n• Protección: la pública se distribuye; la privada debe mantenerse en secreto.\n• Dificultad: se necesita asociar de forma fiable la clave pública con su titular.\n\nEn HTTPS pueden combinarse mecanismos asimétricos de autenticación con cifrado simétrico de la sesión.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — Criptografía simétrica e asimétrica",
+    "reference": "PDF original UD2, pág. 20",
+    "sourcePage": 20,
+    "conceptGroup": "U2-crypto-types"
+  },
+  {
+    "id": "DES-R19-U2-060",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué afirmación describe correctamente la gestión de claves en la criptografía asimétrica?",
+    "solution": "La criptografía asimétrica utiliza claves relacionadas, una pública y una privada.\n\nCompartir la privada comprometería la seguridad.\n\nUn certificado incluye la clave pública, nunca la privada.\n\nLa misma clave para cifrar y descifrar caracteriza la criptografía simétrica.",
+    "options": [
+      "La clave privada se publica en el certificado y la clave pública debe guardarse en secreto.",
+      "La misma clave secreta debe compartirse entre todos los usuarios para cifrar y descifrar.",
+      "La clave pública puede distribuirse y la clave privada debe mantenerse secreta.",
+      "Ambas claves deben enviarse al destinatario para que pueda verificar una firma."
+    ],
+    "correct": [
+      2
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — Criptografía simétrica e asimétrica",
+    "reference": "PDF original UD2, pág. 20",
+    "sourcePage": 20,
+    "conceptGroup": "U2-crypto-types"
+  },
+  {
+    "id": "DES-R19-U2-061",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "order",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Ordena las fases de generación y verificación de una firma digital a partir de la huella de un documento y las claves del emisor.",
+    "solution": "Primero se obtiene una huella del documento.\n\nLa firma se genera con la clave privada y se verifica con la clave pública correspondiente.\n\nEsto permite detectar modificaciones y verificar que la firma corresponde al poseedor de la clave privada; la asociación de esa clave con la identidad debe ser fiable.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — Sinatura dixital",
+    "reference": "PDF original UD2, pág. 20",
+    "sourcePage": 20,
+    "conceptGroup": "U2-signature",
+    "sequence": [
+      "El emisor calcula el hash del documento",
+      "El emisor genera la firma utilizando su clave privada",
+      "El receptor verifica la firma con la clave pública del emisor"
+    ]
+  },
+  {
+    "id": "DES-R19-U2-062",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué claves intervienen en la creación y verificación de una firma digital? ¿Qué propiedades permite comprobar?",
+    "solution": "Creación: el emisor firma el documento o su huella utilizando su clave privada.\n\nVerificación: el receptor comprueba la firma con la clave pública del emisor.\n\nPropiedades: integridad y autenticidad respecto a la clave utilizada. No proporciona por sí sola confidencialidad; el documento puede seguir siendo legible.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — Sinatura dixital",
+    "reference": "PDF original UD2, pág. 20",
+    "sourcePage": 20,
+    "conceptGroup": "U2-signature"
+  },
+  {
+    "id": "DES-R19-U2-063",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Una firma digital proporciona por sí sola confidencialidad: nadie que no posea la clave privada puede leer el documento firmado.",
+    "solution": "Firmar y cifrar son operaciones distintas.\n\nUna firma permite verificar integridad y autenticidad, pero el documento puede seguir siendo legible públicamente.\n\nLa confidencialidad necesita un mecanismo de cifrado adecuado.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": [
+      1
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — Sinatura dixital",
+    "reference": "PDF original UD2, pág. 20",
+    "sourcePage": 20,
+    "conceptGroup": "U2-signature",
+    "format": "true-false"
+  },
+  {
+    "id": "DES-R19-U2-064",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué vincula un certificado digital y qué información contiene habitualmente el certificado de un servidor web?",
+    "solution": "Un certificado digital vincula una identidad con una clave pública.\n\nEn un certificado de servidor suelen aparecer\n• Identidad o nombres de dominio.\n• Clave pública del servidor.\n• Entidad emisora y período de validez.\n• Firma digital de la autoridad emisora.\n\nLa clave privada se guarda por separado; no se entrega al navegador.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — Certificado dixital",
+    "reference": "PDF original UD2, pág. 21",
+    "sourcePage": 21,
+    "conceptGroup": "U2-certificate"
+  },
+  {
+    "id": "DES-R19-U2-065",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "multi",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Al establecer una conexión HTTPS, ¿qué comprobaciones realiza el navegador para validar el certificado del servidor? Selecciona todas las correctas.",
+    "solution": "Comprobaciones\n• La firma y la cadena de confianza del certificado.\n• Que el certificado se encuentre dentro de su período de validez.\n• Que corresponda al dominio solicitado.\n\nLa clave privada no se entrega al navegador. Tampoco es necesario que el certificado incluya una dirección IP privada.",
+    "options": [
+      "Obtener la clave privada del servidor desde el certificado.",
+      "Comprobar que se encuentra dentro de su período de validez.",
+      "Verificar la firma del certificado mediante una autoridad de confianza.",
+      "Comprobar que corresponde al dominio solicitado.",
+      "Comprobar que el certificado contiene necesariamente una dirección IP privada."
+    ],
+    "correct": [
+      1,
+      2,
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — Certificado dixital",
+    "reference": "PDF original UD2, pág. 21",
+    "sourcePage": 21,
+    "conceptGroup": "U2-certificate"
+  },
+  {
+    "id": "DES-R19-U2-066",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Cuál es la función de una autoridad de certificación (CA) y con qué clave firma el certificado?",
+    "solution": "La CA verifica la identidad del solicitante o el control del dominio según el procedimiento aplicable y firma digitalmente el certificado con su clave privada.\n\nEl navegador utiliza una cadena de confianza y las claves públicas correspondientes para verificar la firma.\n\nLa CA no necesita recibir la clave privada del servidor.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — Certificado dixital",
+    "reference": "PDF original UD2, pág. 21",
+    "sourcePage": 21,
+    "conceptGroup": "U2-ca"
+  },
+  {
+    "id": "DES-R19-U2-067",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Describe el establecimiento simplificado de una comunicación HTTPS: qué envía el servidor, qué verifica el navegador, cómo se demuestra la posesión de la clave y cómo se protege el tráfico posterior.",
+    "solution": "1. El servidor presenta su certificado digital.\n\n2. El navegador comprueba confianza, vigencia y correspondencia con el dominio solicitado.\n\n3. El servidor demuestra que posee la clave privada asociada sin entregarla.\n\n4. Se establecen claves de sesión que protegen el tráfico mediante criptografía simétrica.\n\nHTTPS utiliza TLS para proteger la comunicación; HTTP sin TLS no ofrece esas garantías.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — HTTPS e TLS",
+    "reference": "PDF original UD2, pág. 21",
+    "sourcePage": 21,
+    "conceptGroup": "U2-tls"
+  },
+  {
+    "id": "DES-R19-U2-068",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Una vez establecidas las claves de sesión de una conexión HTTPS, ¿para qué se utilizan?",
+    "solution": "Las claves de sesión permiten proteger el tráfico de la conexión mediante cifrado simétrico eficiente.\n\nEl certificado y la demostración de posesión de la clave privada intervienen en la autenticación del servidor; no se publica la clave privada.",
+    "options": [
+      "Para reemplazar la validación del nombre de dominio por una dirección IP.",
+      "Para cifrar la comunicación mediante criptografía simétrica.",
+      "Para publicar la clave privada del servidor en el navegador.",
+      "Para firmar todos los certificados emitidos por la CA."
+    ],
+    "correct": [
+      1
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — HTTPS e TLS",
+    "reference": "PDF original UD2, pág. 21",
+    "sourcePage": 21,
+    "conceptGroup": "U2-tls"
+  },
+  {
+    "id": "DES-R19-U2-069",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Relaciona HTTP y HTTPS con sus puertos predeterminados.",
+    "solution": "HTTP: puerto predeterminado 80.\n\nHTTPS: puerto predeterminado 443; utiliza TLS para proteger la comunicación.\n\nSon puertos convencionales y pueden modificarse en la configuración.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — HTTPS e TLS",
+    "reference": "PDF original UD2, pág. 21",
+    "sourcePage": 21,
+    "conceptGroup": "U2-http-ports",
+    "pairs": [
+      {
+        "left": "HTTP",
+        "right": "80"
+      },
+      {
+        "left": "HTTPS",
+        "right": "443"
+      }
+    ]
+  },
+  {
+    "id": "DES-R19-U2-070",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "El nombre mod_ssl implica que HTTPS utiliza necesariamente las antiguas versiones del protocolo SSL.",
+    "solution": "TLS es el sucesor de SSL y se utiliza actualmente para proteger HTTPS.\n\nLas versiones antiguas de SSL están obsoletas.\n\nEl nombre histórico del módulo mod_ssl no significa que deba emplearse un protocolo SSL antiguo.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": [
+      1
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.9. Fundamentos de criptografía — SSL e TLS",
+    "reference": "PDF original UD2, pág. 22",
+    "sourcePage": 22,
+    "conceptGroup": "U2-ssl",
+    "format": "true-false"
+  },
+  {
+    "id": "DES-R19-U2-071",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "order",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Ordena los pasos habituales para conseguir e instalar un certificado emitido por una CA.",
+    "solution": "La clave privada se genera y protege en el servidor.\n\nLa CSR solicita la emisión e incluye información pública.\n\nLa CA realiza la verificación correspondiente y firma el certificado, que después se instala.\n\nNo se entrega la clave privada en la CSR.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.10. Creación dun certificado dixital — Certificados autofirmados e emitidos por unha CA",
+    "reference": "PDF original UD2, pág. 22",
+    "sourcePage": 22,
+    "conceptGroup": "U2-selfsigned",
+    "sequence": [
+      "Generar una clave privada en el servidor",
+      "Crear una CSR con la clave pública y los datos del dominio",
+      "Enviar la CSR a una CA para que verifique y firme",
+      "Instalar el certificado emitido en el servidor"
+    ]
+  },
+  {
+    "id": "DES-R19-U2-072",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Por qué un navegador puede advertir de un problema de confianza al abrir una web con certificado autofirmado aunque la comunicación esté cifrada?",
+    "solution": "Cifrado: una conexión TLS con certificado autofirmado puede cifrar el tráfico.\n\nConfianza: el certificado está firmado por su titular y no por una autoridad de certificación reconocida automáticamente por el navegador.\n\nPor eso puede aparecer una advertencia sobre la identidad del servidor, aunque exista cifrado.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.10. Creación dun certificado dixital — Certificados autofirmados e emitidos por unha CA",
+    "reference": "PDF original UD2, pág. 22",
+    "sourcePage": 22,
+    "conceptGroup": "U2-selfsigned"
+  },
+  {
+    "id": "DES-R19-U2-073",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué contiene la solicitud de firma de certificado (CSR) que se envía a la CA?",
+    "solution": "La CSR incluye la clave pública y datos de identificación; se firma con la clave privada correspondiente, pero no la contiene. La clave privada debe permanecer protegida en el servidor.",
+    "options": [
+      "Únicamente la configuración de puertos de Apache.",
+      "La clave privada del servidor y su contraseña de desbloqueo.",
+      "Las claves simétricas de todas las futuras conexiones TLS.",
+      "La clave pública y los datos del solicitante o dominio necesarios para la solicitud."
+    ],
+    "correct": [
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.10. Creación dun certificado dixital — Certificados autofirmados e emitidos por unha CA",
+    "reference": "PDF original UD2, pág. 22",
+    "sourcePage": 22,
+    "conceptGroup": "U2-csr"
+  },
+  {
+    "id": "DES-R19-U2-074",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué genera este comando? Explica las opciones -x509, -nodes, -days y -newkey, y distingue los dos archivos de salida.",
+    "solution": "Resultado: una clave RSA de 2048 bits y un certificado autofirmado válido durante 365 días.\n\nOpciones\n• -x509: genera el certificado en lugar de una CSR.\n• -nodes: guarda la clave privada sin cifrarla con contraseña.\n• -days: fija la validez.\n• -newkey: genera una clave del tipo y tamaño indicados.\n\nArchivos\n• -keyout: clave privada .key, que debe protegerse.\n• -out: certificado .crt, que puede presentarse al navegador.\n\nEl SAN incluye web1.test y web2.test como nombres del certificado.",
+    "options": [],
+    "correct": [],
+    "code": "openssl req -x509 -nodes -days 365 \\\n    -newkey rsa:2048 \\\n    -keyout /etc/ssl/private/apache-https.key \\\n    -out /etc/ssl/certs/apache-https.crt \\\n    -subj \"/CN=web1.test\" \\\n    -addext \"subjectAltName=DNS:web1.test,DNS:web2.test\"",
+    "check": "",
+    "section": "2.10. Creación dun certificado dixital — OpenSSL",
+    "reference": "PDF original UD2, págs. 22-24",
+    "sourcePage": 22,
+    "conceptGroup": "U2-openssl"
+  },
+  {
+    "id": "DES-R19-U2-075",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Relaciona cada opción de openssl req con su función al generar una clave privada y un certificado autofirmado.",
+    "solution": "• -x509: certificado autofirmado en vez de una solicitud CSR.\n• -nodes: clave privada sin cifrado mediante contraseña.\n• -days: período de validez.\n• -newkey: tipo y tamaño de la nueva clave.\n• -keyout: ruta de la clave privada.\n• -out: ruta del certificado.\n\nCada opción controla un aspecto diferente de la generación.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.10. Creación dun certificado dixital — OpenSSL",
+    "reference": "PDF original UD2, pág. 23",
+    "sourcePage": 23,
+    "conceptGroup": "U2-openssl",
     "pairs": [
       {
         "left": "-x509",
-        "right": "Emitir directamente certificado autofirmado."
+        "right": "Generar directamente un certificado autofirmado"
+      },
+      {
+        "left": "-nodes",
+        "right": "Guardar la clave privada sin contraseña de cifrado"
       },
       {
         "left": "-days 365",
-        "right": "Fijar validez de 365 días."
+        "right": "Establecer la validez durante 365 días"
+      },
+      {
+        "left": "-newkey rsa:2048",
+        "right": "Generar una nueva clave RSA de 2048 bits"
       },
       {
         "left": "-keyout",
-        "right": "Ruta de la clave privada."
+        "right": "Ruta de salida de la clave privada"
       },
       {
         "left": "-out",
-        "right": "Ruta del certificado de salida."
-      },
-      {
-        "left": "-addext",
-        "right": "Añadir extensión como subjectAltName."
+        "right": "Ruta de salida del certificado"
       }
     ]
   },
   {
-    "id": "DEP-U2-070",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "order",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Ordena las fases habituales para solicitar un certificado a una CA.",
-    "solution": "Generar una clave privada protegida. → Crear una CSR con la clave pública y datos del dominio. → Enviar la solicitud a una autoridad certificadora. → La CA verifica el dominio y emite un certificado firmado. → Instalar el certificado en el servidor.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.10. Creación dun certificado dixital",
-    "sequence": [
-      "Generar una clave privada protegida.",
-      "Crear una CSR con la clave pública y datos del dominio.",
-      "Enviar la solicitud a una autoridad certificadora.",
-      "La CA verifica el dominio y emite un certificado firmado.",
-      "Instalar el certificado en el servidor."
-    ]
-  },
-  {
-    "id": "DEP-U2-071",
+    "id": "DES-R19-U2-076",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "code",
     "level": "alto",
     "origin": "temario",
-    "prompt": "Lee el comando de OpenSSL e identifica: duración, tipo/tamaño de clave, dominios cubiertos y ficheros de salida.",
-    "solution": "Crea certificado autoasinado válido 365 días con clave RSA 2048 bits. La clave privada se guarda en .key y el certificado en .crt. Los SAN cubren web1.test y web2.test. -nodes deja la clave privada sin contraseña.",
+    "prompt": "Un administrador encuentra estas dos opciones. ¿Qué riesgo debe tener en cuenta al almacenar el archivo indicado por -keyout?",
+    "solution": "-nodes hace que la clave privada se guarde sin protección por contraseña.\n\nApache puede utilizarla sin pedir una contraseña al arrancar, pero quien obtenga acceso al archivo podría utilizarla.\n\nPor tanto, debe restringirse su acceso y evitar publicarlo. -keyout señala el archivo de la clave privada, no el certificado público.",
     "options": [],
     "correct": [],
-    "code": "openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/apache-https.key -out /etc/ssl/certs/apache-https.crt -subj \"/CN=web1.test\" -addext \"subjectAltName=DNS:web1.test,DNS:web2.test\"",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.10. Creación dun certificado dixital",
-    "scenario": "El comando se ejecuta en Ubuntu con permisos suficientes.",
+    "code": "-nodes -keyout /etc/ssl/private/apache-https.key",
+    "check": "",
+    "section": "2.10. Creación dun certificado dixital — OpenSSL",
+    "reference": "PDF original UD2, pág. 23",
+    "sourcePage": 23,
+    "conceptGroup": "U2-nodes",
     "codeTask": "interpret"
   },
   {
-    "id": "DEP-U2-072",
+    "id": "DES-R19-U2-077",
     "subjectId": "despregamento",
     "unit": 2,
-    "kind": "develop",
+    "kind": "code",
     "level": "alto",
     "origin": "temario",
-    "prompt": "Explica cómo protege HTTPS la conexión de una tienda online y qué papel desempeñan certificado, CA, claves asimétricas y claves de sesión.",
-    "solution": "El servidor presenta un certificado con clave pública e identidad. El cliente comprueba cadena de confianza, dominio y vigencia; el protocolo TLS autentica al servidor y negocia claves de sesión. La comunicación posterior se cifra mediante criptografía simétrica. Los certificados autoasinados no son fiables automáticamente para el navegador.",
+    "prompt": "El certificado contiene estas identidades y se utiliza para web1.test y web2.test. ¿Qué extensión permite incluir ambos nombres? ¿Qué ocurriría al solicitar web3.test si no existe ninguna otra identidad válida para él?",
+    "solution": "SAN (subjectAltName): incluye los nombres web1.test y web2.test.\n\nweb3.test: no está incluido, por lo que fallaría la validación de identidad del dominio.\n\nEl CN por sí solo no es suficiente para validar los nombres. Un certificado autofirmado puede además generar una advertencia de confianza aunque los nombres coincidan.",
+    "options": [],
+    "correct": [],
+    "code": "-subj \"/CN=web1.test\"\n-addext \"subjectAltName=DNS:web1.test,DNS:web2.test\"",
+    "check": "",
+    "section": "2.10. Creación dun certificado dixital — CN, SAN e ficheiros",
+    "reference": "PDF original UD2, pág. 24",
+    "sourcePage": 24,
+    "conceptGroup": "U2-san",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-078",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué diferencia existe entre el archivo apache-https.key y apache-https.crt? ¿Cuál puede presentar Apache a los navegadores?",
+    "solution": "apache-https.key: clave privada del servidor. Se conserva en secreto y con permisos adecuados.\n\napache-https.crt: certificado digital con clave pública y datos de identidad. Apache lo presenta a los navegadores.\n\nEl navegador no necesita recibir la clave privada para establecer una conexión HTTPS.",
     "options": [],
     "correct": [],
     "code": "",
-    "check": "Hablar de verificación de certificado, autenticación de servidor y cifrado con claves de sesión; distinguir firma/cifrado y CA.",
-    "section": "2.9. Fundamentos de criptografía",
-    "scenario": "Una tienda desea proteger las credenciales que los usuarios envían al iniciar sesión."
+    "check": "",
+    "section": "2.10. Creación dun certificado dixital — CN, SAN e ficheiros",
+    "reference": "PDF original UD2, pág. 24",
+    "sourcePage": 24,
+    "conceptGroup": "U2-key-cert"
   },
   {
-    "id": "DEP-U2-073",
+    "id": "DES-R19-U2-079",
     "subjectId": "despregamento",
     "unit": 2,
-    "kind": "single",
+    "kind": "order",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué código HTTP utiliza Apache Basic Authentication para solicitar credenciales?",
-    "solution": "La respuesta 401 suele incluir WWW-Authenticate para activar el diálogo de autenticación.",
-    "options": [
-      "301 Moved Permanently",
-      "204 No Content",
-      "404 Not Found",
-      "401 Unauthorized"
-    ],
-    "correct": [
-      3
-    ],
+    "prompt": "Ordena el intercambio simplificado de HTTP Basic cuando el cliente aún no ha enviado credenciales.",
+    "solution": "La respuesta 401 plantea el desafío de autenticación mediante WWW-Authenticate.\n\nEl navegador responde enviando Authorization con las credenciales codificadas.\n\nEl servidor verifica los datos mediante el proveedor configurado y aplica las reglas de acceso.",
+    "options": [],
+    "correct": [],
     "code": "",
     "check": "",
-    "section": "2.11. Autenticación e control de acceso"
+    "section": "2.11. Autenticación e control de acceso — HTTP Basic",
+    "reference": "PDF original UD2, pág. 25",
+    "sourcePage": 25,
+    "conceptGroup": "U2-basic",
+    "sequence": [
+      "El navegador solicita el recurso protegido",
+      "Apache responde 401 con la cabecera WWW-Authenticate",
+      "El navegador obtiene las credenciales y envía Authorization con el esquema Basic",
+      "Apache verifica las credenciales con el proveedor configurado"
+    ]
   },
   {
-    "id": "DEP-U2-074",
+    "id": "DES-R19-U2-080",
     "subjectId": "despregamento",
     "unit": 2,
-    "kind": "single",
+    "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Cómo se envían las credenciales con HTTP Basic?",
-    "solution": "Base64 es codificación, no cifrado.",
-    "options": [
-      "En Authorization: Basic con datos codificados en Base64, por lo que requieren HTTPS para proteger el transporte.",
-      "Cifradas de extremo a extremo por Base64 sin TLS.",
-      "Como identificador de sesión en una imagen.",
-      "Solo en parámetros URL llamados contraseña."
-    ],
-    "correct": [
-      0
-    ],
+    "prompt": "¿Qué papel cumplen WWW-Authenticate y Authorization en HTTP Basic? Indica cuál envía el servidor y cuál el cliente.",
+    "solution": "WWW-Authenticate: cabecera de respuesta del servidor, normalmente acompañada de un 401, que indica el mecanismo de autenticación solicitado.\n\nAuthorization: cabecera de petición del cliente que incluye las credenciales con el esquema Basic.\n\nNo son intercambiables: una solicita autenticación y la otra aporta las credenciales.",
+    "options": [],
+    "correct": [],
     "code": "",
     "check": "",
-    "section": "2.11. Autenticación e control de acceso"
+    "section": "2.11. Autenticación e control de acceso — HTTP Basic",
+    "reference": "PDF original UD2, pág. 25",
+    "sourcePage": 25,
+    "conceptGroup": "U2-basic"
   },
   {
-    "id": "DEP-U2-075",
+    "id": "DES-R19-U2-081",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué directiva permite acceder a cualquier usuario autenticado correctamente?",
-    "solution": "Require valid-user controla quién accede; AuthBasicProvider establece dónde verificar credenciales.",
+    "prompt": "HTTP Basic protege las credenciales porque Base64 las cifra antes de enviarlas al servidor.",
+    "solution": "Base64 es una codificación reversible, no cifrado. Cualquiera que obtenga el valor puede decodificarlo. Por eso se utiliza HTTPS para proteger las credenciales y el resto de los datos durante el transporte.",
     "options": [
-      "Require all denied",
-      "Require valid-user",
-      "Options +Indexes",
-      "AuthName valid-user"
+      "Verdadero",
+      "Falso"
     ],
     "correct": [
       1
     ],
     "code": "",
     "check": "",
-    "section": "2.11. Autenticación e control de acceso"
+    "section": "2.11. Autenticación e control de acceso — HTTP Basic",
+    "reference": "PDF original UD2, pág. 25",
+    "sourcePage": 25,
+    "conceptGroup": "U2-basic",
+    "format": "true-false"
   },
   {
-    "id": "DEP-U2-076",
+    "id": "DES-R19-U2-082",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué autoriza Require ip 192.168.1.0/24?",
-    "solution": "Require ip permite condiciones de acceso basadas en la IP de cliente.",
+    "prompt": "Apache cambia su proveedor de autenticación Basic de un fichero local a LDAP. ¿Qué cambia desde el punto de vista del mecanismo descrito?",
+    "solution": "HTTP Basic define el intercambio con el navegador.\n\nEl proveedor indica cómo Apache verifica los datos recibidos: puede consultar un fichero o LDAP.\n\nEl navegador no necesita conocer esa fuente ni conectarse directamente a LDAP.",
     "options": [
-      "Peticiones desde direcciones de esa red, sujeto al resto de controles.",
-      "Únicamente peticiones POST con Base64.",
-      "Solo al usuario llamado 192.168.1.0.",
-      "Todo Internet sin limitación."
+      "La fuente de verificación de las credenciales; el intercambio HTTP Basic con el navegador sigue siendo el mismo.",
+      "Authorization deja de utilizarse y se sustituye por el certificado del servidor LDAP.",
+      "El navegador debe conectarse directamente al puerto LDAP.",
+      "Base64 pasa automáticamente a cifrar la contraseña."
     ],
     "correct": [
       0
     ],
     "code": "",
     "check": "",
-    "section": "2.11. Autenticación e control de acceso"
+    "section": "2.11. Autenticación e control de acceso — HTTP Basic",
+    "reference": "PDF original UD2, pág. 25",
+    "sourcePage": 25,
+    "conceptGroup": "U2-provider"
   },
   {
-    "id": "DEP-U2-077",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿En qué caso debe usarse <LimitExcept GET POST> con Require all denied?",
-    "solution": "LimitExcept aplica su bloque a todos los métodos que no se enumeran.",
-    "options": [
-      "Cuando se quiere denegar los métodos HTTP distintos de GET y POST.",
-      "Cuando se pretende habilitar el índice de una carpeta.",
-      "Cuando se necesita cifrar HTTPS.",
-      "Cuando se quiere denegar únicamente GET y POST."
-    ],
-    "correct": [
-      0
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.11. Autenticación e control de acceso"
-  },
-  {
-    "id": "DEP-U2-078",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Selecciona afirmaciones correctas sobre Basic Authentication.",
-    "solution": "El origen de credenciales puede ser fichero, LDAP u otro proveedor sin cambiar el mecanismo HTTP Basic.",
-    "options": [
-      "El navegador envía Authorization en solicitudes posteriores.",
-      "Base64 es un algoritmo moderno de cifrado equivalente a TLS.",
-      "Require valid-user comprueba por sí mismo la contraseña sin un proveedor configurado.",
-      "Las credenciales en Base64 necesitan HTTPS para confidencialidad.",
-      "La respuesta de desafío puede incluir WWW-Authenticate."
-    ],
-    "correct": [
-      0,
-      3,
-      4
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.11. Autenticación e control de acceso"
-  },
-  {
-    "id": "DEP-U2-079",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Relaciona correctamente autenticación y autorización.",
-    "solution": "Verificar identidad y decidir permiso son procesos distintos.",
-    "options": [
-      "Require user ana: limitar el acceso a una identidad autenticada concreta.",
-      "AuthName: establecer la IP del navegador.",
-      "Autorización: decidir si tiene permiso para un recurso.",
-      "Autenticación: comprobar quién es la persona.",
-      "Require all denied: verificar una contraseña válida."
-    ],
-    "correct": [
-      0,
-      2,
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.11. Autenticación e control de acceso"
-  },
-  {
-    "id": "DEP-U2-080",
+    "id": "DES-R19-U2-083",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Diferencia AuthType Basic, AuthUserFile y Require valid-user en una configuración.",
-    "solution": "AuthType Basic selecciona el mecanismo HTTP de autenticación; AuthUserFile indica el archivo de credenciales cuando se usa el proveedor file; Require valid-user permite acceder a cualquier identidad autenticada correctamente.",
+    "prompt": "¿Qué es LDAP y qué ventaja ofrece utilizarlo para autenticar usuarios de varias aplicaciones?",
+    "solution": "LDAP es un protocolo de acceso a un directorio que permite almacenar, organizar y consultar información jerárquica y centralizada.\n\nUn servicio de directorio puede gestionar usuarios, grupos y otros datos de acceso.\n\nDistintas aplicaciones pueden consultar la misma fuente de identidad en vez de mantener cada una una lista independiente. OpenLDAP y Active Directory son ejemplos del temario.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2.11. Autenticación e control de acceso"
+    "section": "2.11. Autenticación e control de acceso — LDAP",
+    "reference": "PDF original UD2, pág. 26",
+    "sourcePage": 26,
+    "conceptGroup": "U2-ldap-intro"
   },
   {
-    "id": "DEP-U2-081",
+    "id": "DES-R19-U2-084",
     "subjectId": "despregamento",
     "unit": 2,
-    "kind": "short",
-    "level": "medio",
+    "kind": "develop",
+    "level": "alto",
     "origin": "temario",
-    "prompt": "Compara Limit GET POST y LimitExcept GET POST.",
-    "solution": "Limit aplica las reglas internas solo a GET y POST; LimitExcept las aplica a todos los métodos salvo GET y POST. No autentican por sí solos.",
+    "prompt": "Explica la diferencia entre autenticación y autorización en Apache. Describe un caso en el que un usuario se autentique correctamente pero no obtenga acceso al recurso.",
+    "solution": "Autenticación: verifica la identidad del usuario, por ejemplo comprobando su contraseña en un fichero o en LDAP.\n\nAutorización: decide si esa identidad o petición cumple las condiciones de acceso al recurso.\n\nEjemplo: si Apache exige Require user ana, Pedro puede tener credenciales válidas y quedar autenticado, pero no satisface la regla de autorización.\n\nIdentificarse correctamente no concede acceso a todos los recursos.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2.11. Autenticación e control de acceso"
+    "section": "2.11. Autenticación e control de acceso — Directivas de autorización: Require",
+    "reference": "PDF original UD2, pág. 27",
+    "sourcePage": 27,
+    "conceptGroup": "U2-auth-vs-authz"
   },
   {
-    "id": "DEP-U2-082",
+    "id": "DES-R19-U2-085",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué usuarios pueden satisfacer esta configuración y dónde se verifican sus credenciales? Explica el papel de AuthType, AuthName y Require.",
+    "solution": "Mecanismo\n• AuthType Basic: selecciona HTTP Basic.\n• AuthName: identifica el ámbito de autenticación o zona protegida.\n\nProveedor\n• AuthBasicProvider file: utiliza un fichero para verificar credenciales.\n• AuthUserFile: indica la ruta de ese fichero.\n\nAutorización\n• Require valid-user: permite el acceso a cualquier usuario correctamente autenticado mediante ese proveedor, si se cumplen las demás condiciones.\n\nNo exige un grupo concreto.",
+    "options": [],
+    "correct": [],
+    "code": "<Directory /var/www/html/privado>\n    AuthType Basic\n    AuthName \"Zona privada\"\n    AuthBasicProvider file\n    AuthUserFile /etc/apache2/.htpasswd\n    Require valid-user\n</Directory>",
+    "check": "",
+    "section": "2.11. Autenticación e control de acceso — Directivas de autorización: Require",
+    "reference": "PDF original UD2, pág. 27",
+    "sourcePage": 27,
+    "conceptGroup": "U2-auth-vs-authz"
+  },
+  {
+    "id": "DES-R19-U2-086",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "code",
     "level": "alto",
     "origin": "temario",
-    "prompt": "Una petición usa DELETE sobre este directorio. ¿La bloquea la configuración mostrada? ¿Y una petición GET?",
-    "solution": "DELETE está denegado por Require all denied dentro de LimitExcept; GET queda fuera de esta restricción, aunque otras reglas y permisos pueden afectarlo.",
+    "prompt": "Ana y Luis tienen credenciales válidas en el proveedor configurado. ¿Cuál de los dos cumple la regla de autorización? ¿Cambiaría si se usase Require valid-user?",
+    "solution": "Require user ana: solo Ana cumple esta regla, aunque Luis tenga también credenciales válidas. Luis puede estar autenticado pero no autorizado.\n\nRequire valid-user: permitiría el acceso a ambos usuarios correctamente autenticados, si no intervienen otros requisitos.\n\nCambia la autorización, no el mecanismo que verifica las contraseñas.",
+    "options": [],
+    "correct": [],
+    "code": "Require user ana",
+    "check": "",
+    "section": "2.11. Autenticación e control de acceso — Directivas de autorización: Require",
+    "reference": "PDF original UD2, pág. 27",
+    "sourcePage": 27,
+    "conceptGroup": "U2-require-user",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-087",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Se ha configurado este requisito. Suponiendo que el proveedor de grupos está correctamente configurado, ¿basta con tener una contraseña válida para acceder?",
+    "solution": "No.\n\nEl usuario debe estar autenticado y pertenecer al grupo administradores que consulta la configuración de autorización.\n\nTener credenciales válidas no garantiza la pertenencia al grupo.\n\nRequire valid-user sería una condición menos específica.",
+    "options": [],
+    "correct": [],
+    "code": "Require group administradores",
+    "check": "",
+    "section": "2.11. Autenticación e control de acceso — Directivas de autorización: Require",
+    "reference": "PDF original UD2, pág. 27",
+    "sourcePage": 27,
+    "conceptGroup": "U2-require-group",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-088",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué clientes cumplen esta condición? Compara 192.168.1.35 y 192.168.2.35 y explica si la regla exige un nombre de usuario.",
+    "solution": "192.168.1.35: pertenece a la red 192.168.1.0/24 y satisface la regla.\n\n192.168.2.35: pertenece a otra red y no satisface la regla.\n\nRequire ip autoriza por dirección IP. No exige por sí misma un nombre de usuario ni una contraseña; pueden existir condiciones adicionales.",
+    "options": [],
+    "correct": [],
+    "code": "Require ip 192.168.1.0/24",
+    "check": "",
+    "section": "2.11. Autenticación e control de acceso — Directivas de autorización: Require",
+    "reference": "PDF original UD2, pág. 27",
+    "sourcePage": 27,
+    "conceptGroup": "U2-require-ip",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-089",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Relaciona cada directiva Require con la condición que impone.",
+    "solution": "Require es una directiva de autorización.\n\nPuede permitir o denegar universalmente o comprobar condiciones relacionadas con la identidad, el grupo o la red.\n\nNo selecciona el proveedor que verifica las credenciales.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.11. Autenticación e control de acceso — Directivas de autorización: Require",
+    "reference": "PDF original UD2, pág. 27",
+    "sourcePage": 27,
+    "conceptGroup": "U2-auth-vs-authz",
+    "pairs": [
+      {
+        "left": "Require all granted",
+        "right": "Permitir el acceso a cualquier cliente"
+      },
+      {
+        "left": "Require all denied",
+        "right": "Denegar el acceso a todos"
+      },
+      {
+        "left": "Require valid-user",
+        "right": "Usuario autenticado correctamente"
+      },
+      {
+        "left": "Require user ana",
+        "right": "Identidad concreta ana"
+      },
+      {
+        "left": "Require group administradores",
+        "right": "Pertenencia al grupo indicado"
+      },
+      {
+        "left": "Require ip 192.168.1.0/24",
+        "right": "Dirección IP de la red indicada"
+      }
+    ]
+  },
+  {
+    "id": "DES-R19-U2-090",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿A qué métodos se aplica la denegación de este bloque? Explica qué puede deducirse sobre POST y DELETE sin conocer las demás reglas.",
+    "solution": "GET y POST: la regla los deniega expresamente.\n\nDELETE: queda fuera de esta regla; su acceso depende de las demás directivas y del soporte del método.\n\nLimit delimita métodos HTTP, no solicita credenciales.\n\nMatiz técnico: Apache trata HEAD junto con GET dentro de Limit.",
+    "options": [],
+    "correct": [],
+    "code": "<Directory /var/www/html>\n    <Limit GET POST>\n        Require all denied\n    </Limit>\n</Directory>",
+    "check": "",
+    "section": "2.11. Autenticación e control de acceso — Control segundo o método HTTP",
+    "reference": "PDF original UD2, pág. 28",
+    "sourcePage": 28,
+    "conceptGroup": "U2-limit",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-091",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué diferencia introduce LimitExcept respecto al bloque Limit? Indica si esta regla deniega POST y PUT.",
+    "solution": "POST: está expresamente excluido de esta regla de denegación.\n\nPUT: no está en la lista de excepciones, por lo que la regla lo deniega.\n\nLimit aplica las directivas a los métodos indicados; LimitExcept las aplica a los demás. Que POST esté fuera de la denegación no garantiza acceso si hay otras restricciones.",
     "options": [],
     "correct": [],
     "code": "<Directory /var/www/html>\n    <LimitExcept GET POST>\n        Require all denied\n    </LimitExcept>\n</Directory>",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.11. Autenticación e control de acceso",
-    "scenario": "Apache recibe ambas solicitudes y la configuración está habilitada.",
+    "check": "",
+    "section": "2.11. Autenticación e control de acceso — Control segundo o método HTTP",
+    "reference": "PDF original UD2, pág. 28",
+    "sourcePage": 28,
+    "conceptGroup": "U2-limit",
     "codeTask": "interpret"
   },
   {
-    "id": "DEP-U2-083",
+    "id": "DES-R19-U2-092",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué diferencia existe entre Limit y LimitExcept? ¿Son por sí mismas mecanismos de autenticación?",
+    "solution": "Limit delimita las directivas de autorización a los métodos HTTP enumerados; LimitExcept aplica las directivas a los métodos que no están enumerados.\n\nPor sí mismas no verifican identidades ni piden credenciales: determinan a qué métodos se aplican las reglas contenidas.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.11. Autenticación e control de acceso — Control segundo o método HTTP",
+    "reference": "PDF original UD2, pág. 28",
+    "sourcePage": 28,
+    "conceptGroup": "U2-limit"
+  },
+  {
+    "id": "DES-R19-U2-093",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Diferencia el access log y el error log de Apache. Indica qué directiva permite configurar cada uno.",
+    "solution": "Access log (CustomLog): registra solicitudes HTTP y respuestas, con campos como cliente, recurso y estado.\n\nError log (ErrorLog): registra errores y avisos del servidor.\n\nLos dos ayudan a investigar problemas desde perspectivas diferentes.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.12. Xestión de rexistros (logs) — Configuración dos rexistros",
+    "reference": "PDF original UD2, pág. 29",
+    "sourcePage": 29,
+    "conceptGroup": "U2-logs"
+  },
+  {
+    "id": "DES-R19-U2-094",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "code",
     "level": "alto",
     "origin": "temario",
-    "prompt": "Escribe un bloque Directory con HTTP Basic que use /etc/apache2/.htpasswd y permita entrar a cualquier usuario autenticado.",
-    "solution": "<Directory /var/www/html/privado>\n    AuthType Basic\n    AuthName \"Zona privada\"\n    AuthBasicProvider file\n    AuthUserFile /etc/apache2/.htpasswd\n    Require valid-user\n</Directory>",
+    "prompt": "¿Dónde quedan registradas las solicitudes de este sitio y qué función desempeña combined? ¿Qué información guarda ErrorLog?",
+    "solution": "CustomLog: guarda las solicitudes en web1-access.log, dentro de APACHE_LOG_DIR.\n\ncombined: identifica el formato de registro definido con LogFormat y determina los campos escritos.\n\nErrorLog: guarda los errores y avisos en web1-error.log. No establece el formato del registro de accesos.",
     "options": [],
     "correct": [],
-    "code": "",
-    "check": "Incluir AuthType, AuthName, proveedor, ruta de fichero y Require valid-user.",
-    "section": "2.11. Autenticación e control de acceso",
-    "scenario": "La intranet necesita proteger /var/www/html/privado mediante credenciales almacenadas en un fichero fuera de DocumentRoot. HTTPS estará activado para proteger el envío.",
-    "hints": [
-      "La autenticación Basic usa un proveedor de credenciales.",
-      "La autorización se expresa con Require."
-    ],
-    "codeTask": "write",
-    "exampleInput": "Un usuario existente en .htpasswd solicita /privado/",
-    "exampleOutput": "Apache responde 401 hasta recibir credenciales válidas; con ellas permite el acceso sujeto a permisos."
-  },
-  {
-    "id": "DEP-U2-084",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "develop",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Una academia quiere que solo un alumno concreto entre a su carpeta privada. Explica cómo combinar autenticación y autorización en Apache y por qué HTTPS es necesario.",
-    "solution": "Configurar HTTP Basic con AuthType, AuthName, proveedor y fichero o LDAP. Luego Require user alumno1 para limitar al usuario autenticado. En HTTP Basic la cabecera Authorization lleva credenciales codificadas Base64; HTTPS protege su transporte.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "Separar mecanismo de autenticación, fuente de usuarios, autorización del usuario y seguridad del transporte.",
-    "section": "2.11. Autenticación e control de acceso",
-    "scenario": "El directorio /var/www/html/alumnos/privado contiene notas de un alumno."
-  },
-  {
-    "id": "DEP-U2-085",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué log de Apache registra solicitudes HTTP atendidas?",
-    "solution": "El access log registra peticiones y respuestas; el error log guarda errores y avisos.",
-    "options": [
-      "Access log",
-      "Certificado .crt",
-      "Error log exclusivamente",
-      "Archivo ports.conf"
-    ],
-    "correct": [
-      0
-    ],
-    "code": "",
+    "code": "ErrorLog ${APACHE_LOG_DIR}/web1-error.log\nCustomLog ${APACHE_LOG_DIR}/web1-access.log combined",
     "check": "",
-    "section": "2.12. Xestión de rexistros"
+    "section": "2.12. Xestión de rexistros (logs) — Configuración dos rexistros",
+    "reference": "PDF original UD2, pág. 29",
+    "sourcePage": 29,
+    "conceptGroup": "U2-logs",
+    "codeTask": "interpret"
   },
   {
-    "id": "DEP-U2-086",
+    "id": "DES-R19-U2-095",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "En un LogFormat combinado, ¿qué representa %>s?",
-    "solution": "Por ejemplo, 200, 401 o 404.",
+    "prompt": "¿Qué relación existe entre LogFormat y CustomLog?",
+    "solution": "LogFormat: define qué campos se registran y puede asignar un nombre a ese formato.\n\nCustomLog: indica el archivo de registro de accesos y el formato que debe utilizar.\n\nErrorLog: establece por separado la ubicación del registro de errores.",
     "options": [
-      "Nombre del archivo solicitado.",
-      "Usuario de Linux que creó el certificado.",
-      "IP de origen.",
-      "Código de estado HTTP final de la respuesta."
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.12. Xestión de rexistros"
-  },
-  {
-    "id": "DEP-U2-087",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué campo del LogFormat guarda la petición HTTP completa (método, recurso y versión)?",
-    "solution": "%r es la línea de petición; %u es usuario autenticado y %t fecha/hora.",
-    "options": [
-      "%r",
-      "%O",
-      "%t",
-      "%u"
-    ],
-    "correct": [
-      0
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.12. Xestión de rexistros"
-  },
-  {
-    "id": "DEP-U2-088",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué herramienta del temario genera informes estadísticos analizando logs de acceso?",
-    "solution": "GoAccess analiza registros, mientras Grafana visualiza métricas de diversas fuentes.",
-    "options": [
-      "VirtualBox",
-      "GoAccess",
-      "OpenSSL",
-      "PHP-FPM"
+      "LogFormat activa el registro de errores y CustomLog cambia el código HTTP.",
+      "LogFormat define los campos y puede asignar un nombre al formato; CustomLog selecciona el archivo de acceso y el formato que se utiliza.",
+      "CustomLog define únicamente los campos y LogFormat selecciona el sitio virtual.",
+      "Las dos directivas son equivalentes y solo cambian el nombre del fichero."
     ],
     "correct": [
       1
     ],
     "code": "",
     "check": "",
-    "section": "2.12. Xestión de rexistros"
+    "section": "2.12. Xestión de rexistros (logs) — Configuración dos rexistros",
+    "reference": "PDF original UD2, pág. 29",
+    "sourcePage": 29,
+    "conceptGroup": "U2-logformat"
   },
   {
-    "id": "DEP-U2-089",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué MPM utiliza procesos independientes y un worker por proceso que atiende una petición a la vez?",
-    "solution": "Prefork utiliza procesos; worker y event combinan procesos con hilos.",
-    "options": [
-      "event",
-      "mod_proxy",
-      "worker",
-      "prefork"
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.13. Módulo de monitorización: mod_status"
-  },
-  {
-    "id": "DEP-U2-090",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué MPM reduce la ocupación de hilos por conexiones persistentes keep-alive frente a worker?",
-    "solution": "El MPM event gestiona las conexiones keep-alive con mayor eficiencia.",
-    "options": [
-      "prefork",
-      "mod_userdir",
-      "event",
-      "mod_deflate"
-    ],
-    "correct": [
-      2
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.13. Módulo de monitorización: mod_status"
-  },
-  {
-    "id": "DEP-U2-091",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué significa Idle workers en mod_status?",
-    "solution": "Busy workers atienden peticiones; idle workers están libres.",
-    "options": [
-      "Número de certificados expirados.",
-      "Módulos Apache pendientes de instalar.",
-      "Número de usuarios autenticados.",
-      "Workers libres y disponibles para atender nuevas peticiones."
-    ],
-    "correct": [
-      3
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.13. Módulo de monitorización: mod_status"
-  },
-  {
-    "id": "DEP-U2-092",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Selecciona los campos correctamente interpretados de un LogFormat combined.",
-    "solution": "La fuente muestra el formato combined y el significado de sus campos.",
-    "options": [
-      "%h indica IP o nombre del cliente.",
-      "%u indica usuario autenticado cuando lo hay.",
-      "%>s es siempre el tamaño de un archivo.",
-      "%O indica la clave privada del certificado.",
-      "%{User-Agent}i contiene información del agente cliente.",
-      "%t indica fecha y hora."
-    ],
-    "correct": [
-      0,
-      1,
-      4,
-      5
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.12. Xestión de rexistros"
-  },
-  {
-    "id": "DEP-U2-093",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Selecciona datos que se pueden consultar con mod_status según el temario.",
-    "solution": "La página de mod_status muestra actividad y carga, no secretos del servidor.",
-    "options": [
-      "Idle workers",
-      "Requests currently being processed",
-      "Total accesses",
-      "Contraseña de acceso al LDAP",
-      "Clave privada RSA del servidor",
-      "Estado individual de un worker"
-    ],
-    "correct": [
-      0,
-      1,
-      2,
-      5
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.13. Módulo de monitorización: mod_status"
-  },
-  {
-    "id": "DEP-U2-094",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Diferencia ErrorLog, CustomLog y LogFormat.",
-    "solution": "ErrorLog indica dónde se guardan errores; CustomLog establece ruta/formato del registro de accesos; LogFormat define un patrón nombrado de campos para registrar solicitudes.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.12. Xestión de rexistros"
-  },
-  {
-    "id": "DEP-U2-095",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué significan en un log combinado %u, %>s y %O?",
-    "solution": "%u es el usuario autenticado, si se conoce; %>s es el estado HTTP final; %O son los bytes enviados incluida la cabecera según el módulo de log utilizado.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.12. Xestión de rexistros"
-  },
-  {
-    "id": "DEP-U2-096",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Explica la diferencia entre Busy workers e Idle workers.",
-    "solution": "Busy workers están atendiendo peticiones; Idle workers están libres y disponibles. En prefork suelen representar procesos independientes.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.13. Módulo de monitorización: mod_status"
-  },
-  {
-    "id": "DEP-U2-097",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué configura MaxRequestWorkers y qué permite observar mod_status?",
-    "solution": "MaxRequestWorkers limita la concurrencia atendida por los workers; mod_status permite observar workers ocupados, libres, solicitudes y actividad real del servidor.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.13. Módulo de monitorización: mod_status"
-  },
-  {
-    "id": "DEP-U2-098",
+    "id": "DES-R19-U2-096",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "match",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Relaciona cada campo LogFormat con su significado.",
-    "solution": "%h → Dirección o nombre del cliente.; %r → Línea de petición HTTP.; %>s → Estado final HTTP.; %O → Bytes enviados incluido el encabezado.; %u → Usuario autenticado.",
+    "prompt": "Relaciona los campos del formato combined con su significado.",
+    "solution": "• %h: dirección IP o nombre del cliente.\n• %u: usuario autenticado, si consta.\n• %r: línea de petición HTTP (método, recurso y versión).\n• %>s: código de estado final de la respuesta.\n• %O: bytes enviados, incluidas las cabeceras HTTP.\n\nLa dirección del cliente no identifica necesariamente a una cuenta de usuario.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2.12. Xestión de rexistros",
+    "section": "2.12. Xestión de rexistros (logs) — Campos do formato combined",
+    "reference": "PDF original UD2, pág. 30",
+    "sourcePage": 30,
+    "conceptGroup": "U2-log-fields",
     "pairs": [
       {
         "left": "%h",
-        "right": "Dirección o nombre del cliente."
-      },
-      {
-        "left": "%r",
-        "right": "Línea de petición HTTP."
-      },
-      {
-        "left": "%>s",
-        "right": "Estado final HTTP."
-      },
-      {
-        "left": "%O",
-        "right": "Bytes enviados incluido el encabezado."
+        "right": "Dirección IP o nombre del cliente"
       },
       {
         "left": "%u",
-        "right": "Usuario autenticado."
+        "right": "Usuario autenticado, si existe"
+      },
+      {
+        "left": "%r",
+        "right": "Método, recurso y versión HTTP de la solicitud"
+      },
+      {
+        "left": "%>s",
+        "right": "Código HTTP final enviado al cliente"
+      },
+      {
+        "left": "%O",
+        "right": "Bytes enviados, incluidas las cabeceras HTTP"
       }
     ]
   },
   {
-    "id": "DEP-U2-099",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "match",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Relaciona los MPM con su gestión de workers.",
-    "solution": "prefork → Procesos independientes, una petición por worker.; worker → Procesos con varios hilos de atención.; event → Gestión eficiente de keep-alive con procesos e hilos.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.13. Módulo de monitorización: mod_status",
-    "pairs": [
-      {
-        "left": "prefork",
-        "right": "Procesos independientes, una petición por worker."
-      },
-      {
-        "left": "worker",
-        "right": "Procesos con varios hilos de atención."
-      },
-      {
-        "left": "event",
-        "right": "Gestión eficiente de keep-alive con procesos e hilos."
-      }
-    ]
-  },
-  {
-    "id": "DEP-U2-100",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Interpreta la línea de registro. Indica método, recurso, estado HTTP y agente de usuario si aparece.",
-    "solution": "Método GET, recurso /privado/, HTTP/1.1, estado 401 Unauthorized, agente Firefox. El campo con alumno1 representa un usuario registrado en la línea, pero el registro por sí solo no demuestra un login correcto en esa petición.",
-    "options": [],
-    "correct": [],
-    "code": "192.168.1.20 - alumno1 [24/Nov/2026:17:00:00 +0100] \"GET /privado/ HTTP/1.1\" 401 612 \"-\" \"Firefox\"",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.12. Xestión de rexistros",
-    "scenario": "Ejemplo ilustrativo del formato combined.",
-    "codeTask": "interpret"
-  },
-  {
-    "id": "DEP-U2-101",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Observa la imagen de mod_status. Explica qué significan las columnas Client, VHost y Request y qué permite deducir el estado de los workers.",
-    "solution": "Client es la IP del solicitante; VHost identifica el sitio virtual atendido; Request indica método y recurso. Los indicadores Busy/Idle y los símbolos del scoreboard permiten observar carga y disponibilidad, no la identidad real de cada persona.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.13. Módulo de monitorización: mod_status",
-    "scenario": "Captura del panel server-status mostrada en el temario.",
-    "image": "despregamento-mod-status.png",
-    "imageCaption": "Captura de Apache mod_status (server-status)"
-  },
-  {
-    "id": "DEP-U2-102",
+    "id": "DES-R19-U2-097",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "develop",
     "level": "alto",
     "origin": "temario",
-    "prompt": "Un sitio Apache responde lentamente bajo carga. Explica cómo usarías mod_status, MaxRequestWorkers y el MPM para analizar el problema.",
-    "solution": "Comprobaría total accesses, peticiones en proceso, busy/idle workers y scoreboard. Revisaría MaxRequestWorkers y los límites del MPM empleado (prefork usa procesos, worker/event procesos e hilos). Relacionaría consumo de memoria, concurrencia y KeepAliveTimeout antes de aumentar límites.",
+    "prompt": "Interpreta esta línea de registro de accesos en un formato combined que utiliza %O para el tamaño: identifica cliente, usuario autenticado, método, recurso, versión HTTP, estado y bytes enviados.",
+    "solution": "Cliente: 192.168.1.25.\n\nUsuario autenticado: ana. El campo identd aparece como un guion.\n\nPetición\n• Método: GET.\n• Recurso: /privado/index.html.\n• Versión: HTTP/1.1.\n\nRespuesta\n• Estado: 200 (correcta).\n• Bytes enviados: 1240, incluidas las cabeceras HTTP.\n\nReferer: no consta.\n\nUser-Agent: Mozilla/5.0.",
+    "options": [],
+    "correct": [],
+    "code": "192.168.1.25 - ana [28/Nov/2026:12:30:00 +0100] \"GET /privado/index.html HTTP/1.1\" 200 1240 \"-\" \"Mozilla/5.0\"",
+    "check": "",
+    "section": "2.12. Xestión de rexistros (logs) — Campos do formato combined",
+    "reference": "PDF original UD2, pág. 30",
+    "sourcePage": 30,
+    "conceptGroup": "U2-log-case200"
+  },
+  {
+    "id": "DES-R19-U2-098",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Compara las dos líneas de registro. ¿Qué diferencia indican los estados HTTP y el campo de usuario?",
+    "solution": "Primera línea: estado 401; no consta un usuario autenticado en %u. Indica una necesidad o fallo de autenticación.\n\nSegunda línea: estado 200 y usuario ana; es una petición atendida correctamente.\n\nEs compatible con un desafío Basic seguido de autenticación correcta, aunque los registros por sí solos no prueban toda la secuencia de autenticación.",
+    "options": [],
+    "correct": [],
+    "code": "192.168.1.25 - - [28/Nov/2026:12:30:00 +0100] \"GET /privado/ HTTP/1.1\" 401 430 \"-\" \"Mozilla/5.0\"\n192.168.1.25 - ana [28/Nov/2026:12:30:05 +0100] \"GET /privado/ HTTP/1.1\" 200 1240 \"-\" \"Mozilla/5.0\"",
+    "check": "",
+    "section": "2.12. Xestión de rexistros (logs) — Campos do formato combined",
+    "reference": "PDF original UD2, pág. 30",
+    "sourcePage": 30,
+    "conceptGroup": "U2-log-case401"
+  },
+  {
+    "id": "DES-R19-U2-099",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué información aportan Referer y User-Agent al analizar un registro de accesos? ¿Qué significa un guion si no hay información?",
+    "solution": "Referer: indica la página desde la que se llegó al recurso, si el cliente proporciona esa cabecera.\n\nUser-Agent: contiene información declarada por el navegador u otro cliente.\n\nUn guion suele indicar que no se dispone del dato. Estas cabeceras no constituyen por sí solas una identificación fiable del usuario.",
     "options": [],
     "correct": [],
     "code": "",
-    "check": "Citar mod_status, workers, diferencia de MPM y riesgo de aumentar concurrencia sin memoria suficiente.",
-    "section": "2.13. Módulo de monitorización: mod_status",
-    "scenario": "El monitor muestra continuamente un número muy alto de Busy workers y casi ninguno Idle."
+    "check": "",
+    "section": "2.12. Xestión de rexistros (logs) — Campos do formato combined",
+    "reference": "PDF original UD2, pág. 30",
+    "sourcePage": 30,
+    "conceptGroup": "U2-log-headers"
   },
   {
-    "id": "DEP-U2-103",
+    "id": "DES-R19-U2-100",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Relaciona mod_status, GoAccess, Prometheus y Grafana con la finalidad principal de cada herramienta.",
+    "solution": "mod_status: muestra el estado de Apache en tiempo real.\n\nGoAccess: analiza los archivos de registro de accesos.\n\nPrometheus: recopila métricas.\n\nGrafana: visualiza datos, por ejemplo utilizando Prometheus como fuente.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.12. Xestión de rexistros (logs) — Ferramentas de monitorización e análise",
+    "reference": "PDF original UD2, pág. 31",
+    "sourcePage": 31,
+    "conceptGroup": "U2-monitor-tools",
+    "pairs": [
+      {
+        "left": "mod_status",
+        "right": "Consultar el estado de Apache en un instante"
+      },
+      {
+        "left": "GoAccess",
+        "right": "Analizar registros de acceso y generar informes"
+      },
+      {
+        "left": "Prometheus",
+        "right": "Recoger y almacenar métricas"
+      },
+      {
+        "left": "Grafana",
+        "right": "Visualizar métricas mediante paneles y gráficos"
+      }
+    ]
+  },
+  {
+    "id": "DES-R19-U2-101",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué directiva de Apache impide que los archivos .htaccess modifiquen la configuración de un directorio?",
-    "solution": "AllowOverride None evita sobreescrituras mediante .htaccess en ese contexto.",
+    "prompt": "Se quiere analizar un access log ya existente y generar un informe estadístico de las solicitudes recibidas. ¿Qué herramienta se ajusta mejor a ese objetivo?",
+    "solution": "GoAccess está orientado al análisis de ficheros de acceso y a generar informes estadísticos. mod_status muestra el estado del servidor; mod_ssl habilita TLS y Grafana visualiza datos procedentes de fuentes de métricas.",
     "options": [
-      "Options +Indexes",
-      "DirectoryIndex none",
-      "AllowOverride None",
-      "CustomLog None"
+      "mod_status.",
+      "Grafana sin una fuente de datos.",
+      "GoAccess.",
+      "mod_ssl."
     ],
     "correct": [
       2
     ],
     "code": "",
     "check": "",
-    "section": "2.14. Directivas de seguridade e optimización"
+    "section": "2.12. Xestión de rexistros (logs) — Ferramentas de monitorización e análise",
+    "reference": "PDF original UD2, pág. 31",
+    "sourcePage": 31,
+    "conceptGroup": "U2-monitor-tools"
   },
   {
-    "id": "DEP-U2-104",
+    "id": "DES-R19-U2-102",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Compara Prefork, Worker y Event indicando cómo organizan los procesos y los hilos y qué diferencia introduce Event en las conexiones persistentes.",
+    "solution": "MPM (Multi-Processing Module) determina cómo Apache organiza los recursos que atienden las peticiones.\n\nPrefork\n• Procesos independientes, sin hilos de trabajo múltiples por proceso.\n• Cada proceso atiende una petición a la vez.\n\nWorker\n• Combina procesos e hilos.\n• Varios hilos pueden atender peticiones simultáneamente.\n\nEvent\n• También combina procesos e hilos.\n• Optimiza la gestión de conexiones persistentes (Keep-Alive), evitando ocupar innecesariamente los hilos de trabajo mientras esperan nuevas peticiones.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.13. Módulo de monitorización: mod_status — MPM",
+    "reference": "PDF original UD2, pág. 31",
+    "sourcePage": 31,
+    "conceptGroup": "U2-mpm"
+  },
+  {
+    "id": "DES-R19-U2-103",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Qué directiva fija el máximo de peticiones que Apache puede atender simultáneamente mediante sus workers?",
-    "solution": "Un valor alto puede consumir demasiada memoria; uno bajo puede limitar la capacidad.",
+    "prompt": "¿Qué MPM está diseñado para gestionar más eficientemente las conexiones Keep-Alive sin ocupar innecesariamente los hilos de trabajo?",
+    "solution": "Event se basa en procesos e hilos y mejora la gestión de las conexiones persistentes.\n\nWorker también utiliza hilos, pero Event optimiza la espera entre peticiones; Prefork utiliza procesos independientes. mod_status es un módulo de monitorización, no un MPM.",
     "options": [
-      "KeepAlive",
-      "DirectoryIndex",
-      "MaxFileUploads",
-      "MaxRequestWorkers"
+      "mod_status, que sustituye a los MPM.",
+      "Prefork.",
+      "Worker sin las mejoras específicas de Event.",
+      "Event."
     ],
     "correct": [
       3
     ],
     "code": "",
     "check": "",
-    "section": "2.14. Directivas de seguridade e optimización"
+    "section": "2.13. Módulo de monitorización: mod_status — MPM",
+    "reference": "PDF original UD2, pág. 31",
+    "sourcePage": 31,
+    "conceptGroup": "U2-mpm"
   },
   {
-    "id": "DEP-U2-105",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué cabecera informa al cliente de que una respuesta usa compresión gzip?",
-    "solution": "El navegador puede anunciar formatos aceptados mediante Accept-Encoding y el servidor usa Content-Encoding.",
-    "options": [
-      "Referer",
-      "Content-Encoding",
-      "WWW-Authenticate",
-      "Host"
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.14. Directivas de seguridade e optimización"
-  },
-  {
-    "id": "DEP-U2-106",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué directiva limita el tamaño del cuerpo de una petición HTTP en Apache?",
-    "solution": "LimitRequestBody se expresa en bytes; en el temario 1048576 equivale a 1 MiB.",
-    "options": [
-      "MaxRequestWorkers",
-      "upload_max_filesize",
-      "LimitRequestBody",
-      "Content-Length de forma global"
-    ],
-    "correct": [
-      2
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.14. Directivas de seguridade e optimización"
-  },
-  {
-    "id": "DEP-U2-107",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué módulo de Apache ofrece mecanismos de compresión gzip del contenido de respuesta?",
-    "solution": "mod_deflate puede aplicar compresión a recursos como HTML, CSS y JSON.",
-    "options": [
-      "mod_status",
-      "mod_deflate",
-      "mod_userdir",
-      "mod_authnz_ldap"
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.14. Directivas de seguridade e optimización"
-  },
-  {
-    "id": "DEP-U2-108",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Marca acciones de seguridad y optimización recomendadas en el temario.",
-    "solution": "Se recomienda defensa por capas y control de recursos.",
-    "options": [
-      "Abrir todos los puertos de firewall para evitar errores.",
-      "Desactivar HTTPS para que las contraseñas se envíen más deprisa.",
-      "Mantener registros y monitorización.",
-      "Controlar AllowOverride cuando no se usan .htaccess.",
-      "Deshabilitar módulos que no se necesitan.",
-      "Actualizar Apache y sus módulos."
-    ],
-    "correct": [
-      2,
-      3,
-      4,
-      5
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.14. Directivas de seguridade e optimización"
-  },
-  {
-    "id": "DEP-U2-109",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Selecciona afirmaciones correctas sobre KeepAlive y compresión.",
-    "solution": "La compresión y las conexiones persistentes reducen costes de transferencia, pero requieren ajuste.",
-    "options": [
-      "KeepAliveTimeout cifra los datos de HTTP.",
-      "PNG y JPEG siempre deben comprimirse otra vez con gzip para ahorrar más.",
-      "Gzip suele ser especialmente útil para recursos de texto.",
-      "KeepAliveTimeout define el tiempo de espera de la siguiente petición.",
-      "KeepAlive permite reutilizar conexiones TCP."
-    ],
-    "correct": [
-      2,
-      3,
-      4
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.14. Directivas de seguridade e optimización"
-  },
-  {
-    "id": "DEP-U2-110",
+    "id": "DES-R19-U2-104",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "¿Por qué no conviene activar módulos innecesarios en Apache?",
-    "solution": "Porque pueden consumir recursos y ampliar la superficie de ataque; conviene cargar los necesarios para cada sitio.",
+    "prompt": "¿Qué diferencia existe entre Busy workers e Idle workers? Explica qué significa que haya muchos ocupados y pocos libres en una captura.",
+    "solution": "Busy workers: están atendiendo peticiones.\n\nIdle workers: están disponibles para atender nuevas peticiones.\n\nMuchos ocupados y pocos libres indican un uso elevado de la capacidad en ese instante. No demuestran por sí solos una saturación permanente; debe observarse su evolución y compararse con los límites configurados.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2.14. Directivas de seguridade e optimización"
+    "section": "2.13. Módulo de monitorización: mod_status — MPM",
+    "reference": "PDF original UD2, pág. 31",
+    "sourcePage": 31,
+    "conceptGroup": "U2-busy-idle"
   },
   {
-    "id": "DEP-U2-111",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué diferencia existe entre mod_expires, mod_headers y mod_cache?",
-    "solution": "mod_expires configura caducidad de recursos; mod_headers modifica cabeceras HTTP; mod_cache proporciona mecanismos de caché en el servidor.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.14. Directivas de seguridade e optimización"
-  },
-  {
-    "id": "DEP-U2-112",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Explica el riesgo de un MaxRequestWorkers demasiado bajo o demasiado alto.",
-    "solution": "Demasiado bajo deja peticiones esperando sin capacidad; demasiado alto puede agotar RAM o degradar el rendimiento, según MPM y consumo de cada worker.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.14. Directivas de seguridade e optimización"
-  },
-  {
-    "id": "DEP-U2-113",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "¿Qué límite impone esta directiva al cuerpo de la petición y en qué unidad está escrito?",
-    "solution": "Establece un límite de 1 MiB, es decir, 1.048.576 bytes, para el cuerpo de las peticiones en ese contexto.",
-    "options": [],
-    "correct": [],
-    "code": "<Directory /var/www/html>\n    LimitRequestBody 1048576\n</Directory>",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.14. Directivas de seguridade e optimización",
-    "scenario": "Una web permite subir archivos y el administrador desea un límite en Apache.",
-    "codeTask": "interpret",
-    "expectedOutput": "Límite de 1 MiB en el cuerpo de la petición."
-  },
-  {
-    "id": "DEP-U2-114",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "¿Qué efecto tienen estas dos directivas cuando se sirven recursos de una página?",
-    "solution": "Permiten reutilizar una conexión TCP y establecen un tiempo de espera de hasta 5 segundos para la siguiente solicitud en una conexión persistente, sujeto a la configuración y protocolo.",
-    "options": [],
-    "correct": [],
-    "code": "KeepAlive On\nKeepAliveTimeout 5",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.14. Directivas de seguridade e optimización",
-    "scenario": "Un sitio sirve HTML y varios recursos relacionados.",
-    "codeTask": "interpret"
-  },
-  {
-    "id": "DEP-U2-115",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Escribe un bloque Directory que prohíba .htaccess y autorice el acceso público a /var/www/html.",
-    "solution": "<Directory /var/www/html>\n    AllowOverride None\n    Require all granted\n</Directory>",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "Incluir AllowOverride None y Require all granted.",
-    "section": "2.14. Directivas de seguridade e optimización",
-    "scenario": "La aplicación no utiliza .htaccess y la configuración central del sitio ya gestiona todas las opciones.",
-    "hints": [
-      "AllowOverride controla las sobrescrituras locales, no el permiso de acceso."
-    ],
-    "codeTask": "write",
-    "exampleInput": "Ruta física /var/www/html",
-    "exampleOutput": "Los .htaccess no pueden modificar esa configuración y Apache permite el acceso al directorio sujeto a permisos."
-  },
-  {
-    "id": "DEP-U2-116",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Configura Apache para activar KeepAlive y establecer un tiempo de espera de cinco segundos.",
-    "solution": "KeepAlive On\nKeepAliveTimeout 5",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "Usar KeepAlive y KeepAliveTimeout con 5.",
-    "section": "2.14. Directivas de seguridade e optimización",
-    "scenario": "Un sitio sirve HTML, CSS y varias imágenes; se quiere permitir reutilizar conexiones con una espera moderada.",
-    "hints": [
-      "Una directiva habilita la función; otra establece el tiempo."
-    ],
-    "codeTask": "write",
-    "exampleInput": "Conexiones HTTP persistentes del cliente",
-    "exampleOutput": "Se intenta reutilizar la conexión antes de cerrarla tras un tiempo de espera de 5 segundos."
-  },
-  {
-    "id": "DEP-U2-117",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "En AuthLDAPURL, ¿qué identifica el puerto 389 en ldap://127.0.0.1:389?",
-    "solution": "El puerto habitual de LDAPS (TLS implícito) es 636.",
-    "options": [
-      "Puerto HTTPS.",
-      "Puerto habitual de LDAP sin TLS implícito.",
-      "Puerto de Apache mod_status.",
-      "Puerto estándar de SSH."
-    ],
-    "correct": [
-      1
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.15. Configuración do LDAP"
-  },
-  {
-    "id": "DEP-U2-118",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué representa ou=usuarios,dc=empresa,dc=test en AuthLDAPURL?",
-    "solution": "ou indica unidad organizativa y dc componentes de dominio.",
-    "options": [
-      "Directiva de carga de mod_ssl.",
-      "URL del formulario HTML.",
-      "Base de búsqueda en el árbol de directorio LDAP.",
-      "Nombre del archivo de usuarios .htpasswd."
-    ],
-    "correct": [
-      2
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.15. Configuración do LDAP"
-  },
-  {
-    "id": "DEP-U2-119",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué representa ?uid?sub? en la URL LDAP del temario?",
-    "solution": "uid indica atributo y sub alcance de búsqueda LDAP.",
-    "options": [
-      "Atributo para identificar al usuario y búsqueda desde la base por todos los subniveles.",
-      "Solo un filtro de archivos HTTP.",
-      "La IP del navegador y su sistema operativo.",
-      "Contraseña y nombre del certificado."
-    ],
-    "correct": [
-      0
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.15. Configuración do LDAP"
-  },
-  {
-    "id": "DEP-U2-120",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "single",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Qué función tiene AuthLDAPBindDN?",
-    "solution": "La cuenta de consulta se diferencia del usuario final; AuthLDAPBindPassword contiene su credencial.",
-    "options": [
-      "Reescribir todas las URL del sitio.",
-      "Determinar el usuario que se está autenticando en el navegador.",
-      "Indicar la identidad de la cuenta con la que Apache consulta el directorio LDAP.",
-      "Establecer el puerto TCP de Apache a 80."
-    ],
-    "correct": [
-      2
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.15. Configuración do LDAP"
-  },
-  {
-    "id": "DEP-U2-121",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "multi",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Selecciona interpretaciones correctas de la configuración LDAP del temario.",
-    "solution": "La URL LDAP combina host, base de búsqueda, atributo, alcance y filtro.",
-    "options": [
-      "sub permite buscar en la base y subniveles.",
-      "AuthLDAPBindDN indica necesariamente el nombre del visitante que escribe el formulario.",
-      "uid es el atributo usado para buscar al usuario.",
-      "ou=usuarios indica el puerto usado por LDAP.",
-      "(objectClass=inetOrgPerson) filtra entradas de usuario."
-    ],
-    "correct": [
-      0,
-      2,
-      4
-    ],
-    "code": "",
-    "check": "",
-    "section": "2.15. Configuración do LDAP"
-  },
-  {
-    "id": "DEP-U2-122",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "Define DN, OU y DC dentro de un directorio LDAP.",
-    "solution": "DN es el nombre distinguido completo de una entrada; OU indica unidad organizativa; DC indica componentes de dominio.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.15. Configuración do LDAP"
-  },
-  {
-    "id": "DEP-U2-123",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "short",
-    "level": "medio",
-    "origin": "temario",
-    "prompt": "¿Por qué la cuenta de consulta LDAP de Apache no es lo mismo que el usuario que inicia sesión?",
-    "solution": "Apache usa una cuenta de servicio (BindDN) para buscar entradas; la persona que se autentica proporciona otra identidad y contraseña que deben verificarse mediante el directorio.",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "",
-    "section": "2.15. Configuración do LDAP"
-  },
-  {
-    "id": "DEP-U2-124",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Explica cada parte de la siguiente configuración de búsqueda LDAP, sin inventar ninguna contraseña.",
-    "solution": "El servidor LDAP es localhost puerto 389; la base es ou=usuarios,dc=empresa,dc=test; busca por uid en todos los subniveles y solo entradas inetOrgPerson. Se necesitan otras directivas para indicar credenciales de consulta y política de autorización.",
-    "options": [],
-    "correct": [],
-    "code": "AuthLDAPURL \"ldap://127.0.0.1:389/ou=usuarios,dc=empresa,dc=test?uid?sub?(objectClass=inetOrgPerson)\"",
-    "check": "Identificar el comportamiento y justificar qué directiva o línea lo provoca.",
-    "section": "2.15. Configuración do LDAP",
-    "scenario": "Apache y LDAP se ejecutan en el mismo contenedor. No se pide iniciar sesión con ninguna cuenta real.",
-    "codeTask": "interpret"
-  },
-  {
-    "id": "DEP-U2-125",
-    "subjectId": "despregamento",
-    "unit": 2,
-    "kind": "code",
-    "level": "alto",
-    "origin": "temario",
-    "prompt": "Escribe AuthLDAPURL para buscar usuarios por uid, con ámbito sub y filtro inetOrgPerson en un LDAP local cuya base sea ou=usuarios,dc=empresa,dc=test.",
-    "solution": "AuthLDAPURL \"ldap://127.0.0.1:389/ou=usuarios,dc=empresa,dc=test?uid?sub?(objectClass=inetOrgPerson)\"",
-    "options": [],
-    "correct": [],
-    "code": "",
-    "check": "La sintaxis debe incluir host, puerto, base, atributo, alcance y filtro.",
-    "section": "2.15. Configuración do LDAP",
-    "scenario": "Apache se conecta a un directorio LDAP local mediante una cuenta de servicio ya configurada. No escribas ninguna contraseña en la respuesta.",
-    "hints": [
-      "La URL LDAP usa signos ? para separar atributos de búsqueda.",
-      "sub indica que se recorren subniveles."
-    ],
-    "codeTask": "write",
-    "exampleInput": "Servidor 127.0.0.1:389; base ou=usuarios,dc=empresa,dc=test",
-    "exampleOutput": "Apache dispone de una URL de búsqueda de usuarios por uid en todos los subniveles."
-  },
-  {
-    "id": "DEP-U2-126",
+    "id": "DES-R19-U2-105",
     "subjectId": "despregamento",
     "unit": 2,
     "kind": "develop",
     "level": "alto",
     "origin": "temario",
-    "prompt": "Compara autenticación Basic de Apache contra un fichero .htpasswd y contra LDAP. Identifica lo que no cambia y lo que cambia.",
-    "solution": "En ambos casos el mecanismo HTTP Basic envía un desafío 401 y el cliente responde con Authorization: Basic, por lo que se necesita HTTPS. Cambia el proveedor de verificación: mod_authn_file con AuthUserFile frente a mod_authnz_ldap con AuthLDAPURL y credenciales de consulta BindDN/BindPassword. Require define a quién se permite entrar.",
+    "prompt": "Interpreta los cinco parámetros de este ejemplo de MPM Prefork. Distingue los procesos iniciales, los libres, el máximo simultáneo y el límite de vida de un proceso.",
+    "solution": "• StartServers 5: crea cinco procesos iniciales.\n• MinSpareServers 5: intenta mantener al menos cinco procesos libres.\n• MaxSpareServers 10: intenta no superar diez procesos libres.\n• MaxRequestWorkers 150: limita los procesos que pueden atender peticiones simultáneamente en Prefork.\n• MaxConnectionsPerChild 1000: renueva cada proceso después de atender 1000 conexiones.\n\nNo son límites equivalentes: regulan el arranque, la reserva, la concurrencia y la vida de los procesos.",
     "options": [],
     "correct": [],
-    "code": "",
-    "check": "Mecanismo HTTP, proveedores, directivas clave, necesidad de HTTPS y separación de autenticación/autorización.",
-    "section": "2.15. Configuración do LDAP",
-    "scenario": "Una intranet migra usuarios locales de .htpasswd a un directorio corporativo LDAP."
+    "code": "StartServers 5\nMinSpareServers 5\nMaxSpareServers 10\nMaxRequestWorkers 150\nMaxConnectionsPerChild 1000",
+    "check": "",
+    "section": "2.13. Módulo de monitorización: mod_status — Configuración dos workers",
+    "reference": "PDF original UD2, pág. 32",
+    "sourcePage": 32,
+    "conceptGroup": "U2-prefork-config"
   },
   {
-    "id": "DEP-U2-127",
+    "id": "DES-R19-U2-106",
     "subjectId": "despregamento",
     "unit": 2,
-    "kind": "order",
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué significa el valor 0 de MaxConnectionsPerChild? ¿Se deshabilita el procesamiento de solicitudes?",
+    "solution": "No se establece un límite de conexiones atendidas antes de sustituir el proceso por ese motivo.\n\nEl proceso puede seguir atendiendo conexiones.\n\nEl valor no desactiva el servidor, no fija el número de workers simultáneos y no significa que se permitan cero peticiones.",
+    "options": [],
+    "correct": [],
+    "code": "MaxConnectionsPerChild 0",
+    "check": "",
+    "section": "2.13. Módulo de monitorización: mod_status — Configuración dos workers",
+    "reference": "PDF original UD2, pág. 32",
+    "sourcePage": 32,
+    "conceptGroup": "U2-child-limit",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-107",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Ordena el recorrido de una autenticación HTTP Basic con Apache y un archivo de usuarios.",
-    "solution": "El cliente solicita un recurso protegido. → Apache responde 401 con WWW-Authenticate. → El navegador pide credenciales y envía Authorization: Basic. → Apache verifica las credenciales con el proveedor configurado. → Apache autoriza o deniega la solicitud según Require.",
+    "prompt": "Relaciona las directivas de Prefork con los parámetros que regulan.",
+    "solution": "• StartServers: procesos iniciales.\n• MinSpareServers: mínimo de procesos libres que se intenta mantener.\n• MaxSpareServers: máximo de procesos libres que se intenta mantener.\n• MaxRequestWorkers: máximo de procesos que atienden peticiones simultáneas.\n• MaxConnectionsPerChild: límite de conexiones atendidas antes de renovar un proceso (0 desactiva ese límite).\n\nmod_status permite observar la actividad real, no sustituye a las directivas de configuración.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2.11. Autenticación e control de acceso",
-    "sequence": [
-      "El cliente solicita un recurso protegido.",
-      "Apache responde 401 con WWW-Authenticate.",
-      "El navegador pide credenciales y envía Authorization: Basic.",
-      "Apache verifica las credenciales con el proveedor configurado.",
-      "Apache autoriza o deniega la solicitud según Require."
+    "section": "2.13. Módulo de monitorización: mod_status — Configuración dos workers",
+    "reference": "PDF original UD2, pág. 32",
+    "sourcePage": 32,
+    "conceptGroup": "U2-prefork-config",
+    "pairs": [
+      {
+        "left": "StartServers",
+        "right": "Procesos creados inicialmente"
+      },
+      {
+        "left": "MinSpareServers",
+        "right": "Mínimo de procesos libres que se intenta mantener"
+      },
+      {
+        "left": "MaxSpareServers",
+        "right": "Máximo de procesos libres que se intenta mantener"
+      },
+      {
+        "left": "MaxRequestWorkers",
+        "right": "Máximo de procesos que atienden peticiones simultáneas"
+      },
+      {
+        "left": "MaxConnectionsPerChild",
+        "right": "Conexiones atendidas por un proceso antes de ser sustituido"
+      }
     ]
   },
   {
-    "id": "DEP-U2-128",
+    "id": "DES-R19-U2-108",
     "subjectId": "despregamento",
     "unit": 2,
-    "kind": "order",
+    "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Ordena el ciclo de diagnóstico al cambiar un VirtualHost que falla.",
-    "solution": "Identificar el síntoma y la ruta solicitada. → Revisar la configuración del sitio y sus registros de error/acceso. → Comprobar sintaxis con apache2ctl configtest. → Recargar Apache si la sintaxis es correcta. → Repetir la petición y observar logs/estado HTTP.",
+    "prompt": "¿En qué se diferencian Total accesses y Requests currently being processed en mod_status?",
+    "solution": "Total accesses: acumulado de peticiones atendidas desde el arranque.\n\nRequests currently being processed: número de peticiones atendidas en el instante de la consulta.\n\nEl primero es un contador acumulativo; el segundo, una medida instantánea.",
     "options": [],
     "correct": [],
     "code": "",
     "check": "",
-    "section": "2.12. Xestión de rexistros",
-    "sequence": [
-      "Identificar el síntoma y la ruta solicitada.",
-      "Revisar la configuración del sitio y sus registros de error/acceso.",
-      "Comprobar sintaxis con apache2ctl configtest.",
-      "Recargar Apache si la sintaxis es correcta.",
-      "Repetir la petición y observar logs/estado HTTP."
+    "section": "2.13. Módulo de monitorización: mod_status — Información relevante",
+    "reference": "PDF original UD2, pág. 32",
+    "sourcePage": 32,
+    "conceptGroup": "U2-status-fields"
+  },
+  {
+    "id": "DES-R19-U2-109",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "En la columna M (modo del worker) de mod_status, ¿qué indican los estados W y _?",
+    "solution": "El campo M refleja el estado de cada worker. W corresponde al envío de una respuesta y _ a la espera de una conexión. No son códigos HTTP ni valores de configuración.",
+    "options": [
+      "W indica la cantidad de bytes; _ indica el número de conexiones máximas.",
+      "W indica que está esperando una conexión; _ indica que envía una respuesta.",
+      "W indica un error HTTP 404; _ indica un error 403.",
+      "W indica que se está enviando una respuesta; _ indica que el worker espera una conexión."
+    ],
+    "correct": [
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.13. Módulo de monitorización: mod_status — Información relevante",
+    "reference": "PDF original UD2, pág. 32",
+    "sourcePage": 32,
+    "conceptGroup": "U2-scoreboard"
+  },
+  {
+    "id": "DES-R19-U2-110",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Observa la captura de mod_status. ¿Qué información permiten identificar las columnas Client, VHost y Request? Explica por qué no representan lo mismo.",
+    "solution": "Client: dirección del cliente que realiza la petición.\n\nVHost: sitio virtual que la atiende.\n\nRequest: método HTTP, recurso solicitado y, cuando aparece, versión HTTP.\n\nPermiten relacionar el cliente, la solicitud y el sitio. En un contenedor, 172.17.0.1 puede representar al equipo anfitrión visto desde el contenedor.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.13. Módulo de monitorización: mod_status — Información das peticións",
+    "reference": "PDF original UD2, pág. 33",
+    "sourcePage": 33,
+    "conceptGroup": "U2-status-image",
+    "image": "r19-u2-status.png"
+  },
+  {
+    "id": "DES-R19-U2-111",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué indica cada argumento de esta directiva y por qué se recomienda cargar únicamente los módulos necesarios?",
+    "solution": "LoadModule: carga un módulo dinámico.\n\ndeflate_module: identificador del módulo.\n\n/usr/lib/apache2/modules/mod_deflate.so: ruta de su implementación.\n\nmod_deflate permite comprimir respuestas. Cargar solo módulos necesarios reduce funcionalidades innecesarias, consumo potencial de recursos y superficie de ataque.",
+    "options": [],
+    "correct": [],
+    "code": "LoadModule deflate_module /usr/lib/apache2/modules/mod_deflate.so",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Carga de módulos",
+    "reference": "PDF original UD2, pág. 34",
+    "sourcePage": 34,
+    "conceptGroup": "U2-loadmodule",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-112",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "En /var/www/html existe un .htaccess que contiene una regla de autenticación. ¿Puede modificar la configuración efectiva de Apache en el directorio con este bloque? Justifica.",
+    "solution": "No. AllowOverride None impide que .htaccess aporte directivas en ese ámbito, suponiendo que no existe AllowOverrideList u otra excepción.\n\nRequire all granted: establece una regla de autorización que permite el acceso.\n\nDeshabilitar .htaccess evita comprobaciones innecesarias y cambios locales de la configuración. No deshabilita apache2.conf.",
+    "options": [],
+    "correct": [],
+    "code": "<Directory /var/www/html>\n    AllowOverride None\n    Require all granted\n</Directory>",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — AllowOverride",
+    "reference": "PDF original UD2, pág. 34",
+    "sourcePage": 34,
+    "conceptGroup": "U2-override",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-113",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Para qué sirve un fichero .htaccess y qué determina si Apache permite utilizarlo?",
+    "solution": "Es un fichero de configuración local colocado en el directorio donde se desean aplicar reglas, que pueden afectar también a sus descendientes.\n\nAllowOverride determina qué categorías de directivas se permiten; con None no se autorizan esas categorías.\n\nEl administrador controla el alcance de las modificaciones locales.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — AllowOverride",
+    "reference": "PDF original UD2, pág. 34",
+    "sourcePage": 34,
+    "conceptGroup": "U2-override"
+  },
+  {
+    "id": "DES-R19-U2-114",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "En esta estructura, ¿a qué archivos o directorios pueden afectar las reglas de cada .htaccess, suponiendo que están permitidas?",
+    "solution": ".htaccess de /var/www/html: puede afectar al directorio raíz y a sus descendientes, incluidos privada e imaxes.\n\n.htaccess de privada/: puede afectar a ese directorio y sus descendientes, no a imaxes ni a index.php del directorio padre.\n\nLas directivas concretas pueden combinarse o sustituirse según su tipo y los permisos de configuración.",
+    "options": [],
+    "correct": [],
+    "code": "/var/www/html/\n├── .htaccess\n├── index.php\n├── privada/\n│   ├── .htaccess\n│   └── documentos.php\n└── imaxes/\n    └── foto.jpg",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Ficheiros .htaccess",
+    "reference": "PDF original UD2, pág. 35",
+    "sourcePage": 35,
+    "conceptGroup": "U2-htaccess-scope"
+  },
+  {
+    "id": "DES-R19-U2-115",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Relaciona cada categoría de AllowOverride con el tipo de configuración que permite delegar a un archivo .htaccess.",
+    "solution": "AuthConfig: autenticación y autorización.\n\nFileInfo: entre otras, redirecciones y documentos de error.\n\nIndexes: directivas relativas a índices de directorios.\n\nOptions: autoriza la directiva Options para modificar el funcionamiento de los directorios.\n\nSolo se pueden usar directivas admitidas en .htaccess y autorizadas por el administrador.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Ficheiros .htaccess",
+    "reference": "PDF original UD2, pág. 35",
+    "sourcePage": 35,
+    "conceptGroup": "U2-override-categories",
+    "pairs": [
+      {
+        "left": "AuthConfig",
+        "right": "Autenticación y autorización"
+      },
+      {
+        "left": "FileInfo",
+        "right": "Redirecciones y documentos de error"
+      },
+      {
+        "left": "Indexes",
+        "right": "Configuración del listado y archivos de inicio de directorios"
+      },
+      {
+        "left": "Options",
+        "right": "Opciones de funcionamiento del directorio"
+      }
     ]
+  },
+  {
+    "id": "DES-R19-U2-116",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Solo se desea permitir que .htaccess configure autenticación y autorización. ¿Qué categoría del bloque sobra si no se necesitan redirecciones ni documentos de error?",
+    "solution": "FileInfo sobra para ese objetivo, porque permite, entre otras, directivas relacionadas con redirecciones y documentos de error.\n\nAuthConfig es la categoría relacionada con autenticación y autorización.\n\nLimitar las categorías reduce las modificaciones que puede introducir un fichero local.",
+    "options": [],
+    "correct": [],
+    "code": "<Directory /var/www/html>\n    AllowOverride AuthConfig FileInfo\n</Directory>",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — AllowOverride",
+    "reference": "PDF original UD2, pág. 36",
+    "sourcePage": 36,
+    "conceptGroup": "U2-override-auth",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-117",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "AllowOverride All permite colocar cualquier directiva de Apache dentro de un fichero .htaccess, incluso si solo se admite en contexto global.",
+    "solution": "All permite las categorías de directivas admitidas en .htaccess.\n\nNo convierte todas las directivas globales en directivas válidas en ese contexto.\n\nDeben respetarse tanto el contexto de la directiva como la autorización del administrador.",
+    "options": [
+      "Verdadero",
+      "Falso"
+    ],
+    "correct": [
+      1
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — AllowOverride",
+    "reference": "PDF original UD2, pág. 36",
+    "sourcePage": 36,
+    "conceptGroup": "U2-override-auth",
+    "format": "true-false"
+  },
+  {
+    "id": "DES-R19-U2-118",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "El servidor llega al límite indicado. ¿Qué ocurre con nuevas peticiones y por qué aumentar el límite sin tener en cuenta la memoria podría empeorar el rendimiento?",
+    "solution": "MaxRequestWorkers 150: limita a 150 las peticiones que Apache puede atender simultáneamente en la configuración indicada.\n\nAl alcanzar el límite: las solicitudes nuevas deben esperar si hay capacidad de cola disponible.\n\nUn valor demasiado alto puede agotar la memoria y empeorar el rendimiento; uno demasiado bajo limita la concurrencia. Hay que considerar el MPM y el consumo de cada proceso o hilo.",
+    "options": [],
+    "correct": [],
+    "code": "MaxRequestWorkers 150",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — MaxRequestWorkers",
+    "reference": "PDF original UD2, pág. 36",
+    "sourcePage": 36,
+    "conceptGroup": "U2-maxworkers"
+  },
+  {
+    "id": "DES-R19-U2-119",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Por qué no existe un valor universalmente óptimo para MaxRequestWorkers? ¿Qué antigua directiva sustituye en Apache 2.4?",
+    "solution": "El valor adecuado depende de la memoria disponible, del consumo de procesos o hilos, del MPM y de la carga.\n\nUn valor insuficiente limita la concurrencia; uno excesivo puede agotar recursos.\n\nEn Apache 2.4 sustituye a la antigua directiva MaxClients.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — MaxRequestWorkers",
+    "reference": "PDF original UD2, pág. 36",
+    "sourcePage": 36,
+    "conceptGroup": "U2-maxworkers"
+  },
+  {
+    "id": "DES-R19-U2-120",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Explica qué efecto tiene esta configuración cuando un navegador solicita varios recursos y qué representa exactamente el número 5.",
+    "solution": "KeepAlive On: permite reutilizar una conexión TCP para varias peticiones HTTP.\n\nKeepAliveTimeout 5: espera hasta cinco segundos la siguiente petición antes de cerrar una conexión persistente.\n\nNo es el tiempo máximo de ejecución de una petición. La reutilización evita establecer una conexión TCP nueva para cada recurso.",
+    "options": [],
+    "correct": [],
+    "code": "KeepAlive On\nKeepAliveTimeout 5",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Conexións persistentes",
+    "reference": "PDF original UD2, pág. 37",
+    "sourcePage": 37,
+    "conceptGroup": "U2-keepalive",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-121",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué cambia al pasar de KeepAlive On a Off? ¿Tiene sentido interpretar KeepAliveTimeout como el tiempo máximo de respuesta?",
+    "solution": "Con KeepAlive Off se deshabilita la reutilización persistente de las conexiones HTTP en el modelo del temario.\n\nKeepAliveTimeout regula la espera de la siguiente petición cuando se permiten conexiones persistentes; no es el tiempo máximo para generar una respuesta.\n\nEn este ejemplo no se aprovecha esa espera persistente.",
+    "options": [],
+    "correct": [],
+    "code": "KeepAlive Off\nKeepAliveTimeout 20",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Conexións persistentes",
+    "reference": "PDF original UD2, pág. 37",
+    "sourcePage": 37,
+    "conceptGroup": "U2-keepalive",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-122",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué ventaja tienen las conexiones persistentes y qué inconveniente puede producir un KeepAliveTimeout excesivamente alto?",
+    "solution": "Permiten realizar varias peticiones sobre una misma conexión TCP, evitando establecer una conexión nueva para cada imagen, hoja de estilo u otro recurso.\n\nUn tiempo de espera excesivo puede mantener recursos del servidor ocupados cuando no hay peticiones activas, especialmente según el MPM empleado.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Conexións persistentes",
+    "reference": "PDF original UD2, pág. 37",
+    "sourcePage": 37,
+    "conceptGroup": "U2-keepalive"
+  },
+  {
+    "id": "DES-R19-U2-123",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué tipos de contenido selecciona esta configuración para comprimir? ¿Qué módulo y qué condición aparecen en el bloque?",
+    "solution": "Tipos de contenido: HTML, texto plano, CSS, JavaScript y JSON.\n\nMódulo: mod_deflate, que permite aplicar compresión a la respuesta.\n\nIfModule: aplica la configuración si el módulo está cargado. La respuesta se comprime cuando corresponde según la negociación HTTP.\n\nJPEG y PNG no aparecen en este bloque; normalmente ya están comprimidos.",
+    "options": [],
+    "correct": [],
+    "code": "<IfModule mod_deflate.c>\n    AddOutputFilterByType DEFLATE text/html text/plain text/css\n    AddOutputFilterByType DEFLATE application/javascript application/json\n</IfModule>",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Compresión",
+    "reference": "PDF original UD2, pág. 37",
+    "sourcePage": 37,
+    "conceptGroup": "U2-compression"
+  },
+  {
+    "id": "DES-R19-U2-124",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Explica la negociación de compresión HTTP indicando qué cabecera envía el navegador y cuál utiliza Apache para identificar una respuesta comprimida.",
+    "solution": "Accept-Encoding: el navegador indica las codificaciones de contenido que admite.\n\nContent-Encoding: Apache indica la codificación aplicada a la respuesta, por ejemplo gzip si corresponde.\n\nLa compresión reduce la cantidad de datos transmitidos; no los cifra.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Compresión",
+    "reference": "PDF original UD2, pág. 37",
+    "sourcePage": 37,
+    "conceptGroup": "U2-compression-headers"
+  },
+  {
+    "id": "DES-R19-U2-125",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué grupo de recursos HTTP suele beneficiarse especialmente de la compresión Gzip?",
+    "solution": "Los recursos de texto suelen ofrecer buenas posibilidades de compresión.\n\nJPEG, PNG y ZIP normalmente ya están comprimidos, por lo que recomprimirlos no suele aportar la misma ventaja.\n\nLa compresión es diferente de la caché.",
+    "options": [
+      "JPEG, PNG y ZIP en todos los casos.",
+      "Solo certificados digitales y claves privadas.",
+      "HTML, CSS, texto plano y JSON.",
+      "Únicamente recursos que el navegador ya tiene almacenados en caché."
+    ],
+    "correct": [
+      2
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Compresión",
+    "reference": "PDF original UD2, pág. 37",
+    "sourcePage": 37,
+    "conceptGroup": "U2-compression"
+  },
+  {
+    "id": "DES-R19-U2-126",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué objetivo tiene la caché HTTP y en qué lugares pueden almacenarse las copias de los recursos?",
+    "solution": "La caché conserva temporalmente copias de recursos para evitar descargarlos de nuevo en cada petición cuando se pueden reutilizar.\n\nPuede existir en el navegador, en un proxy intermediario o en el propio servidor.\n\nAsí se reducen solicitudes y transferencia de datos. La duración debe ajustarse a la frecuencia con la que cambia cada recurso.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Caché HTTP",
+    "reference": "PDF original UD2, pág. 38",
+    "sourcePage": 38,
+    "conceptGroup": "U2-cache"
+  },
+  {
+    "id": "DES-R19-U2-127",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Relaciona los módulos con su función respecto a la caché y las cabeceras HTTP.",
+    "solution": "mod_expires: establece tiempos de validez de los recursos en caché.\n\nmod_headers: añade o modifica cabeceras HTTP, incluidas las relativas a la caché.\n\nmod_cache: proporciona mecanismos de caché en el servidor.\n\nSon funcionalidades complementarias, no tres nombres para el mismo módulo.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Caché HTTP",
+    "reference": "PDF original UD2, pág. 38",
+    "sourcePage": 38,
+    "conceptGroup": "U2-cache",
+    "pairs": [
+      {
+        "left": "mod_expires",
+        "right": "Establecer el tiempo durante el que los recursos pueden conservarse en caché"
+      },
+      {
+        "left": "mod_headers",
+        "right": "Añadir o modificar cabeceras HTTP"
+      },
+      {
+        "left": "mod_cache",
+        "right": "Proporcionar mecanismos de caché en el servidor"
+      }
+    ]
+  },
+  {
+    "id": "DES-R19-U2-128",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Interpreta el bloque: ¿qué recursos reciben esta política, durante cuánto tiempo y desde qué momento se calcula la vigencia?",
+    "solution": "Condición: mod_expires debe estar cargado. ExpiresActive On activa la información de expiración.\n\nTipos MIME: image/jpeg e image/png.\n\nVigencia: un mes desde el acceso.\n\nNo se aplica automáticamente a otros tipos MIME ni garantiza que las imágenes se almacenen durante todo el mes.",
+    "options": [],
+    "correct": [],
+    "code": "<IfModule mod_expires.c>\n    ExpiresActive On\n    ExpiresByType image/jpeg \"access plus 1 month\"\n    ExpiresByType image/png \"access plus 1 month\"\n</IfModule>",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Caché HTTP",
+    "reference": "PDF original UD2, pág. 38",
+    "sourcePage": 38,
+    "conceptGroup": "U2-expires",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-129",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Por qué no conviene utilizar indiscriminadamente un tiempo de caché de un mes para recursos que se modifican varias veces al día?",
+    "solution": "Una política de caché muy larga puede provocar que se reutilice contenido desactualizado. El tiempo debe adaptarse al ritmo de cambios y a las necesidades del recurso. La caché no impide configurar HTTPS.",
+    "options": [
+      "Porque establecer un tiempo de validez impide configurar HTTPS.",
+      "Porque la caché fuerza a descargar los recursos en cada petición.",
+      "Porque la caché solo admite recursos que nunca se modifican.",
+      "Porque el cliente podría seguir utilizando una copia válida en caché aunque el recurso del servidor haya cambiado."
+    ],
+    "correct": [
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Caché HTTP",
+    "reference": "PDF original UD2, pág. 38",
+    "sourcePage": 38,
+    "conceptGroup": "U2-cache-duration"
+  },
+  {
+    "id": "DES-R19-U2-130",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Una aplicación recibe formularios con archivos. ¿Qué parte de la petición limita este bloque, en qué unidad y a qué tamaño equivale el valor?",
+    "solution": "Parte limitada: cuerpo de la petición HTTP en el directorio indicado.\n\nUnidad: bytes. 1048576 bytes equivalen a 1 MiB (1024 × 1024).\n\nEl cuerpo incluye los datos del formulario y su codificación, no solo los bytes del archivo. No limita el número de peticiones simultáneas ni el tamaño de la respuesta.",
+    "options": [],
+    "correct": [],
+    "code": "<Directory /var/www/html>\n    LimitRequestBody 1048576\n</Directory>",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — LimitRequestBody",
+    "reference": "PDF original UD2, pág. 38",
+    "sourcePage": 38,
+    "conceptGroup": "U2-body",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-131",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué directiva utilizarías para limitar el tamaño del cuerpo de una petición, sin modificar el número de peticiones simultáneas?",
+    "solution": "LimitRequestBody establece un límite en bytes para el cuerpo de la petición.\n\nMaxRequestWorkers controla la concurrencia; KeepAliveTimeout regula la espera de la siguiente petición persistente; ExpiresByType configura tiempos de caché.",
+    "options": [
+      "MaxRequestWorkers.",
+      "KeepAliveTimeout.",
+      "ExpiresByType.",
+      "LimitRequestBody."
+    ],
+    "correct": [
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — LimitRequestBody",
+    "reference": "PDF original UD2, pág. 38",
+    "sourcePage": 38,
+    "conceptGroup": "U2-body"
+  },
+  {
+    "id": "DES-R19-U2-132",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Un administrador quiere proteger un servidor Apache que recibe credenciales de usuarios. Explica cuatro medidas de seguridad complementarias e indica qué riesgo reduce cada una.",
+    "solution": "HTTPS: cifra el tráfico y protege las credenciales durante el transporte.\n\nFirewall: restringe las conexiones y deja expuestos solo los puertos necesarios.\n\nActualizaciones: corrigen vulnerabilidades del servidor, módulos y sistema operativo.\n\nRegistros y monitorización: ayudan a detectar errores y actividad sospechosa.\n\nDeben combinarse con permisos, autenticación y autorización adecuados; ninguna sustituye a las demás.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Outras medidas",
+    "reference": "PDF original UD2, pág. 39",
+    "sourcePage": 39,
+    "conceptGroup": "U2-security"
+  },
+  {
+    "id": "DES-R19-U2-133",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "multi",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué medidas contribuyen a mejorar la seguridad de un servidor Apache? Selecciona todas las correctas.",
+    "solution": "Actualizaciones, firewall, HTTPS y supervisión cubren riesgos diferentes.\n\nLos módulos innecesarios aumentan la superficie de ataque y las reglas de acceso deben conceder únicamente los permisos que sean necesarios.",
+    "options": [
+      "Supervisar registros y actividad para detectar problemas.",
+      "Permitir acceso a todos los directorios para evitar errores 403.",
+      "Utilizar HTTPS para las comunicaciones que contienen credenciales.",
+      "Habilitar todos los módulos disponibles aunque no se necesiten.",
+      "Restringir los puertos expuestos mediante un firewall.",
+      "Mantener Apache, sus módulos y el sistema operativo actualizados."
+    ],
+    "correct": [
+      0,
+      2,
+      4,
+      5
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Outras medidas",
+    "reference": "PDF original UD2, pág. 39",
+    "sourcePage": 39,
+    "conceptGroup": "U2-security"
+  },
+  {
+    "id": "DES-R19-U2-134",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Apache y LDAP se ejecutan en el mismo contenedor. Interpreta el protocolo, la dirección y el puerto de AuthLDAPURL. ¿Por qué se utiliza 127.0.0.1?",
+    "solution": "ldap://: protocolo LDAP.\n\n127.0.0.1: dirección de loopback del entorno donde se ejecuta Apache. Se usa porque ambos servicios están en el mismo contenedor.\n\n389: puerto convencional LDAP.\n\nLDAPS: utiliza TLS implícito, normalmente en el puerto 636. El prefijo ldap:// no garantiza que la conexión esté cifrada.",
+    "options": [],
+    "correct": [],
+    "code": "AuthLDAPURL \"ldap://127.0.0.1:389/ou=usuarios,dc=empresa,dc=test?uid?sub?(objectClass=inetOrgPerson)\"",
+    "check": "",
+    "section": "2.15. Configuración do LDAP na Tarefa02.3 — AuthLDAPURL e enderezo",
+    "reference": "PDF original UD2, pág. 39",
+    "sourcePage": 39,
+    "conceptGroup": "U2-ldap-url"
+  },
+  {
+    "id": "DES-R19-U2-135",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Diferencia el puerto habitual de LDAP del de LDAPS e indica a qué componente se refiere el puerto de AuthLDAPURL.",
+    "solution": "LDAP: puerto habitual 389.\n\nLDAPS con TLS implícito: puerto habitual 636.\n\nEn AuthLDAPURL, el puerto identifica el servicio de directorio con el que se comunica Apache, no el puerto HTTP/HTTPS que utiliza el navegador.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.15. Configuración do LDAP na Tarefa02.3 — AuthLDAPURL e enderezo",
+    "reference": "PDF original UD2, pág. 39",
+    "sourcePage": 39,
+    "conceptGroup": "U2-ldap-ports"
+  },
+  {
+    "id": "DES-R19-U2-136",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Identifica la unidad organizativa, los componentes del dominio y la base de búsqueda de esta configuración. Escribe el DN de alumno2 si su entrada está directamente bajo esa unidad.",
+    "solution": "ou=usuarios: unidad organizativa usuarios.\n\ndc=empresa y dc=test: componentes del dominio empresa.test.\n\nBase de búsqueda: ou=usuarios,dc=empresa,dc=test.\n\nDN de alumno2:\nuid=alumno2,ou=usuarios,dc=empresa,dc=test\n\nEl DN identifica la posición de una entrada en la jerarquía.",
+    "options": [],
+    "correct": [],
+    "code": "ou=usuarios,dc=empresa,dc=test",
+    "check": "",
+    "section": "2.15. Configuración do LDAP na Tarefa02.3 — Localización dos usuarios",
+    "reference": "PDF original UD2, pág. 40",
+    "sourcePage": 40,
+    "conceptGroup": "U2-ldap-dn"
+  },
+  {
+    "id": "DES-R19-U2-137",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Relaciona los componentes ou, dc, uid y DN de un directorio LDAP con su significado.",
+    "solution": "ou: unidad organizativa.\n\ndc: componente del dominio.\n\nuid: atributo utilizado en este caso para localizar el nombre de usuario.\n\nDN: nombre distinguido, identifica una entrada por su posición completa en el directorio.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.15. Configuración do LDAP na Tarefa02.3 — Localización dos usuarios",
+    "reference": "PDF original UD2, pág. 40",
+    "sourcePage": 40,
+    "conceptGroup": "U2-ldap-dn",
+    "pairs": [
+      {
+        "left": "ou",
+        "right": "Unidad organizativa"
+      },
+      {
+        "left": "dc",
+        "right": "Componente del dominio"
+      },
+      {
+        "left": "uid",
+        "right": "Atributo que identifica el nombre de usuario en el ejemplo"
+      },
+      {
+        "left": "DN",
+        "right": "Nombre distinguido que identifica una entrada"
+      }
+    ]
+  },
+  {
+    "id": "DES-R19-U2-138",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "El usuario alumno1 está directamente bajo ou=usuarios y alumno2 bajo una unidad organizativa hija de usuarios. Si ambos cumplen el filtro y sus uid coinciden con los respectivos nombres buscados, ¿cuál puede localizarse con one y cuál con sub?",
+    "solution": "one: busca solo en el nivel inmediatamente inferior a la base; localiza alumno1, pero no alumno2 si está en una unidad más profunda.\n\nsub: incluye la base y todos sus descendientes; puede localizar a ambos.\n\nEl uid y el filtro deben coincidir igualmente.",
+    "options": [],
+    "correct": [],
+    "code": "AuthLDAPURL \"ldap://127.0.0.1:389/ou=usuarios,dc=empresa,dc=test?uid?one?(objectClass=inetOrgPerson)\"",
+    "check": "",
+    "section": "2.15. Configuración do LDAP na Tarefa02.3 — Ámbito da busca e filtro",
+    "reference": "PDF original UD2, pág. 40",
+    "sourcePage": 40,
+    "conceptGroup": "U2-ldap-scope"
+  },
+  {
+    "id": "DES-R19-U2-139",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué ámbito de búsqueda LDAP limita la consulta exclusivamente a la propia entrada que constituye la base?",
+    "solution": "base: incluye únicamente la entrada base.\n\none: incluye las entradas del nivel inmediatamente inferior.\n\nsub: incluye la base y todos sus descendientes.\n\nuid es el atributo empleado para buscar el nombre de usuario, no un ámbito de búsqueda.",
+    "options": [
+      "sub.",
+      "uid.",
+      "one.",
+      "base."
+    ],
+    "correct": [
+      3
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.15. Configuración do LDAP na Tarefa02.3 — Ámbito da busca e filtro",
+    "reference": "PDF original UD2, pág. 40",
+    "sourcePage": 40,
+    "conceptGroup": "U2-ldap-scope"
+  },
+  {
+    "id": "DES-R19-U2-140",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "En el fragmento siguiente, ¿qué función desempeñan uid y (objectClass=inetOrgPerson)? ¿Qué ocurre si una entrada coincide con el nombre de usuario, pero no pertenece a esa clase?",
+    "solution": "uid: atributo que Apache utiliza para buscar el nombre de usuario.\n\nsub: ámbito que incluye la base y todos sus descendientes.\n\nobjectClass=inetOrgPerson: filtro que limita los resultados a las entradas de esa clase.\n\nUna entrada con uid coincidente pero que no cumple el filtro queda excluida de los resultados.",
+    "options": [],
+    "correct": [],
+    "code": "?uid?sub?(objectClass=inetOrgPerson)",
+    "check": "",
+    "section": "2.15. Configuración do LDAP na Tarefa02.3 — Ámbito da busca e filtro",
+    "reference": "PDF original UD2, pág. 40",
+    "sourcePage": 40,
+    "conceptGroup": "U2-ldap-filter"
+  },
+  {
+    "id": "DES-R19-U2-141",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "¿Qué identidad describe AuthLDAPBindDN y a quién corresponde AuthLDAPBindPassword? ¿Son necesariamente las credenciales del usuario que abre la web?",
+    "solution": "AuthLDAPBindDN: identifica la cuenta de consulta apache-reader.\n\nAuthLDAPBindPassword: contiene la contraseña de esa cuenta.\n\nNo son las credenciales del usuario que intenta acceder a la web. Apache utiliza la cuenta de consulta para localizar la entrada del usuario y después comprueba mediante LDAP la contraseña que este ha introducido.",
+    "options": [],
+    "correct": [],
+    "code": "AuthLDAPBindDN \"cn=apache-reader,ou=usuarios,dc=empresa,dc=test\"\nAuthLDAPBindPassword \"<contraseña de la cuenta de consulta>\"",
+    "check": "",
+    "section": "2.15. Configuración do LDAP na Tarefa02.3 — Conta de consulta",
+    "reference": "PDF original UD2, pág. 41",
+    "sourcePage": 41,
+    "conceptGroup": "U2-ldap-bind"
+  },
+  {
+    "id": "DES-R19-U2-142",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Apache utiliza la cuenta apache-reader para consultar LDAP y alumno1 intenta iniciar sesión en una web protegida. ¿Qué función tiene cada cuenta y por qué no son intercambiables?",
+    "solution": "apache-reader: cuenta de servicio utilizada por Apache para consultar el directorio y localizar la entrada del usuario.\n\nalumno1: usuario que introduce sus propias credenciales para acceder a la web.\n\nLa contraseña de apache-reader no sustituye a la de alumno1: una permite consultar el directorio y la otra se utiliza para autenticar al usuario.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.15. Configuración do LDAP na Tarefa02.3 — Conta de consulta",
+    "reference": "PDF original UD2, pág. 41",
+    "sourcePage": 41,
+    "conceptGroup": "U2-ldap-bind"
+  },
+  {
+    "id": "DES-R19-U2-143",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Describe el proceso desde que el navegador envía credenciales HTTP Basic hasta que Apache consulta LDAP y verifica al usuario. Explica el papel de AuthLDAPURL, AuthLDAPBindDN y AuthLDAPBindPassword.",
+    "solution": "1. El navegador envía las credenciales HTTP Basic a Apache (HTTPS protege el transporte).\n\n2. AuthLDAPURL establece la dirección del servidor LDAP y la base, atributo, ámbito y filtro de búsqueda.\n\n3. Apache utiliza AuthLDAPBindDN y AuthLDAPBindPassword para consultar el directorio con su cuenta de servicio y localizar la entrada del usuario.\n\n4. Apache verifica mediante LDAP las credenciales del usuario que intenta entrar.\n\n5. Las reglas de autorización deciden si esa identidad puede acceder.\n\nEl navegador no se conecta directamente a LDAP.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.15. Configuración do LDAP na Tarefa02.3 — Resumo da configuración",
+    "reference": "PDF original UD2, págs. 39-42",
+    "sourcePage": 42,
+    "conceptGroup": "U2-ldap-full"
+  },
+  {
+    "id": "DES-R19-U2-144",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "multi",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "¿Qué afirmaciones sobre AuthLDAPURL, el ámbito de búsqueda y las credenciales de consulta de Apache en LDAP son correctas? Selecciona todas las correctas.",
+    "solution": "AuthLDAPURL: indica dónde y cómo buscar usuarios.\n\nAuthLDAPBindDN y AuthLDAPBindPassword: identifican la cuenta de consulta de Apache y su contraseña, que debe protegerse.\n\nsub: incluye la propia base y todos sus descendientes, no solo la base.\n\napache-reader no representa necesariamente a quienes inician sesión; cada usuario tiene su propia identidad y credenciales.",
+    "options": [
+      "La cuenta apache-reader representa necesariamente a todos los usuarios que inician sesión.",
+      "El parámetro sub significa que se consulta exclusivamente la entrada base.",
+      "AuthLDAPURL indica dónde y cómo localizar los usuarios.",
+      "AuthLDAPBindPassword debe protegerse porque contiene la contraseña de dicha cuenta.",
+      "AuthLDAPBindDN identifica la cuenta de consulta de Apache."
+    ],
+    "correct": [
+      2,
+      3,
+      4
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.15. Configuración do LDAP na Tarefa02.3 — Resumo da configuración",
+    "reference": "PDF original UD2, págs. 39-42",
+    "sourcePage": 42,
+    "conceptGroup": "U2-ldap-full"
+  },
+  {
+    "id": "DES-R19-U2-145",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Completa el nombre de la directiva: ______ index.html index.php. Debe buscar primero index.html al solicitar un directorio.",
+    "solution": "DirectoryIndex. Esta directiva establece los nombres y el orden de búsqueda de los recursos de inicio. Si no existe index.html, Apache intenta localizar index.php.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.4. Directivas de configuración básicas — Localización e presentación do contido",
+    "reference": "PDF original UD2, pág. 8",
+    "sourcePage": 8,
+    "conceptGroup": "U2-index",
+    "format": "fill"
+  },
+  {
+    "id": "DES-R19-U2-146",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Completa la ruta del fichero de Ubuntu que contiene habitualmente las directivas Listen: /etc/apache2/________.",
+    "solution": "ports.conf. El fichero /etc/apache2/ports.conf contiene la configuración de los puertos en los que Apache escucha. No es el archivo del sitio virtual por defecto.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.2. Ficheiros de configuración de Apache — Directorio de configuración",
+    "reference": "PDF original UD2, pág. 6",
+    "sourcePage": 6,
+    "conceptGroup": "U2-configfiles",
+    "format": "fill"
+  },
+  {
+    "id": "DES-R19-U2-147",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "En un LogFormat de Apache, ¿qué especificador registra el código de estado HTTP final enviado al cliente?",
+    "solution": "%>s. Este especificador registra el estado final de la respuesta, por ejemplo 200, 401 o 404. Se diferencia de %r, que contiene la línea de petición HTTP.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.12. Xestión de rexistros (logs) — Campos do formato combined",
+    "reference": "PDF original UD2, pág. 30",
+    "sourcePage": 30,
+    "conceptGroup": "U2-log-fields",
+    "format": "fill"
+  },
+  {
+    "id": "DES-R19-U2-148",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Completa la directiva de Prefork que establece el mínimo de procesos libres que se intenta mantener: ______ 5.",
+    "solution": "MinSpareServers. Establece el mínimo de procesos libres que Apache intenta mantener disponibles para nuevas peticiones; no determina el número de procesos iniciales ni la capacidad máxima.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.13. Módulo de monitorización: mod_status — Configuración dos workers",
+    "reference": "PDF original UD2, pág. 32",
+    "sourcePage": 32,
+    "conceptGroup": "U2-prefork-config",
+    "format": "fill"
+  },
+  {
+    "id": "DES-R19-U2-149",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "En /var/www/html/ciclos existe index.html. Con los permisos adecuados, ¿mostrará Apache un 403 por tener desactivado Indexes al acceder a /ciclos/?",
+    "solution": "No por el mero hecho de desactivar Indexes. Apache encuentra index.html y puede entregarlo porque no necesita generar un listado automático.\n\nOptions -Indexes solo impide ese listado; DirectoryIndex indica el fichero de inicio. Si se eliminase el índice y no existiese otro, el listado no estaría disponible y se podría obtener un 403.",
+    "options": [],
+    "correct": [],
+    "code": "<Directory /var/www/html/ciclos>\n    Options -Indexes\n    DirectoryIndex index.html\n    Require all granted\n</Directory>",
+    "check": "",
+    "section": "2.5. Directivas de bloque — Directory",
+    "reference": "PDF original UD2, págs. 8–10",
+    "sourcePage": 10,
+    "conceptGroup": "U2-directory-noindex",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-150",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "El directorio no tiene fichero de índice y el módulo encargado del listado está disponible. ¿Qué se obtiene al acceder a él con esta configuración? Supón que los permisos del sistema de archivos son suficientes.",
+    "solution": "Se puede generar y mostrar el listado automático de archivos porque Indexes está habilitado y la regla de autorización permite el acceso.\n\nSi se sustituyera +Indexes por -Indexes, no se generaría el listado.\n\nLa disponibilidad del listado y la autorización son condiciones distintas.",
+    "options": [],
+    "correct": [],
+    "code": "<Directory /var/www/html/ciclos>\n    Options +Indexes\n    Require all granted\n</Directory>",
+    "check": "",
+    "section": "2.5. Directivas de bloque — Directory",
+    "reference": "PDF original UD2, pág. 10",
+    "sourcePage": 10,
+    "conceptGroup": "U2-directory-noindex",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-151",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Se habilita Indexes, pero se deniega el acceso al directorio. Si no intervienen reglas adicionales, ¿puede un cliente listar el contenido o descargar directamente un archivo?",
+    "solution": "No.\n\nRequire all denied deniega el acceso a los recursos seleccionados.\n\nAunque Indexes esté habilitado, la autorización impide obtener tanto el listado como los archivos individuales.\n\nOptions regula una funcionalidad del directorio, no concede permisos de acceso.",
+    "options": [],
+    "correct": [],
+    "code": "<Directory /var/www/html/ciclos>\n    Options +Indexes\n    Require all denied\n</Directory>",
+    "check": "",
+    "section": "2.5. Directivas de bloque — Directory",
+    "reference": "PDF original UD2, pág. 10",
+    "sourcePage": 10,
+    "conceptGroup": "U2-directory-noindex",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-152",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Se quiere impedir la descarga de copias .bak y .old, pero no bloquear un archivo manual.old.pdf. ¿Cumple el patrón ese objetivo?",
+    "solution": "Sí, porque el símbolo $ exige que .bak o .old estén al final del nombre. manual.old.pdf acaba en .pdf y no coincide. manual.old sí coincide y queda denegado por la regla.\n\nEl criterio es el nombre del archivo dentro del ámbito configurado.",
+    "options": [],
+    "correct": [],
+    "code": "<FilesMatch \"\\.(bak|old)$\">\n    Require all denied\n</FilesMatch>",
+    "check": "",
+    "section": "2.5. Directivas de bloque — FilesMatch",
+    "reference": "PDF original UD2, pág. 11",
+    "sourcePage": 11,
+    "conceptGroup": "U2-filesmatch",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-153",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Web1 y web2 apuntan al mismo directorio compartido. Con el módulo de listado disponible, sin índices ni otras reglas aplicables, y con permisos suficientes, ¿qué ve el cliente en cada sitio?",
+    "solution": "web1.test: puede mostrar el listado porque Options +Indexes lo permite y Require all granted autoriza el acceso.\n\nweb2.test: no genera el listado debido a Options -Indexes; sin índice, puede devolver 403.\n\nLos bloques son específicos de sus respectivos VirtualHosts aunque compartan ruta física. Los archivos individuales siguen siendo accesibles si los permisos lo permiten.",
+    "options": [],
+    "correct": [],
+    "code": "<VirtualHost *:80>\n    ServerName web1.test\n    Alias /compartido/ /var/www/compartido/\n    <Directory /var/www/compartido>\n        Options +Indexes\n        Require all granted\n    </Directory>\n</VirtualHost>\n<VirtualHost *:80>\n    ServerName web2.test\n    Alias /compartido/ /var/www/compartido/\n    <Directory /var/www/compartido>\n        Options -Indexes\n        Require all granted\n    </Directory>\n</VirtualHost>",
+    "check": "",
+    "section": "2.7. Exemplo de contexto da directiva",
+    "reference": "PDF original UD2, págs. 13-17",
+    "sourcePage": 17,
+    "conceptGroup": "U2-vhost-dir"
+  },
+  {
+    "id": "DES-R19-U2-154",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Relaciona los proveedores de autenticación HTTP Basic basados en fichero local y LDAP con los módulos que implementan Basic y el proveedor de credenciales en cada caso.",
+    "solution": "Fichero local: mod_auth_basic implementa HTTP Basic; mod_authn_file verifica las credenciales en un fichero.\n\nLDAP: mod_auth_basic implementa el mismo mecanismo; mod_authnz_ldap integra la verificación con LDAP.\n\nEl navegador utiliza Authorization en ambos casos: cambia la fuente de verificación, no el mecanismo HTTP Basic.",
+    "options": [],
+    "correct": [],
+    "code": "",
+    "check": "",
+    "section": "2.11. Autenticación e control de acceso — HTTP Basic",
+    "reference": "PDF original UD2, pág. 25",
+    "sourcePage": 25,
+    "conceptGroup": "U2-auth-provider-modules",
+    "pairs": [
+      {
+        "left": "Fichero local",
+        "right": "mod_auth_basic y mod_authn_file"
+      },
+      {
+        "left": "LDAP",
+        "right": "mod_auth_basic y mod_authnz_ldap"
+      }
+    ]
+  },
+  {
+    "id": "DES-R19-U2-155",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "level": "medio",
+    "origin": "temario",
+    "prompt": "Un administrador cambia Require valid-user por Require user ana pero conserva AuthBasicProvider file. ¿Qué cambia?",
+    "solution": "Require establece quién satisface el acceso y AuthBasicProvider selecciona la fuente de autenticación. Cambiar la condición de autorización no cambia el proveedor de credenciales.",
+    "options": [
+      "Todos los usuarios válidos conservan acceso, pero cambia el nombre de la zona.",
+      "La autorización pasa a exigir la identidad ana; la verificación de las credenciales sigue utilizando el fichero.",
+      "Apache deja de comprobar contraseñas porque conoce el nombre de Ana.",
+      "El servidor deja de usar HTTP Basic y pasa automáticamente a LDAP."
+    ],
+    "correct": [
+      1
+    ],
+    "code": "",
+    "check": "",
+    "section": "2.11. Autenticación e control de acceso — Directivas de autorización: Require",
+    "reference": "PDF original UD2, pág. 27",
+    "sourcePage": 27,
+    "conceptGroup": "U2-require-user"
+  },
+  {
+    "id": "DES-R19-U2-156",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "El registro siguiente está en formato combined. ¿Qué significan los dos guiones después de la IP y qué indica 404?",
+    "solution": "Primer guion (%l): no consta identidad obtenida mediante identd.\n\nSegundo guion (%u): no consta un usuario autenticado en el registro.\n\n404: el servidor no ha encontrado el recurso solicitado.\n\nLos guiones no prueban que se haya producido un intento de autenticación.",
+    "options": [],
+    "correct": [],
+    "code": "192.168.1.30 - - [28/Nov/2026:13:00:00 +0100] \"GET /noexiste.html HTTP/1.1\" 404 560 \"-\" \"Mozilla/5.0\"",
+    "check": "",
+    "section": "2.12. Xestión de rexistros (logs) — Campos do formato combined",
+    "reference": "PDF original UD2, pág. 30",
+    "sourcePage": 30,
+    "conceptGroup": "U2-log-identd",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-157",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Apache usa Prefork y muestra dos procesos libres. ¿Qué directiva del ejemplo indica que se intentará aumentar esa reserva? ¿Qué diferencia hay con el máximo de procesos libres?",
+    "solution": "MinSpareServers 5: intenta mantener al menos cinco procesos libres. Si hay dos, la reserva es inferior al mínimo.\n\nMaxSpareServers 10: indica el máximo de procesos libres que se intenta mantener, no la capacidad total simultánea.\n\nLa creación de procesos también depende de los límites de configuración y de los recursos disponibles.",
+    "options": [],
+    "correct": [],
+    "code": "MinSpareServers 5\nMaxSpareServers 10",
+    "check": "",
+    "section": "2.13. Módulo de monitorización: mod_status — Configuración dos workers",
+    "reference": "PDF original UD2, pág. 32",
+    "sourcePage": 32,
+    "conceptGroup": "U2-prefork-config",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-158",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "Suponiendo que mod_expires está cargado y no hay otras reglas de expiración, ¿recibe una respuesta JSON el mismo tiempo de validez que una imagen PNG con esta configuración?",
+    "solution": "PNG: vigencia de un mes desde el acceso.\n\nJSON: vigencia de un día desde el acceso.\n\nExpiresByType aplica políticas distintas según el tipo MIME; no fija el mismo plazo para todos los recursos.",
+    "options": [],
+    "correct": [],
+    "code": "<IfModule mod_expires.c>\n    ExpiresActive On\n    ExpiresByType image/png \"access plus 1 month\"\n    ExpiresByType application/json \"access plus 1 day\"\n</IfModule>",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — Caché HTTP",
+    "reference": "PDF original UD2, pág. 38",
+    "sourcePage": 38,
+    "conceptGroup": "U2-expires",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-159",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "El cuerpo de una petición mide 1200000 bytes y el de otra mide 800000 bytes. ¿Cuál supera el límite de la configuración? ¿Significa que la otra se aceptará necesariamente?",
+    "solution": "1200000 bytes: supera el límite de 1048576 bytes (1 MiB).\n\n800000 bytes: no lo supera.\n\nLa segunda solicitud cumple esta restricción, pero puede incumplir otras condiciones de acceso o validación. LimitRequestBody se aplica al cuerpo completo de la petición.",
+    "options": [],
+    "correct": [],
+    "code": "LimitRequestBody 1048576",
+    "check": "",
+    "section": "2.14. Directivas de seguridade e optimización de Apache — LimitRequestBody",
+    "reference": "PDF original UD2, pág. 38",
+    "sourcePage": 38,
+    "conceptGroup": "U2-body",
+    "codeTask": "interpret"
+  },
+  {
+    "id": "DES-R19-U2-160",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "level": "alto",
+    "origin": "temario",
+    "prompt": "La base de búsqueda es una unidad organizativa y los usuarios están en entradas hijas. Si se sustituye sub por base, ¿se buscarán todavía esos usuarios?",
+    "solution": "base: limita la búsqueda a la entrada ou=usuarios,dc=empresa,dc=test. No incluye a los usuarios situados en entradas hijas.\n\none: busca solo en el nivel inmediatamente inferior a la base.\n\nsub: busca en la base y todos sus descendientes.\n\nCon base no se encontrarán los usuarios de las entradas hijas.",
+    "options": [],
+    "correct": [],
+    "code": "AuthLDAPURL \"ldap://127.0.0.1:389/ou=usuarios,dc=empresa,dc=test?uid?base?(objectClass=inetOrgPerson)\"",
+    "check": "",
+    "section": "2.15. Configuración do LDAP na Tarefa02.3 — Ámbito da busca e filtro",
+    "reference": "PDF original UD2, pág. 40",
+    "sourcePage": 40,
+    "conceptGroup": "U2-ldap-scope",
+    "codeTask": "interpret"
   }
 ];

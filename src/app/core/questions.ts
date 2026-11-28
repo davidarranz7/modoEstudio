@@ -1,5 +1,5 @@
-import { DWCS_QUESTIONS } from '../data/dwcs.questions';
 import { DESPREGAMENTO_QUESTIONS } from '../data/despregamento.questions';
+import { DWCS_QUESTIONS } from '../data/dwcs.questions';
 
 export type QuestionKind = 'single' | 'multi' | 'short' | 'develop' | 'code' | 'match' | 'order';
 export type Level = 'medio' | 'alto';
@@ -39,9 +39,10 @@ export interface Question {
   starterFiles?: Record<string,string>;
   pairs?: {left:string;right:string}[];
   sequence?: string[];
+  conceptGroup?: string;
 }
 
-export const QUESTIONS: Question[] = [...DWCS_QUESTIONS, ...DESPREGAMENTO_QUESTIONS];
+export const QUESTIONS: Question[] = [...DESPREGAMENTO_QUESTIONS, ...DWCS_QUESTIONS];
 export const TYPE_NAMES: Record<QuestionKind,string> = {
   single: 'Test · una respuesta', multi: 'Test · varias respuestas',
   short: 'Respuesta breve', develop: 'Desarrollo', code: 'Código e interpretación', match: 'Relacionar conceptos', order: 'Ordenar pasos'

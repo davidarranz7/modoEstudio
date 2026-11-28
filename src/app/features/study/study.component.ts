@@ -1,3 +1,4 @@
+import { DwcsSolutionComponent } from '../../shared/dwcs-solution.component';
 import { PhpScratchpadComponent } from '../../shared/php-scratchpad.component';
 import { CodeSnippetComponent } from '../../shared/code-snippet.component';
 import { PhpRunnerComponent } from '../../shared/php-runner.component';
@@ -5,7 +6,7 @@ import { ImageViewerComponent } from '../../shared/image-viewer.component';
 import { QuestionSourceComponent } from '../../shared/question-source.component';
 import { ChangeDetectionStrategy,Component,computed,effect,inject,signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { StudyService,Grade } from '../../core/study.service';
+import { StudyService,Grade,examScore } from '../../core/study.service';
 import { LauncherService } from '../../core/launcher.service';
 import { Question, TYPE_NAMES } from '../../core/questions';
 import { themeName, findSubject } from '../../core/subjects';
@@ -13,7 +14,7 @@ import { IconComponent } from '../../shared/icon.component';
 import { HeaderComponent } from '../../shared/header.component';
 import { CodeWorkspaceComponent } from '../../shared/code-workspace.component';
 import { QuestionReportComponent } from '../../shared/question-report.component';
-@Component({selector:'app-exam',standalone:true,imports:[CodeSnippetComponent,PhpScratchpadComponent,ImageViewerComponent,PhpRunnerComponent,QuestionSourceComponent,IconComponent,HeaderComponent,QuestionReportComponent,CodeWorkspaceComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./study.component.html',styleUrl:'./study-editor.component.css'})
+@Component({selector:'app-exam',standalone:true,imports: [DwcsSolutionComponent,CodeSnippetComponent,PhpScratchpadComponent,ImageViewerComponent,PhpRunnerComponent,QuestionSourceComponent,IconComponent,HeaderComponent,QuestionReportComponent,CodeWorkspaceComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./study.component.html',styleUrl:'./study-editor.component.css'})
 export class ExamComponent {
   readonly router=inject(Router);readonly study=inject(StudyService);readonly launcher=inject(LauncherService);
   readonly paused=signal(false);readonly imageOpen=signal(false);
@@ -49,6 +50,7 @@ export class ExamComponent {
   readonly total=computed(()=>this.study.session()?.ids.length??0);
   readonly progressPct=computed(()=>Math.round(this.position()*100/Math.max(1,this.total())));
   readonly openAnswer=computed(()=>{const q=this.study.current();return q?.kind==='short'||q?.kind==='develop'||q?.kind==='code';});
+  matchOptions(q:Question):string[]{return (q.pairs??[]).map(p=>p.right).sort((a,b)=>a.localeCompare(b,'es'));}
   isCorrect(index:number){return this.study.current()?.correct.includes(index)??false;}
   goHome(){this.paused.set(false);void this.router.navigateByUrl('/inicio');}
   grade(g:Grade){this.study.grade(g);}
@@ -59,7 +61,9 @@ export class ExamComponent {
   next(){this.study.next();window.scrollTo({top:0,behavior:'instant'});}
   skip(){this.study.skip();window.scrollTo({top:0,behavior:'instant'});}
   togglePause(){this.paused.update(v=>!v);}
-  finalAccuracy():number {const s=this.study.session();return s?Math.round(s.good/s.ids.length*100):0;}
+  pendingCount():number {return (this.study.session()?.answers??[]).filter(a=>a.grade===null&&!a.skipped).length;}
+  questionScore():number {const s=this.study.session(),q=this.study.current();const a=s?.answers?.find(x=>x.questionId===q?.id);return a?.score??(a?.grade==='good'?1:a?.grade==='medium'?0.5:0);}
+  finalAccuracy():number {const s=this.study.session();return s?examScore(s.answers??[],s.ids.length):0;}
   viewResult():void {const id=this.study.session()?.resultId;if(id)void this.router.navigate(['/examenes',id]);else void this.router.navigateByUrl('/examenes');}
   restart(){this.study.abandon();this.goHome();this.launcher.open();}
   discardExam(): void {

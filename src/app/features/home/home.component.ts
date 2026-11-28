@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { SUBJECTS, Subject } from '../../core/subjects';
 import { StudyService } from '../../core/study.service';
 import { LauncherService } from '../../core/launcher.service';
+import { reportedQuestions } from '../../core/report-export';
 import { IconComponent } from '../../shared/icon.component';
 
 @Component({selector:'app-home',standalone:true,imports:[IconComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./home.component.html'})
@@ -11,6 +12,7 @@ export class HomeComponent {
   readonly study = inject(StudyService);
   readonly launcher = inject(LauncherService);
   readonly subjects = SUBJECTS;
+  readonly reportCount = computed(() => reportedQuestions(this.study.questions(),this.study.reports()).length);
   readonly total = computed(() => this.study.questions().length);
   readonly latestExam = computed(() => this.study.results()[0] ?? null);
   readonly recentAccuracy = computed(() => { const r=this.latestExam();return r?Math.round(r.good/Math.max(1,r.total)*100):0; });

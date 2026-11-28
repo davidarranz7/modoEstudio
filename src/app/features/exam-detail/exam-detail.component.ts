@@ -1,13 +1,14 @@
+import { DwcsSolutionComponent } from '../../shared/dwcs-solution.component';
 import { QuestionSourceComponent } from '../../shared/question-source.component';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Question } from '../../core/questions';
-import { StudyService, ExamAnswer, ExamResult, ExamMode } from '../../core/study.service';
+import { examScore, StudyService, ExamAnswer, ExamResult, ExamMode } from '../../core/study.service';
 import { SUBJECTS, themeName } from '../../core/subjects';
 import { HeaderComponent } from '../../shared/header.component';
 import { IconComponent } from '../../shared/icon.component';
 const names:Record<ExamMode,string>={mixed:'Mixto',test:'Test',single:'Test único',multi:'Test múltiple',written:'Escrito',short:'Breves',develop:'Desarrollo',code:'Código',write:'Escribir código',interpret:'Interpretar código',match:'Relacionar',order:'Ordenar'};
-@Component({selector:'app-exam-detail',standalone:true,imports:[QuestionSourceComponent,HeaderComponent,IconComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./exam-detail.component.html'})
+@Component({selector:'app-exam-detail',standalone:true,imports: [DwcsSolutionComponent,QuestionSourceComponent,HeaderComponent,IconComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./exam-detail.component.html'})
 export class ExamDetailComponent {
   readonly router=inject(Router);
   readonly route=inject(ActivatedRoute);
@@ -17,13 +18,13 @@ export class ExamDetailComponent {
   readonly expanded=signal<string[]>([]);
   readonly themeName=themeName;
   readonly names=names;
-  subjectName(subjectId:string):string {return SUBJECTS.find(s=>s.id===subjectId)?.name??subjectId;}
+  subjectName(subjectId:string):string {const ids=Object.entries(this.result()?.config.subjectUnits??{}).filter(([,units])=>units.length).map(([id])=>id);return ids.length>1?'Varias asignaturas':SUBJECTS.find(s=>s.id===subjectId)?.name??subjectId;}
   question(id:string):Question|undefined {return this.study.questions().find(q=>q.id===id);}
   assess(id:string,grade:'good'|'medium'|'bad'):void {this.study.assessResult(this.id,id,grade);}
-  accuracy(result:ExamResult):number {return Math.round(result.good/result.total*100);}
+  accuracy(result:ExamResult):number {return examScore(result.answers,result.total);}
   toggle(id:string):void {this.expanded.update(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);}
   isExpanded(id:string):boolean {return this.expanded().includes(id);}
-  gradeLabel(answer:ExamAnswer):string {return answer.skipped?'Omitida':answer.grade===null?'Pendiente de autocorrección':answer.grade==='good'?'Correcta':answer.grade==='medium'?'Regular':'Incorrecta';}
+  gradeLabel(answer:ExamAnswer):string {return answer.skipped?'Omitida':answer.grade===null?'Pendiente de autocorrección':answer.grade==='good'?'Correcta':answer.grade==='medium'?'Parcial':'Incorrecta';}
   selectedOptions(q:Question,answer:ExamAnswer):string {return answer.selected.map(n=>q.options[n]??'').join(' · ');}
   correctOptions(q:Question):string {return q.correct.map(n=>q.options[n]).join(' · ');}
   retryMissed(result:ExamResult):void {

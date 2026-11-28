@@ -8,86 +8,16 @@
       }
     </nav>
   }
-  @if (opened()) {
-    <div class="overlay sheet-overlay" (click)="closeLauncher()">
-      <section class="session-sheet estudio-sim-sheet" role="dialog" aria-modal="true" aria-label="Crear simulacro" (click)="$event.stopPropagation()">
-        <div class="sheet-handle"></div>
-        <div class="sheet-title">
-          <div><span class="eyebrow">ESTUDIO · SIMULACRO</span><h2>Prepara tu examen</h2></div>
-          <button class="icon-button" type="button" (click)="closeLauncher()" aria-label="Cerrar"><app-icon name="close"/></button>
-        </div>
-        <p class="estudio-sim-subtitle">Elige lo esencial y empieza. Puedes ajustar el resto si lo necesitas.</p>
-        <div class="estudio-sim-fields">
-          <label class="estudio-sim-label" for="sim-subject">1. Asignatura</label>
-          <select id="sim-subject" class="estudio-sim-select" [value]="study.filters().subjectId" (change)="selectSubject($any($event.target).value)">
-            @for (subject of subjects; track subject.id) { <option [value]="subject.id">{{subject.name}}</option> }
-          </select>
-
-          <div class="estudio-sim-title"><span class="estudio-sim-label">2. ¿Qué temas?</span><small>Uno o varios</small></div>
-          <div class="estudio-sim-topics">
-            <button type="button" [class.active]="allThemesSelected()" [attr.aria-pressed]="allThemesSelected()" (click)="setAllThemes()">Todos</button>
-            @for (theme of activeSubject().themes; track theme.id) {
-              <button type="button" [class.active]="study.filters().units.includes(theme.id)" [attr.aria-pressed]="study.filters().units.includes(theme.id)" [title]="theme.name" (click)="selectTheme(theme.id)">UD{{theme.id}}</button>
-            }
-          </div>
-
-          <div class="estudio-sim-title"><span class="estudio-sim-label">3. Tipo de examen</span></div>
-          <div class="estudio-sim-modes">
-            @for (mode of basicModes; track mode.id) {
-              <button type="button" [class.active]="selectedBasicMode()===mode.id" [attr.aria-pressed]="selectedBasicMode()===mode.id" (click)="setBasicMode(mode.id)">
-                <app-icon [name]="mode.icon" [size]="18"/>
-                <strong>{{mode.label}}</strong>
-              </button>
-            }
-          </div>
-          @if (selectedBasicMode()==='custom') {<p class="estudio-sim-tip">Has elegido una modalidad específica en «Más opciones».</p>}
-
-          <div class="estudio-sim-title"><span class="estudio-sim-label">4. Número de preguntas</span></div>
-          <div class="estudio-sim-amounts">
-            @for (size of [10,20,30,0]; track size) {
-              <button type="button" [class.active]="study.filters().count===size" [attr.aria-pressed]="study.filters().count===size" (click)="setCount(''+size)">{{size || 'Todas'}}</button>
-            }
-          </div>
-        </div>
-        @if(study.filters().subjectId==='dwcs'){
-          <div class="academic-filters"><label>Preparación<select [value]="study.filters().preparation??'general'" (change)="study.updateFilters({preparation:$any($event.target).value})"><option value="general">Estudio general</option><option value="exam">Prioridad del examen + repaso</option></select></label>
-          @if(study.filters().preparation==='exam'){<label>Contenidos destacados<select [value]="study.filters().priorityShare??70" (change)="study.updateFilters({priorityShare:+$any($event.target).value})"><option value="50">50 %</option><option value="70">70 % (inicial)</option><option value="85">85 %</option></select></label>}</div>
-          @if(study.filters().preparation==='exam'){<p class="small-muted">Proporción orientativa configurable, adaptada a las preguntas disponibles. El resto del temario sigue en la rotación.</p>}
-        }
-        <button class="estudio-sim-expand" type="button" [attr.aria-expanded]="advanced()" (click)="toggleAdvanced()">
-          <span><app-icon name="settings" [size]="17"/>Más opciones</span><span>{{advanced()?'Ocultar':'Opcional'}} <app-icon name="chevron" [size]="16"/></span>
-        </button>
-        @if (advanced()) {
-          <div class="estudio-sim-advanced">
-            <label>Apartado<select [value]="study.filters().section??'all'" (change)="study.updateFilters({section:$any($event.target).value})"><option value="all">Todos los seleccionados</option>@for(section of sections();track section){<option [value]="section">{{section}}</option>}</select></label>
-            <label class="sheet-check"><input type="checkbox" [checked]="!!study.filters().pendingOnly" (change)="study.updateFilters({pendingOnly:$any($event.target).checked})"/> Sin responder o favoritas</label>
-            <label>Dificultad
-              <select [value]="study.filters().level" (change)="setLevel($any($event.target).value)"><option value="all">Media y alta</option><option value="medio">Media</option><option value="alto">Alta</option></select>
-            </label>
-            <label>Tipo específico
-              <select [value]="study.filters().mode" (change)="setMode($any($event.target).value)">
-                @for (mode of modes; track mode.id) {<option [value]="mode.id">{{mode.label}}</option>}
-              </select>
-            </label>
-            <label>Contenido
-              <select [value]="study.filters().content" (change)="setContent($any($event.target).value)"><option value="all">Teoría y actividades</option><option value="theory">Solo teoría</option><option value="activities">Solo prácticas y actividades</option></select>
-            </label>
-            <label>Origen
-              <select [value]="study.filters().source" (change)="setSource($any($event.target).value)"><option value="all">Todas las fuentes</option><option value="audio">Relacionadas con audios</option><option value="temario">Temario y actividades</option></select>
-            </label>
-            <label>Repaso
-              <select [value]="study.filters().weakOnly?'weak':'all'" (change)="study.updateFilters({weakOnly:$any($event.target).value==='weak'})"><option value="all">Todas</option><option value="weak">Falladas o regulares</option></select>
-            </label>
-            <label class="sheet-check"><input type="checkbox" [checked]="!!study.filters().strict" (change)="study.updateFilters({strict:$any($event.target).checked})"> Ocultar soluciones hasta finalizar</label>
-            <label class="sheet-check"><input type="checkbox" [checked]="study.filters().withImages" (change)="study.updateFilters({withImages:$any($event.target).checked})"> Solo preguntas con imágenes</label>
-          </div>
-        }
-        <div class="estudio-sim-footer">
-          @if(error()) {<p class="message-line" role="alert">{{error()}}</p>}
-          <p class="estudio-sim-availability">{{study.filtered().length}} disponibles · {{includedCount()}} en tu simulacro</p>
-          <button class="primary-button wide" type="button" (click)="start()" [disabled]="!study.filtered().length || !study.filters().units.length"><app-icon name="play" [size]="18"/>Empezar simulacro</button>
-        </div>
-      </section>
-    </div>
+  @if(opened()){
+    <div class="overlay sheet-overlay" (click)="closeLauncher()"><section class="session-sheet estudio-sim-sheet" role="dialog" aria-modal="true" aria-label="Configurar examen" (click)="$event.stopPropagation()">
+      <div class="sheet-handle"></div><div class="sheet-title"><h2>Configurar examen</h2><button class="icon-button" type="button" (click)="closeLauncher()" aria-label="Cerrar"><app-icon name="close"/></button></div>
+      <div class="estudio-sim-fields">
+        @if(subjects.length>1){<label class="estudio-subject-select"><strong>Asignatura</strong><select [value]="chosenSubject()" (change)="chooseSubject($any($event.target).value)">@for(subject of subjects;track subject.id){<option [value]="subject.id">{{subject.name}}</option>}<option value="all">Todas las asignaturas</option></select></label>}@else{<strong>{{subjects[0].name}}</strong>}
+        <strong>Unidades</strong>
+        @for(subject of visibleSubjects();track subject.id){<div>@if(chosenSubject()==='all'){<p class="estudio-unit-label">{{subject.name}}</p>}<div class="estudio-sim-topics">@for(theme of subject.themes;track theme.id){<button type="button" [class.active]="chosenUnits()[subject.id]?.includes(theme.id)" [attr.aria-pressed]="!!chosenUnits()[subject.id]?.includes(theme.id)" (click)="toggleSelectedUnit(subject.id,theme.id)">UD{{theme.id}}</button>}</div></div>}
+        <strong>Tipos de preguntas</strong><div class="estudio-sim-topics"><button type="button" [class.active]="!chosenTypes().length" [attr.aria-pressed]="!chosenTypes().length" (click)="chosenTypes.set([])">Todos</button>@for(type of questionTypes;track type.id){<button type="button" [class.active]="chosenTypes().includes(type.id)" [attr.aria-pressed]="chosenTypes().includes(type.id)" (click)="toggleType(type.id)">{{type.label}}</button>}</div>
+        <strong>Número de preguntas</strong><div class="estudio-sim-amounts">@for(n of [10,20,30,50,0];track n){<button type="button" [class.active]="amount()===n" (click)="amount.set(n)">{{n||'Todas'}}</button>}</div><label class="estudio-sim-label">Otra cantidad <input type="number" min="1" [max]="available().length" [value]="amount()||available().length" (input)="setCustomAmount($any($event.target).value)"/></label>
+      </div><div class="estudio-sim-footer"><p class="estudio-sim-availability">{{available().length}} disponibles · Nota sobre 10</p><button class="primary-button wide" type="button" [disabled]="!available().length" (click)="startSimple()">Empezar examen</button></div>
+    </section></div>
   }
 </div>

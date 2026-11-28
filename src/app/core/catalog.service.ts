@@ -5,12 +5,12 @@ import { findSubject } from './subjects';
 export type ReviewState = 'pendiente' | 'corregida' | 'descartada';
 export interface Revision { id: string; at: string; questionId: string; before: Question | null; after: Question | null; }
 export interface ImportCandidate { id: string; kind: 'nuevo' | 'modificado' | 'sin-cambios'; before: Question | null; after: Question; }
-const STORAGE_KEY = 'estudio-catalogo-v2';
+const STORAGE_KEY = 'estudio-catalogo-r19';
 
 function validateQuestion(value: unknown): Question {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Cada pregunta debe ser un objeto.');
   const q = value as Question;
-  if (!/^[a-zA-Z0-9_-]{3,100}$/.test(q.id ?? '')) throw new Error('Identificador de pregunta no válido.');
+  if (!((q.subjectId==='despregamento' && /^DES-R19-U[12]-[a-zA-Z0-9_-]{1,80}$/.test(q.id ?? '') && q.id.startsWith(`DES-R19-U${q.unit}-`)) || (q.subjectId==='dwcs' && /^DWCS-R20-U[123]-[a-zA-Z0-9_-]{1,80}$/.test(q.id ?? '') && q.id.startsWith(`DWCS-R20-U${q.unit}-`)))) throw new Error('Identificador de pregunta no válido.');
   const subject = findSubject(q.subjectId);
   if (!subject || !subject.themes.some(t => t.id === q.unit)) throw new Error(`Asignatura o unidad desconocida: ${q.id}`);
   if (!['single','multi','short','develop','code','match','order'].includes(q.kind)) throw new Error(`Tipo de pregunta desconocido: ${q.id}`);
@@ -59,7 +59,7 @@ export class CatalogService {
       const additions: Question[] = [];
       const seen = new Set(original);
       for (const value of data.additions ?? []) {
-        try { const q = validateQuestion(value); if (!seen.has(q.id) && (q.subjectId!=='dwcs' || q.id.startsWith('DWCS-R17-'))) {additions.push(q); seen.add(q.id);} } catch {}
+        try { const q = validateQuestion(value); if (!seen.has(q.id)) {additions.push(q); seen.add(q.id);} } catch {}
       }
       this.overrides.set(overrides); this.additions.set(additions);
       if (Array.isArray(data.revisions)) this.revisions.set(data.revisions.slice(0,100));

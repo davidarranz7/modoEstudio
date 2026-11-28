@@ -1,48 +1,16 @@
 <main class="page page-home">
-  <div class="home-head"><div><span class="eyebrow">ESTUDIO</span><h1>{{greeting()}}</h1><p>Aprende, practica y llega preparado.</p></div>
-    <button class="avatar" type="button" aria-label="Ir a ajustes" (click)="router.navigateByUrl('/perfil')">ES</button></div>
+  <div class="home-head"><div><span class="eyebrow">ESTUDIO</span><h1>¿Qué estudiamos hoy?</h1></div><button class="icon-button" type="button" aria-label="Ajustes" (click)="router.navigateByUrl('/ajustes')"><app-icon name="settings"/></button></div>
   @if(study.hasActiveExam()) {
     <section class="estudio-pending-home">
       <div class="estudio-pending-top"><span>EXAMEN PENDIENTE</span><small>{{study.session()!.pointer+1}} de {{study.session()!.ids.length}}</small></div>
       <h2>Continúa donde lo dejaste</h2>
       <div class="progress-track"><span [style.width.%]="study.percent()"></span></div>
-      <div class="estudio-pending-actions"><button class="primary-button" type="button" (click)="continueExam()"><app-icon name="play" [size]="17"/>Continuar</button><button type="button" (click)="discardExam()">Descartar</button></div>
+      <div class="estudio-pending-actions"><button class="primary-button" type="button" (click)="continueExam()"><app-icon name="play" [size]="17"/>Continuar examen</button><button type="button" (click)="discardExam()">Descartar</button></div>
     </section>
   }
-  <section class="continue-card estudio-simulator-hero">
-    <div class="continue-top"><span class="status-dot"></span><span>PRÁCTICA RÁPIDA</span></div>
-    <h2>¿Qué estudiamos hoy?</h2><p>Elige asignatura, tema y tipo de preguntas. Sin configurar nada más.</p>
-    <button class="primary-button white" type="button" (click)="router.navigateByUrl('/asignaturas')"><app-icon name="play" [size]="18"/>Empezar a estudiar</button>
-  </section>
-  <button class="outline-button wide estudio-create-cta" type="button" (click)="createSimulation()"><app-icon name="layers" [size]="18"/>Crear simulacro personalizado</button>
-  <section class="section"><div class="section-title"><h2>Hoy</h2><span>Objetivo: 10 preguntas</span></div>
-    <div class="daily-grid">
-      <div class="goal-ring" [style.--progress]="ring()"><div><strong>{{today()}}</strong><span>de 10</span></div></div>
-      <div class="metric"><strong>{{todayGood()}}</strong><span>Bien</span><small class="up">Hoy</small></div>
-      <div class="metric"><strong>{{accuracy()}}%</strong><span>Precisión</span><small>General</small></div>
-    </div>
-  </section>
-  @if(latestExam();as last){
-    <section class="section"><div class="section-title"><h2>Tu último examen</h2><button (click)="router.navigate(['/examenes',last.id])">Ver revisión</button></div>
-      <button class="exam-last-home" type="button" (click)="router.navigate(['/examenes',last.id])">
-        <span class="exam-last-score">{{recentAccuracy()}}%</span><span><strong>{{last.config.mode==='mixed'?'Simulacro mixto':'Examen de '+last.config.mode}}</strong><small>{{last.good}} correctas de {{last.total}} preguntas · {{last.bad}} falladas</small></span><app-icon name="chevron" [size]="18"/>
-      </button>
-    </section>
-  }
-  <section class="section"><div class="section-title"><h2>Tus asignaturas</h2><button type="button" (click)="router.navigateByUrl('/asignaturas')">Ver todas</button></div>
-    @for(subject of subjects; track subject.id) {
-      <button class="module-feature estudio-module" type="button" (click)="openSubject(subject.id)">
-        <div class="module-number"><app-icon name="code" [size]="19"/></div>
-        <div class="module-info"><small>{{subject.shortName}} · {{subject.themes.length}} TEMAS</small><strong>{{subject.name}}</strong>
-          <span>{{seenSubject(subject)}} de {{count(subject)}} preguntas revisadas</span><div class="mini-track"><i [style.width.%]="pctSubject(subject)"></i></div>
-        </div><app-icon name="chevron"/>
-      </button>
-    }
-  </section>
-  <button class="outline-button wide estudio-more" type="button" (click)="router.navigateByUrl('/apuntes')"><app-icon name="download" [size]="18"/>Apuntes y materiales PDF</button>
-  <button class="outline-button wide" type="button" (click)="router.navigateByUrl('/laboratorio')"><app-icon name="code" [size]="18"/>Laboratorio PHP · proyectos completos</button>
-  <div class="home-quick-actions estudio-secondary-actions">
-    <button type="button" (click)="router.navigateByUrl('/preguntas')"><span><app-icon name="layers" [size]="18"/></span><strong>Banco de preguntas</strong><small>Ver y marcar preguntas</small></button>
-    <button type="button" (click)="router.navigateByUrl('/examenes')"><span><app-icon name="chart" [size]="18"/></span><strong>Mis exámenes</strong><small>Pendientes y resultados</small></button>
-  </div>
+  <section class="continue-card estudio-simulator-hero"><h2>Iniciar examen</h2><p>Elige los temas, tipos y número de preguntas.</p><button class="primary-button white" type="button" (click)="createSimulation()"><app-icon name="play" [size]="18"/>Nuevo simulacro</button></section>
+  <button class="outline-button wide estudio-more" type="button" (click)="router.navigateByUrl('/asignaturas')"><app-icon name="layers"/>Estudiar por asignaturas</button>
+  <button class="outline-button wide" type="button" (click)="router.navigateByUrl('/favoritas')">★ Preguntas favoritas</button>
+  <button class="outline-button wide" type="button" (click)="router.navigateByUrl('/reportadas')">⚑ Preguntas reportadas ({{reportCount()}})</button>
+  <button class="text-button" type="button" (click)="router.navigateByUrl('/preguntas')">Banco de preguntas</button>
 </main>

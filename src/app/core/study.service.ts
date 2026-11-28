@@ -23,6 +23,8 @@ export interface Filters {
   priorityShare?: number;
   section?: string;
   pendingOnly?: boolean;
+  subjectUnits?: Record<string,number[]>;
+  modalities?: string[];
 }
 export interface AnswerRecord {
   seen: number;
@@ -42,6 +44,7 @@ export interface ExamAnswer {
   files?: Record<string,string>;
   questionId: string;
   grade: Grade | null;
+  score?: number;
   skipped: boolean;
   selected: number[];
   matched?: Record<string,string>;
@@ -83,19 +86,47 @@ export interface ExamSession {
   hintLevel?: number;
   files?: Record<string,string>;
 }
-const storageKey = 'estudio-php-v1';
-const sessionKey = 'estudio-php-session-v1';
-const filterPreferencesKey = 'estudio-simulacro-preferencias-v1';
+const storageKey = 'estudio-des-r19-progress';
+const sessionKey = 'estudio-des-r19-session';
+const filterPreferencesKey = 'estudio-des-r19-filters';
 const defaultRecord = (): AnswerRecord => ({ seen: 0, good: 0, medium: 0, bad: 0, lastGrade: null, starred: false, note: '', lastDate: '', lastDraft: '' });
-const defaultFilters: Filters = { subjectId: DEFAULT_SUBJECT_ID, units: [1, 2, 3], mode: 'mixed', level: 'all', count: 10, source: 'all', content: 'all', withImages: false, weakOnly: false, strict:false, preparation:'general', priorityShare:70, section:'all', pendingOnly:false };
+const defaultFilters: Filters = { subjectId: DEFAULT_SUBJECT_ID, units: [1, 2], mode: 'mixed', level: 'all', count: 10, source: 'all', content: 'all', withImages: false, weakOnly: false, strict:false, preparation:'general', priorityShare:70, section:'all', pendingOnly:false };
 const modeKinds: Record<ExamMode, QuestionKind[]> = {
   mixed: ['single', 'multi', 'short', 'develop', 'code', 'match', 'order'],
   test: ['single', 'multi'], single: ['single'], multi: ['multi'],
   written: ['short', 'develop'], short: ['short'], develop: ['develop'], code: ['code'],
   write: ['code'], interpret: ['code'],match:['match'],order:['order']
 };
+export function objectiveScore(q:Question,s:Pick<ExamSession,'selected'|'matched'|'ordered'>):number|null {
+  if(q.kind==='single')return s.selected.length===1&&q.correct.includes(s.selected[0])?1:0;
+  if(q.kind==='multi'){
+    const hits=q.correct.filter(i=>s.selected.includes(i)).length;
+    const wrong=s.selected.filter(i=>!q.correct.includes(i)).length;
+    return Math.max(0,hits/q.correct.length-wrong/Math.max(1,q.options.length-q.correct.length));
+  }
+  if(q.kind==='match')return q.pairs?.length?q.pairs.filter(p=>s.matched?.[p.left]===p.right).length/q.pairs.length:0;
+  if(q.kind==='order')return q.sequence?.every((v,i)=>(s.ordered?.length?s.ordered:[...q.sequence!].reverse())[i]===v)?1:0;
+  return null;
+}
+export function examScore(answers:ExamAnswer[],total:number):number {return 10*answers.reduce((sum,a)=>sum+(a.skipped?0:a.score??(a.grade==='good'?1:a.grade==='medium'?0.5:0)),0)/Math.max(1,total);}
+export function matchesModality(q:Question,mode:string):boolean {
+  switch(mode){
+    case 'group-test':return ['single','multi','match','order'].includes(q.kind);
+    case 'group-short':return q.kind==='short'||(q.kind==='code'&&q.codeTask==='interpret');
+    case 'group-develop':return q.kind==='develop'||(q.kind==='code'&&q.codeTask!=='interpret');
+    case 'test':return ['single','multi'].includes(q.kind)&&q.format!=='true-false';
+    case 'true-false':return q.format==='true-false';
+    case 'fill':return q.format==='fill';
+    case 'short':return q.kind==='short'&&q.format!=='fill'&&!q.image;
+    case 'develop':return q.kind==='develop';
+    case 'interpret':return q.kind==='code'&&q.codeTask==='interpret';
+    case 'write':return q.kind==='code'&&q.codeTask==='write';
+    case 'image':return !!q.image;
+    default:return q.kind===mode;
+  }
+}
 const cleanAnswer = (q: Question, session: ExamSession, grade: Grade | null, skipped = grade === null): ExamAnswer => ({
-  questionId: q.id, grade, skipped, selected: [...session.selected], matched:{...(session.matched??{})}, ordered:[...(session.ordered??[])], draft: session.draft, files:{...(session.files??{})}
+  questionId: q.id, grade, skipped, score: skipped ? 0 : objectiveScore(q,session) ?? (grade===null?undefined:grade==='good'?1:grade==='medium'?0.5:0), selected: [...session.selected], matched:{...(session.matched??{})}, ordered:[...(session.ordered??[])], draft: session.draft, files:{...(session.files??{})}
 });
 
 @Injectable({ providedIn: 'root' })
@@ -133,6 +164,8 @@ export class StudyService {
   readonly filtered = computed(() => this.questions().filter(q => this.matches(q, this.filters())));
   constructor() {
     try {
+      // Conserva solamente la preferencia visual del banco anterior.
+      try {const legacy=JSON.parse(localStorage.getItem('estudio-php-v1')??'null');if(legacy?.theme==='dark'||legacy?.theme==='light')this.theme.set(legacy.theme);}catch {}
       const storedFilters = this.readStored(filterPreferencesKey);
       if (storedFilters) {
         const previous = storedFilters as Partial<Filters>;
@@ -145,7 +178,7 @@ export class StudyService {
           units: units.length ? [...new Set(units)] : available,
           mode: previous.mode && Object.hasOwn(modeKinds, previous.mode) ? previous.mode : defaultFilters.mode,
           level: ['all','medio','alto'].includes(previous.level ?? '') ? previous.level! : 'all',
-          count: typeof previous.count === 'number' && [0,10,20,30].includes(previous.count) ? previous.count : 10,
+          count: typeof previous.count === 'number' && [0,10,20,30,50].includes(previous.count) ? previous.count : 10,
           source: ['all','audio','temario'].includes(previous.source ?? '') ? previous.source! : 'all',
           content: ['all','activities','theory'].includes(previous.content ?? '') ? previous.content! : 'all',
           weakOnly: previous.weakOnly === true,
@@ -161,7 +194,7 @@ export class StudyService {
       if (saved) {
         const state = saved;
         if (state.records && typeof state.records === 'object' && !Array.isArray(state.records)) this.records.set(this.readRecords(state.records));
-        if (Array.isArray(state.results)) this.results.set(state.results.filter((r: ExamResult) => r && typeof r.id === 'string' && Array.isArray(r.answers)));
+        if (Array.isArray(state.results)) this.results.set(state.results.filter((r: ExamResult) => r && typeof r.id === 'string' && Array.isArray(r.answers) && r.answers.length>0 && r.answers.every(a=>this.questions().some(q=>q.id===a.questionId))));
         if (state.reports && typeof state.reports === 'object' && !Array.isArray(state.reports)) {
           this.reports.set(this.readReports(state.reports));
         }
@@ -278,7 +311,7 @@ export class StudyService {
   selectSubject(id: string): void {
     const subject = findSubject(id);
     if (subject) {
-      this.filters.update(f => ({ ...f, subjectId: id, units: subject.themes.map(t => t.id), source: 'all', content: 'all', weakOnly: false, withImages: false, section:'all', pendingOnly:false }));
+      this.filters.update(f => ({ ...f, subjectId: id, units: subject.themes.map(t => t.id), subjectUnits:undefined, modalities:undefined, source: 'all', content: 'all', weakOnly: false, withImages: false, section:'all', pendingOnly:false }));
       this.persistFilters();
     }
   }
@@ -287,7 +320,8 @@ export class StudyService {
     this.persistFilters();
   }
   matches(q: Question, f: Filters): boolean {
-    if (q.subjectId !== f.subjectId || !f.units.includes(q.unit)) return false;
+    if (f.subjectUnits ? !f.subjectUnits[q.subjectId]?.includes(q.unit) : q.subjectId !== f.subjectId || !f.units.includes(q.unit)) return false;
+    if(f.modalities?.length && !f.modalities.some(mode=>matchesModality(q,mode)))return false;
     if (f.section && f.section !== 'all' && q.section !== f.section) return false;
     if (f.pendingOnly && this.record(q.id).seen > 0 && !this.record(q.id).starred) return false;
     if (!modeKinds[f.mode].includes(q.kind)) return false;
@@ -298,7 +332,7 @@ export class StudyService {
     if (f.content === 'theory' && q.activity) return false;
     if (f.withImages && !q.image) return false;
     if (f.weakOnly && !['bad', 'medium'].includes(this.record(q.id).lastGrade ?? '')) return false;
-    if (this.isDefective(q.id)) return false;
+    // Reporting a question does not remove it from the bank; it remains available for review.
     return true;
   }
   start(ids?: string[], config?: Filters): boolean {
@@ -318,6 +352,11 @@ export class StudyService {
     const chosenUnits = units.filter(unit => subject.themes.some(t => t.id === unit));
     if (!chosenUnits.length) return false;
     return this.start(undefined, { ...defaultFilters, subjectId, units: chosenUnits, mode, content, count: 10, weakOnly });
+  }
+  startFavorites():boolean {
+    const ids=this.questions().filter(q=>this.record(q.id).starred).map(q=>q.id);
+    const subjectUnits:Record<string,number[]>={despregamento:[1,2],dwcs:[1,2,3]};
+    return this.start(ids,{...defaultFilters,subjectUnits,count:0});
   }
   private updateSession(patch: Partial<ExamSession>): void {
     this.session.update(s => s ? { ...s, ...patch } : null);
@@ -352,14 +391,15 @@ export class StudyService {
     this.updateSession({ revealed: true });
     if (q.kind === 'single' || q.kind === 'multi' || q.kind === 'match' || q.kind === 'order') {
       const correct = q.kind==='match' ? q.pairs?.every(p=>s.matched?.[p.left]===p.right) : q.kind==='order' ? q.sequence?.every((v,i)=>this.orderItems()[i]===v) : q.correct.length === s.selected.length && q.correct.every(n => s.selected.includes(n));
-      this.grade(correct ? 'good' : 'bad');
+      const score=objectiveScore(q,s)??0; this.grade(score===1?'good':score>0?'medium':'bad');
     }
   }
   private submitStrict(s: ExamSession, q: Question): void {
     const test = ['single','multi','match','order'].includes(q.kind);
     const isBlank = q.kind==='match'?Object.keys(s.matched??{}).length===0:q.kind==='order'?false:test?s.selected.length===0:!s.draft.trim();
     const correct = q.kind==='match' ? q.pairs?.every(p=>s.matched?.[p.left]===p.right) : q.kind==='order' ? q.sequence?.every((v,i)=>this.orderItems()[i]===v) : q.correct.length === s.selected.length && q.correct.every(n => s.selected.includes(n));
-    const grade: Grade|null = isBlank || !test ? null : correct?'good':'bad';
+    const score=objectiveScore(q,s)??0;
+    const grade: Grade|null = isBlank || !test ? null : score===1?'good':score>0?'medium':'bad';
     const entry = cleanAnswer(q,s,grade,isBlank);
     const history=[...(s.history??[])];
     if(grade){
@@ -367,7 +407,7 @@ export class StudyService {
       this.updateRecord(q.id,{seen:before.seen+1,[grade]:before[grade]+1,lastGrade:grade,lastDate:new Date().toISOString(),lastDraft:s.draft});
       history.push({id:q.id,before});
     }
-    const next:ExamSession={...s,history,answers:[...(s.answers??[]),entry],good:s.good+ +(grade==='good'),bad:s.bad+ +(grade==='bad')};
+    const next:ExamSession={...s,history,answers:[...(s.answers??[]),entry],good:s.good+ +(grade==='good'),bad:s.bad+ +(grade==='bad'),medium:s.medium+ +(grade==='medium')};
     if(s.pointer+1>=s.ids.length)this.finish(next);
     else this.updateSession({...next,pointer:s.pointer+1,selected:[],matched:{},ordered:[],...this.draftState(s.ids[s.pointer+1]),hintLevel:0,revealed:false,graded:false,lastGrade:null});
   }
@@ -377,7 +417,7 @@ export class StudyService {
     if(!result || !answer || answer.grade || answer.skipped)return;
     const rec=this.record(questionId);
     this.updateRecord(questionId,{seen:rec.seen+1,[grade]:rec[grade]+1,lastGrade:grade,lastDate:new Date().toISOString(),lastDraft:answer.draft});
-    this.results.update(all=>all.map(r=>r.id!==resultId?r:{...r,[grade]:r[grade]+1,answers:r.answers.map(a=>a.questionId===questionId?{...a,grade}:a)}));
+    this.results.update(all=>all.map(r=>r.id!==resultId?r:{...r,[grade]:r[grade]+1,answers:r.answers.map(a=>a.questionId===questionId?{...a,grade,score:grade==='good'?1:grade==='medium'?0.5:0}:a)}));
     this.persist();
   }
   grade(grade: Grade): void {
@@ -407,9 +447,11 @@ export class StudyService {
   }
   next(): void {
     const s = this.session();
-    if (!s || !s.graded) return;
-    if (s.pointer + 1 >= s.ids.length) this.finish(s);
-    else this.updateSession({ pointer: s.pointer + 1, selected: [], matched:{}, ordered:[], ...this.draftState(s.ids[s.pointer+1]), hintLevel:0, revealed: false, graded: false, lastGrade: null });
+    if (!s || (!s.graded&&!s.revealed)) return;
+    const q=this.current();
+    const updated=!s.graded&&q?{...s,answers:[...(s.answers??[]),cleanAnswer(q,s,null,!s.draft.trim())]}:s;
+    if (s.pointer + 1 >= s.ids.length) this.finish(updated);
+    else this.updateSession({ answers:updated.answers, pointer: s.pointer + 1, selected: [], matched:{}, ordered:[], ...this.draftState(s.ids[s.pointer+1]), hintLevel:0, revealed: false, graded: false, lastGrade: null });
   }
   abandon(): void { this.session.set(null); this.persistSession(); }
   discardActiveExam(): void {
@@ -442,7 +484,7 @@ export class StudyService {
     if (data.reports && typeof data.reports === 'object' && !Array.isArray(data.reports)) {
       this.reports.set(this.readReports(data.reports));
     }
-    this.results.set(Array.isArray(data.results) ? data.results.filter((r: ExamResult) => r && typeof r.id === 'string' && Array.isArray(r.answers)) : []);
+    this.results.set(Array.isArray(data.results) ? data.results.filter((r: ExamResult) => r && typeof r.id === 'string' && Array.isArray(r.answers) && r.answers.length>0 && r.answers.every(a=>this.questions().some(q=>q.id===a.questionId))) : []);
     if (data.drafts && typeof data.drafts === 'object' && !Array.isArray(data.drafts)) this.drafts.set(this.readDrafts(data.drafts));
     if (data.theme === 'light' || data.theme === 'dark') this.theme.set(data.theme);
     this.abandon();
@@ -460,7 +502,7 @@ export class StudyService {
   private readReports(input: Record<string,unknown>): Record<string,QuestionReport> {
     const reports: Record<string,QuestionReport>={};
     for(const [id,value] of Object.entries(input)){
-      if(!value||typeof value!=='object'||Array.isArray(value))continue;
+      if(!this.questions().some(q=>q.id===id)||!value||typeof value!=='object'||Array.isArray(value))continue;
       const report=value as QuestionReport;
       reports[id]={...report,reason:report.reason??'otro',reasons:Array.isArray(report.reasons)?report.reasons:report.reason?[report.reason]:[],comment:typeof report.comment==='string'?report.comment:'',date:typeof report.date==='string'?report.date:'',status:report.status??'pendiente'};
     }
@@ -469,7 +511,7 @@ export class StudyService {
   private readDrafts(input: Record<string,unknown>): Record<string,SavedQuestionDraft> {
     const drafts: Record<string,SavedQuestionDraft>={};
     for(const [id,value] of Object.entries(input)){
-      if(!value||typeof value!=='object'||Array.isArray(value))continue;
+      if(!this.questions().some(q=>q.id===id)||!value||typeof value!=='object'||Array.isArray(value))continue;
       const candidate=value as Partial<SavedQuestionDraft>;
       const files=candidate.files&&typeof candidate.files==='object'&&!Array.isArray(candidate.files)?Object.fromEntries(Object.entries(candidate.files).filter(([,code])=>typeof code==='string')):{};
       drafts[id]={draft:typeof candidate.draft==='string'?candidate.draft:'',files};
@@ -479,7 +521,7 @@ export class StudyService {
   private readRecords(input: Record<string, unknown>): Record<string, AnswerRecord> {
     const records: Record<string, AnswerRecord> = {};
     for (const [id, value] of Object.entries(input)) {
-      if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+      if (!this.questions().some(q=>q.id===id) || !value || typeof value !== 'object' || Array.isArray(value)) continue;
       const raw = value as Partial<AnswerRecord>;
       const record = { ...defaultRecord(), ...raw };
       for (const key of ['seen','good','medium','bad'] as const) record[key] = typeof raw[key] === 'number' && Number.isFinite(raw[key]) ? Math.max(0,raw[key]!) : 0;

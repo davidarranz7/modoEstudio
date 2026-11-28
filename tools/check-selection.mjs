@@ -18,7 +18,7 @@ const seeded = seed => () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>
 const random = seeded(20261125);
 const options = { preparation: 'exam', priorityShare: 70, random, now: Date.parse('2026-11-25T12:00:00Z') };
 assert.equal(dwcs.length, 545);
-assert.equal(other.length, 181);
+assert.equal(other.length, 250);
 let sessions = 0;
 for (const unit of [1,2,3]) {
   const pool = dwcs.filter(question => question.unit === unit);

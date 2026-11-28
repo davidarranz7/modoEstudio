@@ -78,23 +78,12 @@
        @if(q.expectedOutput){<p><strong>Salida real del código:</strong></p><pre>{{q.expectedOutput}}</pre>}
        @if(q.exampleOutput && q.codeTask==='interpret'){<p><strong>Resultado del ejemplo:</strong></p><pre>{{q.exampleOutput}}</pre>}
        <p><strong>{{q.kind==='code'?'Solución de referencia':'Explicación y respuesta modelo'}}:</strong></p>
-       <pre>{{q.solution}}</pre>
+       @if((q.subjectId==='dwcs' || q.subjectId==='despregamento') && q.codeTask!=='write'){<app-dwcs-solution [solution]="q.solution"/>}@else{<pre>{{q.solution}}</pre>}
        @if(q.check){<p><strong>Para corregirte:</strong> {{q.check}}</p>}
        <app-question-source [question]="q"/>
       </section>
      }
-     <div class="simple-bank-flag-row">
-      <button type="button" class="simple-bank-flag" [class.marked]="isMarked(q.id)" [attr.aria-pressed]="isMarked(q.id)" (click)="toggleMark(q.id)">
-       {{isMarked(q.id)?'⚑ Marcada para revisar':'⚐ Marcar para revisar'}}
-      </button>
-     </div>
-     @if(isMarked(q.id)){
-      <label class="simple-bank-note">Motivo de revisión<select [value]="study.reports()[q.id]?.reason??'otro'" (change)="study.reportQuestion(q.id,[$any($event.target).value],study.reports()[q.id]?.comment??'')"><option value="otro">Observación general</option><option value="respuesta">Respuesta incorrecta</option><option value="respuesta-incompleta">Explicación insuficiente</option><option value="referencia">Referencia incorrecta</option><option value="imagen">Imagen incorrecta</option><option value="enunciado">Problema en el enunciado</option></select></label>
-      <label class="simple-bank-note">¿Qué falla? (opcional)
-       <textarea rows="2" maxlength="2000" placeholder="Ej.: la respuesta no corresponde al enunciado" [value]="study.reports()[q.id]?.comment??''" (change)="saveNote(q.id,$any($event.target).value)"></textarea>
-       <small>La nota se guarda al salir del campo.</small>
-      </label>
-     }
+     <app-question-report [questionId]="q.id"/>
     </article>
    } @empty {<div class="study-empty"><h2>No hay preguntas</h2><p>{{markedOnly()?'Aún no has marcado ninguna pregunta de este tema.':'Prueba otra búsqueda.'}}</p></div>}
   </div>

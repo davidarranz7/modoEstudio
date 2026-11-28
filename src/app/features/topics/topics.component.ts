@@ -1,3 +1,4 @@
+import { LauncherService } from '../../core/launcher.service';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { findSubject, Theme } from '../../core/subjects';
@@ -8,6 +9,7 @@ import { IconComponent } from '../../shared/icon.component';
 @Component({selector:'app-topics',standalone:true,imports:[HeaderComponent,IconComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./topics.component.html'})
 export class TopicsComponent {
   readonly router = inject(Router);
+  readonly launcher = inject(LauncherService);
   readonly route = inject(ActivatedRoute);
   readonly study = inject(StudyService);
   readonly subjectId = this.route.snapshot.paramMap.get('subjectId') ?? '';
@@ -20,8 +22,6 @@ export class TopicsComponent {
   openTheme(theme: Theme): void { void this.router.navigate(['/asignaturas', this.subjectId, 'temas', theme.id]); }
   openExam(): void {
     if (!this.subject) return;
-    if (this.study.hasActiveExam() && !window.confirm('Ya tienes un examen en curso. ¿Descartarlo para empezar esta práctica? Se retirarán sus resultados.')) return;
-    if (this.study.hasActiveExam()) this.study.discardActiveExam();
-    if (this.study.startQuick(this.subjectId, this.subject.themes.map(t=>t.id), 'mixed')) void this.router.navigateByUrl('/estudiar');
+    this.launcher.open(this.subjectId);
   }
 }

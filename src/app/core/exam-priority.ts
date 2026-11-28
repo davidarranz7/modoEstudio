@@ -1,5 +1,6 @@
 import type { Question } from './questions';
 
+export type ExamFocus = 'written' | 'practical' | 'support';
 export interface QuestionMetadata {
   unit: number;
   section: string;
@@ -9,9 +10,11 @@ export interface QuestionMetadata {
   modality: 'theory' | 'practice';
   difficulty: 'medio' | 'alto';
   classificationSource: string;
+  examFocus: ExamFocus;
 }
 
-/** Guidance supplied by the student. The 70/30 split is a study setting, never an official exam criterion. */
+/** Didactic frequency, not the teacher's grading weights. */
+export const DWCS_PRIORITY_SHARE = 75;
 export const DWCS_EXAM_GUIDANCE = {
   date: '2026-12-02', start: '15:00', latestEnd: '18:30',
   units: [
@@ -22,47 +25,65 @@ export const DWCS_EXAM_GUIDANCE = {
   source: 'Indicaciones de la profesora facilitadas por el alumno para la primera evaluación.'
 } as const;
 
-/** Classification is separate from the original academic content and makes its rules reviewable. */
+// Concept groups, not keyword matches in the question text: e.g. a question about
+// legal consent is not automatically an exam priority just because it mentions cookies.
+const writtenU1: Record<string, readonly string[]> = {
+  'Web estática y dinámica': ['static-dynamic','dynamic-benefits','dynamic-db'],
+  'Ejecución en cliente y servidor': ['thick','client','execution-location'],
+  'Servidores web y de aplicaciones': ['server-role','server-examples','app-examples','tomcat','apache-vs'],
+  'Lenguajes, tecnologías y plataformas servidor': ['server-languages','amp','platforms','jakarta','asp','cgi','java-web','jsp','mvc']
+};
+const writtenU3: Record<string, readonly string[]> = {
+  'HTTP sin estado y mantenimiento del estado': ['stateless','http-flow','state-comparison'],
+  'Cookies: definición y ciclo de vida': ['cookie-definition','cookie-cycle','headers-cookie','cookie-next'],
+  'Sesiones: definición y funcionamiento': ['session-definition','sid-cycle','session-start','session-auth','session-storage'],
+  'Mecanismos de autenticación': ['auth-mechanisms','mfa','oauth-oidc']
+};
+const practicalU3: Record<string, readonly string[]> = {
+  'Creación y eliminación de cookies': ['cookie-arguments','cookie-expiry','cookie-path','cookie-domain','cookie-flags','samesite','cookie-options','cookie-delete','headers-sent'],
+  'Añadir y eliminar variables de sesión': ['session-counter','session-unset','session-delete','logout','logout-incomplete'],
+  'Autenticación con JSON y hash de contraseña': ['hash-salt','hash-verify','hash-compare','hash-image','credentials','auth-files','auth-separation','flash','json','login-validation','login-null','login-session'],
+  'Redirecciones y autorización por roles': ['redirect','redirect-image','private','rbac','role-check']
+};
+function topicFor(group: string, mapping: Record<string, readonly string[]>): string | undefined {
+  return Object.keys(mapping).find(topic => mapping[topic].includes(group));
+}
 export function questionMetadata(question: Question): QuestionMetadata {
   const section = question.section ?? 'Sin apartado';
-  const text = `${section} ${question.prompt}`;
-  let high = false;
-  let topics: string[] = [section];
+  const group = (question.conceptGroup ?? '').replace(/^DWCS-U[123]-/, '');
+  let examFocus: ExamFocus = 'support';
+  let topic: string | undefined;
   if (question.subjectId === 'dwcs') {
     if (question.unit === 1) {
-      high = /^(?:2\.|3\.|4\.(?:1\.|2\.|3\.|4\.| Lado))/.test(section)
-        || /Cliente pesado \/ servidor pesado/.test(section);
-      if (/estática|dinámica/i.test(text)) topics = ['Web estática y dinámica'];
-      else if (/servidores web|servidores de aplicaciones/i.test(section)) topics = ['Servidores web y de aplicaciones'];
-      else if (/lenguajes|tecnologías|ejemplos/i.test(section)) topics = ['Lenguajes, tecnologías y plataformas servidor'];
-      else if (high) topics = ['Ejecución en cliente y servidor'];
+      topic = topicFor(group, writtenU1);
+      if (topic) examFocus = 'written';
     } else if (question.unit === 2) {
-      // Syntax, forms, arrays, user functions, PHPDoc, includes and scope are explicit practical skills.
-      high = /^1\.(?: PHP|[1-9]\.\s|1[0-9]\.\s|2[2-5]\.\s)/.test(section)
-        || /^(?:Actividad 2\.[34589]|Tarea 02\.1)/.test(section)
-        || /^Actividad 2\.2/.test(section);
-      if (/formulario|superglobal|taller/i.test(section)) topics = ['Formularios GET y POST'];
-      else if (/array|foreach|Actividad 2\.[34]/i.test(section)) topics = ['Arrays de una y dos dimensiones'];
-      else if (/PHPDoc|documentación/i.test(section)) topics = ['PHPDoc'];
-      else if (/include|require/i.test(section)) topics = ['Include y require'];
-      else if (/ámbito/i.test(section)) topics = ['Ámbito de variables'];
-      else if (/funciones definidas|Actividad 2\.8/i.test(section)) topics = ['Funciones de usuario'];
-      else if (high) topics = ['Sintaxis básica de PHP'];
+      const part = Number(/^1\.(\d+)\./.exec(section)?.[1] ?? 0);
+      if (part >= 11 && part <= 15) topic = 'Arrays de una y dos dimensiones';
+      else if (part >= 16 && part <= 19) topic = 'Formularios GET y POST';
+      else if (part === 22) topic = 'Funciones de usuario';
+      else if (part === 23) topic = 'PHPDoc';
+      else if (part === 24) topic = 'Include y require';
+      else if (part === 25) topic = 'Ámbito de variables';
+      else if ((part >= 1 && part <= 10 && part !== 7) || (section === '1. PHP' && group !== 'phpinfo')) topic = 'Sintaxis básica de PHP';
+      if (topic) examFocus = 'practical';
     } else if (question.unit === 3) {
-      high = /^(?:1\. HTTP|2\. Cookies|2\.[12]\.|3\.|4\.|5\.|Actividad 3\.|Tarea 03\.1)/.test(section);
-      if (/cookie/i.test(section) || /^Actividad 3\.1/.test(section)) topics = ['Cookies: definición, ciclo de vida, creación y eliminación'];
-      else if (/sesion|sesión|sesiones|cesta/i.test(section)) topics = ['Sesiones y mantenimiento del estado'];
-      else if (/autentic|login|validación|privada|cierre|autorización|roles/i.test(section)) topics = ['Autenticación, JSON, contraseñas y roles'];
-      else if (/HTTP/i.test(section)) topics = ['HTTP sin estado'];
+      topic = topicFor(group, writtenU3);
+      if (topic) examFocus = 'written';
+      else {
+        topic = topicFor(group, practicalU3);
+        if (topic) examFocus = 'practical';
+      }
     }
   }
+  const high = examFocus !== 'support';
   return {
-    unit: question.unit, section, topics, priority: high ? 'high' : 'normal',
-    teacherHighlighted: high,
+    unit: question.unit, section, topics: [topic ?? section], priority: high ? 'high' : 'normal',
+    teacherHighlighted: high, examFocus,
     modality: question.codeTask === 'write' || (question.kind === 'develop' && !!question.activity) ? 'practice' : 'theory',
     difficulty: question.level,
     classificationSource: question.subjectId === 'dwcs'
-      ? 'Clasificación didáctica por apartado según las indicaciones facilitadas por el alumno; no modifica el temario ni constituye una rúbrica oficial.'
+      ? 'Clasificación didáctica de los conocimientos de la guía de evaluación. written: prueba escrita; practical: fundamentos para la prueba práctica, no ejercicio ejecutable; support: resto del temario.'
       : 'Sin clasificación de prioridad académica para esta asignatura.'
   };
 }
