@@ -69,6 +69,10 @@
     }
   },
   "cli": {
-    "analytics": false
+    "analytics": false,
+    "cache": {
+      "enabled": true,
+      "path": "node_modules/.cache/angular"
+    }
   }
 }

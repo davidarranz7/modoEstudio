@@ -32,18 +32,7 @@
       "updateMode": "lazy",
       "resources": {
         "files": [
-          "/apuntes/**",
-          "/descargas/**"
-        ]
-      }
-    },
-    {
-      "name": "php-runtime",
-      "installMode": "lazy",
-      "updateMode": "lazy",
-      "resources": {
-        "files": [
-          "/php-runtime/**"
+          "/apuntes/**"
         ]
       }
     }

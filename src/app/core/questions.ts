@@ -18,6 +18,10 @@ export interface Question {
   correct: number[];
   code: string;
   check: string;
+  optionFeedback?: string[];
+  comparison?: { headers: string[]; rows: string[][] };
+  revision?: number;
+  previousVersion?: { revision: number; prompt: string; solution: string; options: string[]; correct: number[] };
   image?: string;
   activity?: string;
   codeTask?: 'write' | 'interpret';
@@ -25,6 +29,7 @@ export interface Question {
   exampleInput?: string;
   exampleOutput?: string;
   expectedOutput?: string;
+  expectedError?: string;
   imageCaption?: string;
   section?: string;
   reference?: string;
@@ -43,6 +48,14 @@ export interface Question {
 }
 
 export const QUESTIONS: Question[] = [...DESPREGAMENTO_QUESTIONS, ...DWCS_QUESTIONS];
+
+/** Saved attempts keep the statement and choices that were actually answered. */
+export function questionAtRevision(question: Question, revision = 1): Question {
+  const previous = question.previousVersion;
+  return previous && revision < (question.revision ?? 1)
+    ? { ...question, ...previous, previousVersion: undefined, optionFeedback: undefined, comparison: undefined, check: '' }
+    : question;
+}
 export const TYPE_NAMES: Record<QuestionKind,string> = {
   single: 'Test · una respuesta', multi: 'Test · varias respuestas',
   short: 'Respuesta breve', develop: 'Desarrollo', code: 'Código e interpretación', match: 'Relacionar conceptos', order: 'Ordenar pasos'

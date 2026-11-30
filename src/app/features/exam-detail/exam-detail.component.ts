@@ -1,3 +1,5 @@
+import {CodeSnippetComponent} from '../../shared/code-snippet.component';
+import {questionCodeLanguage} from '../../core/solution-format';
 import { DwcsSolutionComponent } from '../../shared/dwcs-solution.component';
 import { QuestionSourceComponent } from '../../shared/question-source.component';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
@@ -8,8 +10,9 @@ import { SUBJECTS, themeName } from '../../core/subjects';
 import { HeaderComponent } from '../../shared/header.component';
 import { IconComponent } from '../../shared/icon.component';
 const names:Record<ExamMode,string>={mixed:'Mixto',test:'Test',single:'Test único',multi:'Test múltiple',written:'Escrito',short:'Breves',develop:'Desarrollo',code:'Código',write:'Escribir código',interpret:'Interpretar código',match:'Relacionar',order:'Ordenar'};
-@Component({selector:'app-exam-detail',standalone:true,imports: [DwcsSolutionComponent,QuestionSourceComponent,HeaderComponent,IconComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./exam-detail.component.html'})
+@Component({selector:'app-exam-detail',standalone:true,imports: [CodeSnippetComponent,DwcsSolutionComponent,QuestionSourceComponent,HeaderComponent,IconComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./exam-detail.component.html'})
 export class ExamDetailComponent {
+  readonly codeLanguage=questionCodeLanguage;
   readonly router=inject(Router);
   readonly route=inject(ActivatedRoute);
   readonly study=inject(StudyService);
@@ -19,7 +22,7 @@ export class ExamDetailComponent {
   readonly themeName=themeName;
   readonly names=names;
   subjectName(subjectId:string):string {const ids=Object.entries(this.result()?.config.subjectUnits??{}).filter(([,units])=>units.length).map(([id])=>id);return ids.length>1?'Varias asignaturas':SUBJECTS.find(s=>s.id===subjectId)?.name??subjectId;}
-  question(id:string):Question|undefined {return this.study.questions().find(q=>q.id===id);}
+  question(answer:ExamAnswer):Question|undefined {return this.study.questionForAnswer(answer);}
   assess(id:string,grade:'good'|'medium'|'bad'):void {this.study.assessResult(this.id,id,grade);}
   accuracy(result:ExamResult):number {return examScore(result.answers,result.total);}
   toggle(id:string):void {this.expanded.update(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);}
@@ -32,7 +35,7 @@ export class ExamDetailComponent {
     if(this.study.hasActiveExam())this.study.discardActiveExam();
     const ids=result.answers.filter(a=>a.grade!=='good').map(a=>a.questionId);
     if(!ids.length)return;
-    const f={...result.config,units:[...result.config.units],count:ids.length,level:'all' as const,source:'all' as const,content:'all' as const,weakOnly:false,withImages:false};
+    const f={...result.config,units:[...result.config.units],count:ids.length,level:'all' as const,source:'all' as const,content:'all' as const,weakOnly:false,withImages:false,strict:false};
     if(this.study.start(ids,f))void this.router.navigateByUrl('/estudiar');
   }
 }

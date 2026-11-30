@@ -9,10 +9,10 @@
     <div class="section-title topic-title"><h2>Revisión pregunta a pregunta</h2><span>{{attempt.answers.length}} de {{attempt.total}}</span></div>
     <div class="exam-answer-list">
       @for(answer of attempt.answers;track $index){
-        @if(question(answer.questionId);as q){
+        @if(question(answer);as q){
           <div class="exam-review-item">
             <button type="button" class="exam-review-trigger" (click)="toggle(answer.questionId)" [attr.aria-expanded]="isExpanded(answer.questionId)">
-              <span class="review-grade" [class.good]="answer.grade==='good'" [class.bad]="answer.grade==='bad'||answer.skipped" [class.regular]="answer.grade==='medium'">{{answer.grade==='good'?'✓':answer.grade==='medium'?'–':'×'}}</span>
+              <span class="review-grade" [class.good]="answer.grade==='good'" [class.bad]="answer.grade==='bad'||answer.skipped" [class.regular]="answer.grade==='medium'">{{answer.grade===null&&!answer.skipped?'…':answer.grade==='good'?'✓':answer.grade==='medium'?'–':'×'}}</span>
               <span><strong>{{q.prompt}}</strong><small>Tema {{q.unit}} · {{gradeLabel(answer)}}</small></span><app-icon name="chevron" [size]="18"/>
             </button>
             @if(isExpanded(answer.questionId)){
@@ -23,7 +23,7 @@
                   <p class="exam-review-label">Ejemplo de entrada</p><p>{{q.exampleInput||'No especificado'}}</p>
                   <p class="exam-review-label">Resultado esperado para el ejemplo</p><pre>{{q.exampleOutput||'No especificado'}}</pre>
                 }
-                @if(q.code){<pre>{{q.code}}</pre>}
+                @if(q.code){<app-code-snippet [code]="q.code" [language]="codeLanguage(q)" label="Código de la pregunta" hint=""/>}
                 @if(q.kind==='single'||q.kind==='multi'){
                   <p class="exam-review-label">Tu respuesta</p><p>{{answer.selected.length?selectedOptions(q, answer):'Sin responder'}}</p>
                   <p class="exam-review-label">Respuesta correcta</p><p>{{correctOptions(q)}}</p>
@@ -34,10 +34,8 @@
                 @if(q.kind==='order'&&q.sequence){<p class="exam-review-label">Orden correcto</p>@for(step of q.sequence;track step){<p>{{$index+1}}. {{step}}</p>}}
                 @if(q.kind==='match' && q.pairs){<p class="exam-review-label">Tus relaciones</p>@for(pair of q.pairs;track pair.left){<p>{{pair.left}} → {{answer.matched?.[pair.left]||'Sin elegir'}}</p>}}
                 @if(q.kind==='order'){<p class="exam-review-label">Tu orden</p>@for(step of answer.ordered?.length?answer.ordered:[];track step){<p>{{$index+1}}. {{step}}</p>}}
-                @if(q.expectedOutput){<p class="exam-review-label">Salida o resultado de la ejecución</p><pre>{{q.expectedOutput}}</pre>}
-                <p class="exam-review-label">Explicación y solución</p>@if((q.subjectId==='dwcs' || q.subjectId==='despregamento') && q.codeTask!=='write'){<app-dwcs-solution [solution]="q.solution"/>}@else{<p class="answer-text">{{q.solution}}</p>}@if(answer.score!==undefined){<p>Puntuación: {{answer.score.toFixed(2)}} / 1</p>}
-                @if(answer.grade===null && !answer.skipped){<div class="exam-self-grade"><p>Evalúa tu respuesta usando la solución y los criterios:</p><button type="button" (click)="assess(answer.questionId,'bad')">Incorrecta</button><button type="button" (click)="assess(answer.questionId,'good')">Correcta</button></div>}
-                @if(q.check){<p class="exam-review-tip">Puntos clave: {{q.check}}</p>}
+                @if((q.subjectId==='dwcs' || q.subjectId==='despregamento') && q.codeTask!=='write'){<app-dwcs-solution [solution]="q.solution" [question]="q"/>}@else{<p class="answer-text">{{q.solution}}</p>}@if(answer.score!==undefined){<p>Puntuación: {{answer.score.toFixed(2)}} / 1</p>}
+                @if(answer.grade===null && !answer.skipped){<div class="exam-self-grade"><p>Compara tus ideas con la explicación y los criterios. No necesitas repetir su texto:</p><button type="button" (click)="assess(answer.questionId,'bad')">No lo sabía</button><button type="button" (click)="assess(answer.questionId,'medium')">Incompleta</button><button type="button" (click)="assess(answer.questionId,'good')">Bien explicada</button></div>}
                 <app-question-source [question]="q"/>
               </div>
             }

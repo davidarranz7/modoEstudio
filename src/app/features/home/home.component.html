@@ -1,5 +1,5 @@
 <main class="page page-home">
-  <div class="home-head"><div><span class="eyebrow">ESTUDIO</span><h1>¿Qué estudiamos hoy?</h1></div><button class="icon-button" type="button" aria-label="Ajustes" (click)="router.navigateByUrl('/ajustes')"><app-icon name="settings"/></button></div>
+  <div class="home-head"><div><span class="eyebrow">ESTUDIO</span><h1>¿Qué estudiamos hoy?</h1></div><div class="home-tools"><button class="icon-button" type="button" [attr.aria-label]="study.theme()==='dark'?'Activar modo claro':'Activar modo oscuro'" (click)="study.toggleTheme()"><app-icon [name]="study.theme()==='dark'?'sun':'moon'"/></button><button class="icon-button" type="button" aria-label="Ajustes" (click)="router.navigateByUrl('/ajustes')"><app-icon name="settings"/></button></div></div>
   @if(study.hasActiveExam()) {
     <section class="estudio-pending-home">
       <div class="estudio-pending-top"><span>EXAMEN PENDIENTE</span><small>{{study.session()!.pointer+1}} de {{study.session()!.ids.length}}</small></div>
@@ -8,7 +8,9 @@
       <div class="estudio-pending-actions"><button class="primary-button" type="button" (click)="continueExam()"><app-icon name="play" [size]="17"/>Continuar examen</button><button type="button" (click)="discardExam()">Descartar</button></div>
     </section>
   }
-  <section class="continue-card estudio-simulator-hero"><h2>Iniciar examen</h2><p>Elige los temas, tipos y número de preguntas.</p><button class="primary-button white" type="button" (click)="createSimulation()"><app-icon name="play" [size]="18"/>Nuevo simulacro</button></section>
+  <section class="continue-card estudio-simulator-hero"><h2>Prepara el examen teórico</h2><p>Practica con explicación o comprueba lo que sabes en un simulacro.</p><button class="primary-button white" type="button" (click)="createSimulation()"><app-icon name="play" [size]="18"/>Preparar sesión</button></section>
+  <button class="outline-button wide" type="button" (click)="router.navigateByUrl('/progreso')"><app-icon name="chart"/>Repasar mis fallos y ver progreso</button>
+  <button class="text-button" type="button" (click)="router.navigateByUrl('/examenes')">Historial y soluciones de mis exámenes</button>
   <button class="outline-button wide estudio-more" type="button" (click)="router.navigateByUrl('/asignaturas')"><app-icon name="layers"/>Estudiar por asignaturas</button>
   <button class="outline-button wide" type="button" (click)="router.navigateByUrl('/favoritas')">★ Preguntas favoritas</button>
   <button class="outline-button wide" type="button" (click)="router.navigateByUrl('/reportadas')">⚑ Preguntas reportadas ({{reportCount()}})</button>

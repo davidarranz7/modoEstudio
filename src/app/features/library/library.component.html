@@ -55,7 +55,7 @@
      @if(q.activity){<p class="library-activity-tag">{{q.activity}}</p>}
      <h3>{{q.prompt}}</h3>
      @if(q.scenario){<div class="simple-bank-context"><strong>Contexto</strong><p>{{q.scenario}}</p></div>}
-     @if(q.code){<div class="simple-bank-code"><span>Código del enunciado</span><pre>{{q.code}}</pre></div>}
+     @if(q.code){<app-code-snippet [code]="q.code" [language]="codeLanguage(q)" label="Código del enunciado" hint=""/>}
      @for(file of starterFiles(q);track file.name){<div class="simple-bank-code"><span>Archivo inicial: {{file.name}}</span><pre>{{file.code}}</pre></div>}
      @if(q.exampleInput){<div class="simple-bank-sample"><strong>Entrada de ejemplo:</strong> {{q.exampleInput}}</div>}
      @if(q.exampleOutput && q.codeTask!=='interpret'){<div class="simple-bank-sample"><strong>Resultado esperado:</strong><pre>{{q.exampleOutput}}</pre></div>}
@@ -75,11 +75,8 @@
        @if((q.kind==='single'||q.kind==='multi')&&q.correct.length){<p><strong>Respuesta correcta:</strong>  {{correctLabels(q)}}</p>}
        @if(q.kind==='match'&&q.pairs?.length){<p><strong>Correspondencias:</strong></p>@for(pair of q.pairs;track pair.left){<p>{{pair.left}} → {{pair.right}}</p>}}
        @if(q.kind==='order'&&q.sequence?.length){<p><strong>Orden correcto:</strong></p>@for(step of q.sequence;track step){<p>{{$index+1}}. {{step}}</p>}}
-       @if(q.expectedOutput){<p><strong>Salida real del código:</strong></p><pre>{{q.expectedOutput}}</pre>}
        @if(q.exampleOutput && q.codeTask==='interpret'){<p><strong>Resultado del ejemplo:</strong></p><pre>{{q.exampleOutput}}</pre>}
-       <p><strong>{{q.kind==='code'?'Solución de referencia':'Explicación y respuesta modelo'}}:</strong></p>
-       @if((q.subjectId==='dwcs' || q.subjectId==='despregamento') && q.codeTask!=='write'){<app-dwcs-solution [solution]="q.solution"/>}@else{<pre>{{q.solution}}</pre>}
-       @if(q.check){<p><strong>Para corregirte:</strong> {{q.check}}</p>}
+       @if((q.subjectId==='dwcs' || q.subjectId==='despregamento') && q.codeTask!=='write'){<app-dwcs-solution [solution]="q.solution" [question]="q"/>}@else{<pre>{{q.solution}}</pre>}
        <app-question-source [question]="q"/>
       </section>
      }

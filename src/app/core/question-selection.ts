@@ -27,14 +27,26 @@ export function selectQuestions(pool: readonly Question[], count: number, record
   const limit = count > 0 ? Math.min(Math.floor(count), unique.length) : unique.length;
   const random = options.random ?? Math.random;
   if (options.preparation !== 'exam' || !unique.every(question => question.subjectId === 'dwcs')) {
-    const ordered = shuffleQuestions(unique, random);
-    const groups = new Set<string>();
-    const first: Question[] = [], rest: Question[] = [];
-    for (const q of ordered) {
-      if(q.conceptGroup && groups.has(q.conceptGroup)) rest.push(q);
-      else { first.push(q); if(q.conceptGroup)groups.add(q.conceptGroup); }
+    const remaining=[...unique],selected:Question[]=[],groups=new Set<string>(),sections=new Map<string,number>(),units=new Map<string,number>();
+    const now=options.now??Date.now();
+    while(selected.length<limit){
+      const distinct=remaining.filter(q=>!groups.has(q.conceptGroup??q.id)),candidates=distinct.length?distinct:remaining;
+      const weights=candidates.map(q=>{
+        const record=records[q.id],rawDays=record?.lastDate?(now-Date.parse(record.lastDate))/86400000:30,days=Number.isFinite(rawDays)?Math.max(0,rawDays):30;
+        let need=!record?.seen?2.5:1+Math.min(days,60)/60;
+        if(record?.lastGrade==='bad')need+=4;
+        if(record?.lastGrade==='medium')need+=2;
+        if(record?.starred)need+=1.5;
+        if(record?.lastGrade==='good')need/=1+Math.min(record.good??0,8)*.2;
+        return need/((1+(sections.get(q.subjectId+':'+q.unit+':'+q.section)??0)*2)*(1+(units.get(q.subjectId+':'+q.unit)??0)*.5));
+      });
+      let point=Math.max(0,Math.min(.999999999,random()))*weights.reduce((a,b)=>a+b,0),choice=candidates[candidates.length-1];
+      for(let i=0;i<candidates.length;i++){point-=weights[i];if(point<0){choice=candidates[i];break;}}
+      selected.push(choice);remaining.splice(remaining.indexOf(choice),1);groups.add(choice.conceptGroup??choice.id);
+      const section=choice.subjectId+':'+choice.unit+':'+choice.section,unit=choice.subjectId+':'+choice.unit;
+      sections.set(section,(sections.get(section)??0)+1);units.set(unit,(units.get(unit)??0)+1);
     }
-    return [...first,...rest].slice(0,limit);
+    return selected;
   }
   const metadata = new Map(unique.map(q => [q.id, questionMetadata(q)]));
   const group = (q: Question) => q.conceptGroup ?? q.id;

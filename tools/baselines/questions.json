@@ -1,0 +1,3682 @@
+[
+  {
+    "id": "DES-R19-U1-001",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-cliente",
+    "sourcePage": 1
+  },
+  {
+    "id": "DES-R19-U1-002",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-cliente",
+    "sourcePage": 1
+  },
+  {
+    "id": "DES-R19-U1-003",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "match",
+    "conceptGroup": "U1-capas",
+    "sourcePage": 1
+  },
+  {
+    "id": "DES-R19-U1-004",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "U1-capas",
+    "sourcePage": 1
+  },
+  {
+    "id": "DES-R19-U1-005",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-capas",
+    "sourcePage": 1
+  },
+  {
+    "id": "DES-R19-U1-006",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-dinamica",
+    "sourcePage": 2
+  },
+  {
+    "id": "DES-R19-U1-007",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-dinamica",
+    "sourcePage": 2
+  },
+  {
+    "id": "DES-R19-U1-008",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-spa",
+    "sourcePage": 2
+  },
+  {
+    "id": "DES-R19-U1-009",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "multi",
+    "conceptGroup": "U1-spa",
+    "sourcePage": 2
+  },
+  {
+    "id": "DES-R19-U1-010",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "U1-spa",
+    "sourcePage": 2
+  },
+  {
+    "id": "DES-R19-U1-011",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-ssr",
+    "sourcePage": 3
+  },
+  {
+    "id": "DES-R19-U1-012",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-ssr",
+    "sourcePage": 3
+  },
+  {
+    "id": "DES-R19-U1-013",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-pwa",
+    "sourcePage": 3
+  },
+  {
+    "id": "DES-R19-U1-014",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-sw",
+    "sourcePage": 3
+  },
+  {
+    "id": "DES-R19-U1-015",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "multi",
+    "conceptGroup": "U1-sw",
+    "sourcePage": 3
+  },
+  {
+    "id": "DES-R19-U1-016",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "U1-sw",
+    "sourcePage": 3
+  },
+  {
+    "id": "DES-R19-U1-017",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-manifest",
+    "sourcePage": 4
+  },
+  {
+    "id": "DES-R19-U1-018",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-manifest",
+    "sourcePage": 4
+  },
+  {
+    "id": "DES-R19-U1-019",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-sw",
+    "sourcePage": 4
+  },
+  {
+    "id": "DES-R19-U1-020",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "match",
+    "conceptGroup": "U1-comparativa",
+    "sourcePage": 4
+  },
+  {
+    "id": "DES-R19-U1-021",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-ssr",
+    "sourcePage": 4
+  },
+  {
+    "id": "DES-R19-U1-022",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-micro",
+    "sourcePage": 5
+  },
+  {
+    "id": "DES-R19-U1-023",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-micro",
+    "sourcePage": 5
+  },
+  {
+    "id": "DES-R19-U1-024",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-micro",
+    "sourcePage": 5
+  },
+  {
+    "id": "DES-R19-U1-025",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "U1-micro-api",
+    "sourcePage": 6
+  },
+  {
+    "id": "DES-R19-U1-026",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-micro-api",
+    "sourcePage": 6
+  },
+  {
+    "id": "DES-R19-U1-027",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-vm",
+    "sourcePage": 7
+  },
+  {
+    "id": "DES-R19-U1-028",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-vm",
+    "sourcePage": 7
+  },
+  {
+    "id": "DES-R19-U1-029",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-kernel",
+    "sourcePage": 7
+  },
+  {
+    "id": "DES-R19-U1-030",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-kernel",
+    "sourcePage": 7
+  },
+  {
+    "id": "DES-R19-U1-031",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "U1-vm-container",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U1-032",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-vm-container",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U1-033",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-vm-container",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U1-034",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-image",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U1-035",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-image",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U1-036",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "match",
+    "conceptGroup": "U1-cloud",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U1-037",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-cloud",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U1-038",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-web",
+    "sourcePage": 9
+  },
+  {
+    "id": "DES-R19-U1-039",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "match",
+    "conceptGroup": "U1-web",
+    "sourcePage": 9
+  },
+  {
+    "id": "DES-R19-U1-040",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-php-web",
+    "sourcePage": 10
+  },
+  {
+    "id": "DES-R19-U1-041",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-php-web",
+    "sourcePage": 10
+  },
+  {
+    "id": "DES-R19-U1-042",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-web-app",
+    "sourcePage": 10
+  },
+  {
+    "id": "DES-R19-U1-043",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "U1-web-app",
+    "sourcePage": 10
+  },
+  {
+    "id": "DES-R19-U1-044",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "multi",
+    "conceptGroup": "U1-app-server",
+    "sourcePage": 11
+  },
+  {
+    "id": "DES-R19-U1-045",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "match",
+    "conceptGroup": "U1-app-server",
+    "sourcePage": 11
+  },
+  {
+    "id": "DES-R19-U1-046",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "U1-app-server",
+    "sourcePage": 11
+  },
+  {
+    "id": "DES-R19-U1-047",
+    "subjectId": "despregamento",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "U1-jakarta",
+    "sourcePage": 11
+  },
+  {
+    "id": "DES-R19-U2-001",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "order",
+    "conceptGroup": "U2-http",
+    "sourcePage": 1
+  },
+  {
+    "id": "DES-R19-U2-002",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-http",
+    "sourcePage": 1
+  },
+  {
+    "id": "DES-R19-U2-003",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "multi",
+    "conceptGroup": "U2-servers",
+    "sourcePage": 1
+  },
+  {
+    "id": "DES-R19-U2-004",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-cloudflare",
+    "sourcePage": 2
+  },
+  {
+    "id": "DES-R19-U2-005",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-cloudflare",
+    "sourcePage": 2
+  },
+  {
+    "id": "DES-R19-U2-006",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-install",
+    "sourcePage": 3
+  },
+  {
+    "id": "DES-R19-U2-007",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-install",
+    "sourcePage": 3
+  },
+  {
+    "id": "DES-R19-U2-008",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-service",
+    "sourcePage": 4
+  },
+  {
+    "id": "DES-R19-U2-009",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-reload",
+    "sourcePage": 4
+  },
+  {
+    "id": "DES-R19-U2-010",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-configtest",
+    "sourcePage": 5
+  },
+  {
+    "id": "DES-R19-U2-011",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-diagnostic",
+    "sourcePage": 5
+  },
+  {
+    "id": "DES-R19-U2-012",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "order",
+    "conceptGroup": "U2-apply",
+    "sourcePage": 5
+  },
+  {
+    "id": "DES-R19-U2-013",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "multi",
+    "conceptGroup": "U2-syntax",
+    "sourcePage": 5
+  },
+  {
+    "id": "DES-R19-U2-014",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-syntax-comment",
+    "sourcePage": 5
+  },
+  {
+    "id": "DES-R19-U2-015",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-configfiles",
+    "sourcePage": 6
+  },
+  {
+    "id": "DES-R19-U2-016",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-configfiles",
+    "sourcePage": 6
+  },
+  {
+    "id": "DES-R19-U2-017",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-site-enable",
+    "sourcePage": 6
+  },
+  {
+    "id": "DES-R19-U2-018",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-configfiles",
+    "sourcePage": 6
+  },
+  {
+    "id": "DES-R19-U2-019",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-enable",
+    "sourcePage": 7
+  },
+  {
+    "id": "DES-R19-U2-020",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-enable",
+    "sourcePage": 7
+  },
+  {
+    "id": "DES-R19-U2-021",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-vhost",
+    "sourcePage": 7
+  },
+  {
+    "id": "DES-R19-U2-022",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-vhost",
+    "sourcePage": 7
+  },
+  {
+    "id": "DES-R19-U2-023",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-listen",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U2-024",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-listen",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U2-025",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-roots",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U2-026",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-roots",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U2-027",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-index",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U2-028",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-index",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U2-029",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-error",
+    "sourcePage": 9
+  },
+  {
+    "id": "DES-R19-U2-030",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-error",
+    "sourcePage": 9
+  },
+  {
+    "id": "DES-R19-U2-031",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-alias",
+    "sourcePage": 9
+  },
+  {
+    "id": "DES-R19-U2-032",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-redirect",
+    "sourcePage": 9
+  },
+  {
+    "id": "DES-R19-U2-033",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-alias",
+    "sourcePage": 9
+  },
+  {
+    "id": "DES-R19-U2-034",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-options",
+    "sourcePage": 9
+  },
+  {
+    "id": "DES-R19-U2-035",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-options",
+    "sourcePage": 9
+  },
+  {
+    "id": "DES-R19-U2-036",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-blocks",
+    "sourcePage": 10
+  },
+  {
+    "id": "DES-R19-U2-037",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-blocks",
+    "sourcePage": 10
+  },
+  {
+    "id": "DES-R19-U2-038",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-directory-noindex",
+    "sourcePage": 10
+  },
+  {
+    "id": "DES-R19-U2-039",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-dirmatch",
+    "sourcePage": 10
+  },
+  {
+    "id": "DES-R19-U2-040",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-files",
+    "sourcePage": 11
+  },
+  {
+    "id": "DES-R19-U2-041",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-filesmatch",
+    "sourcePage": 11
+  },
+  {
+    "id": "DES-R19-U2-042",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-files-scope",
+    "sourcePage": 11
+  },
+  {
+    "id": "DES-R19-U2-043",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-location",
+    "sourcePage": 11
+  },
+  {
+    "id": "DES-R19-U2-044",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-location",
+    "sourcePage": 11
+  },
+  {
+    "id": "DES-R19-U2-045",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-require",
+    "sourcePage": 12
+  },
+  {
+    "id": "DES-R19-U2-046",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-context",
+    "sourcePage": 12
+  },
+  {
+    "id": "DES-R19-U2-047",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-context",
+    "sourcePage": 12
+  },
+  {
+    "id": "DES-R19-U2-048",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-vhost-dir",
+    "sourcePage": 14
+  },
+  {
+    "id": "DES-R19-U2-049",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-vhost-dir",
+    "sourcePage": 15
+  },
+  {
+    "id": "DES-R19-U2-050",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-vhost-dir",
+    "sourcePage": 16
+  },
+  {
+    "id": "DES-R19-U2-051",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-vhost-dir",
+    "sourcePage": 17
+  },
+  {
+    "id": "DES-R19-U2-052",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-modules",
+    "sourcePage": 18
+  },
+  {
+    "id": "DES-R19-U2-053",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-userdir",
+    "sourcePage": 18
+  },
+  {
+    "id": "DES-R19-U2-054",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-php-module",
+    "sourcePage": 18
+  },
+  {
+    "id": "DES-R19-U2-055",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-mod-enable",
+    "sourcePage": 19
+  },
+  {
+    "id": "DES-R19-U2-056",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "order",
+    "conceptGroup": "U2-mod-enable",
+    "sourcePage": 19
+  },
+  {
+    "id": "DES-R19-U2-057",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-crypto-properties",
+    "sourcePage": 20
+  },
+  {
+    "id": "DES-R19-U2-058",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-crypto-properties",
+    "sourcePage": 20
+  },
+  {
+    "id": "DES-R19-U2-059",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-crypto-types",
+    "sourcePage": 20
+  },
+  {
+    "id": "DES-R19-U2-060",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-crypto-types",
+    "sourcePage": 20
+  },
+  {
+    "id": "DES-R19-U2-061",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "order",
+    "conceptGroup": "U2-signature",
+    "sourcePage": 20
+  },
+  {
+    "id": "DES-R19-U2-062",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-signature",
+    "sourcePage": 20
+  },
+  {
+    "id": "DES-R19-U2-063",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-signature",
+    "sourcePage": 20
+  },
+  {
+    "id": "DES-R19-U2-064",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-certificate",
+    "sourcePage": 21
+  },
+  {
+    "id": "DES-R19-U2-065",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "multi",
+    "conceptGroup": "U2-certificate",
+    "sourcePage": 21
+  },
+  {
+    "id": "DES-R19-U2-066",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-ca",
+    "sourcePage": 21
+  },
+  {
+    "id": "DES-R19-U2-067",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-tls",
+    "sourcePage": 21
+  },
+  {
+    "id": "DES-R19-U2-068",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-tls",
+    "sourcePage": 21
+  },
+  {
+    "id": "DES-R19-U2-069",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-http-ports",
+    "sourcePage": 21
+  },
+  {
+    "id": "DES-R19-U2-070",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-ssl",
+    "sourcePage": 22
+  },
+  {
+    "id": "DES-R19-U2-071",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "order",
+    "conceptGroup": "U2-selfsigned",
+    "sourcePage": 22
+  },
+  {
+    "id": "DES-R19-U2-072",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-selfsigned",
+    "sourcePage": 22
+  },
+  {
+    "id": "DES-R19-U2-073",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-csr",
+    "sourcePage": 22
+  },
+  {
+    "id": "DES-R19-U2-074",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-openssl",
+    "sourcePage": 22
+  },
+  {
+    "id": "DES-R19-U2-075",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-openssl",
+    "sourcePage": 23
+  },
+  {
+    "id": "DES-R19-U2-076",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-nodes",
+    "sourcePage": 23
+  },
+  {
+    "id": "DES-R19-U2-077",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-san",
+    "sourcePage": 24
+  },
+  {
+    "id": "DES-R19-U2-078",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-key-cert",
+    "sourcePage": 24
+  },
+  {
+    "id": "DES-R19-U2-079",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "order",
+    "conceptGroup": "U2-basic",
+    "sourcePage": 25
+  },
+  {
+    "id": "DES-R19-U2-080",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-basic",
+    "sourcePage": 25
+  },
+  {
+    "id": "DES-R19-U2-081",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-basic",
+    "sourcePage": 25
+  },
+  {
+    "id": "DES-R19-U2-082",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-provider",
+    "sourcePage": 25
+  },
+  {
+    "id": "DES-R19-U2-083",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-ldap-intro",
+    "sourcePage": 26
+  },
+  {
+    "id": "DES-R19-U2-084",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-auth-vs-authz",
+    "sourcePage": 27
+  },
+  {
+    "id": "DES-R19-U2-085",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-auth-vs-authz",
+    "sourcePage": 27
+  },
+  {
+    "id": "DES-R19-U2-086",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-require-user",
+    "sourcePage": 27
+  },
+  {
+    "id": "DES-R19-U2-087",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-require-group",
+    "sourcePage": 27
+  },
+  {
+    "id": "DES-R19-U2-088",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-require-ip",
+    "sourcePage": 27
+  },
+  {
+    "id": "DES-R19-U2-089",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-auth-vs-authz",
+    "sourcePage": 27
+  },
+  {
+    "id": "DES-R19-U2-090",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-limit",
+    "sourcePage": 28
+  },
+  {
+    "id": "DES-R19-U2-091",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-limit",
+    "sourcePage": 28
+  },
+  {
+    "id": "DES-R19-U2-092",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-limit",
+    "sourcePage": 28
+  },
+  {
+    "id": "DES-R19-U2-093",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-logs",
+    "sourcePage": 29
+  },
+  {
+    "id": "DES-R19-U2-094",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-logs",
+    "sourcePage": 29
+  },
+  {
+    "id": "DES-R19-U2-095",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-logformat",
+    "sourcePage": 29
+  },
+  {
+    "id": "DES-R19-U2-096",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-log-fields",
+    "sourcePage": 30
+  },
+  {
+    "id": "DES-R19-U2-097",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-log-case200",
+    "sourcePage": 30
+  },
+  {
+    "id": "DES-R19-U2-098",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-log-case401",
+    "sourcePage": 30
+  },
+  {
+    "id": "DES-R19-U2-099",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-log-headers",
+    "sourcePage": 30
+  },
+  {
+    "id": "DES-R19-U2-100",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-monitor-tools",
+    "sourcePage": 31
+  },
+  {
+    "id": "DES-R19-U2-101",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-monitor-tools",
+    "sourcePage": 31
+  },
+  {
+    "id": "DES-R19-U2-102",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-mpm",
+    "sourcePage": 31
+  },
+  {
+    "id": "DES-R19-U2-103",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-mpm",
+    "sourcePage": 31
+  },
+  {
+    "id": "DES-R19-U2-104",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-busy-idle",
+    "sourcePage": 31
+  },
+  {
+    "id": "DES-R19-U2-105",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-prefork-config",
+    "sourcePage": 32
+  },
+  {
+    "id": "DES-R19-U2-106",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-child-limit",
+    "sourcePage": 32
+  },
+  {
+    "id": "DES-R19-U2-107",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-prefork-config",
+    "sourcePage": 32
+  },
+  {
+    "id": "DES-R19-U2-108",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-status-fields",
+    "sourcePage": 32
+  },
+  {
+    "id": "DES-R19-U2-109",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-scoreboard",
+    "sourcePage": 32
+  },
+  {
+    "id": "DES-R19-U2-110",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-status-image",
+    "sourcePage": 33
+  },
+  {
+    "id": "DES-R19-U2-111",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-loadmodule",
+    "sourcePage": 34
+  },
+  {
+    "id": "DES-R19-U2-112",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-override",
+    "sourcePage": 34
+  },
+  {
+    "id": "DES-R19-U2-113",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-override",
+    "sourcePage": 34
+  },
+  {
+    "id": "DES-R19-U2-114",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-htaccess-scope",
+    "sourcePage": 35
+  },
+  {
+    "id": "DES-R19-U2-115",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-override-categories",
+    "sourcePage": 35
+  },
+  {
+    "id": "DES-R19-U2-116",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-override-auth",
+    "sourcePage": 36
+  },
+  {
+    "id": "DES-R19-U2-117",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-override-auth",
+    "sourcePage": 36
+  },
+  {
+    "id": "DES-R19-U2-118",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-maxworkers",
+    "sourcePage": 36
+  },
+  {
+    "id": "DES-R19-U2-119",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-maxworkers",
+    "sourcePage": 36
+  },
+  {
+    "id": "DES-R19-U2-120",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-keepalive",
+    "sourcePage": 37
+  },
+  {
+    "id": "DES-R19-U2-121",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-keepalive",
+    "sourcePage": 37
+  },
+  {
+    "id": "DES-R19-U2-122",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-keepalive",
+    "sourcePage": 37
+  },
+  {
+    "id": "DES-R19-U2-123",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-compression",
+    "sourcePage": 37
+  },
+  {
+    "id": "DES-R19-U2-124",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-compression-headers",
+    "sourcePage": 37
+  },
+  {
+    "id": "DES-R19-U2-125",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-compression",
+    "sourcePage": 37
+  },
+  {
+    "id": "DES-R19-U2-126",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-cache",
+    "sourcePage": 38
+  },
+  {
+    "id": "DES-R19-U2-127",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-cache",
+    "sourcePage": 38
+  },
+  {
+    "id": "DES-R19-U2-128",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-expires",
+    "sourcePage": 38
+  },
+  {
+    "id": "DES-R19-U2-129",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-cache-duration",
+    "sourcePage": 38
+  },
+  {
+    "id": "DES-R19-U2-130",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-body",
+    "sourcePage": 38
+  },
+  {
+    "id": "DES-R19-U2-131",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-body",
+    "sourcePage": 38
+  },
+  {
+    "id": "DES-R19-U2-132",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-security",
+    "sourcePage": 39
+  },
+  {
+    "id": "DES-R19-U2-133",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "multi",
+    "conceptGroup": "U2-security",
+    "sourcePage": 39
+  },
+  {
+    "id": "DES-R19-U2-134",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-ldap-url",
+    "sourcePage": 39
+  },
+  {
+    "id": "DES-R19-U2-135",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-ldap-ports",
+    "sourcePage": 39
+  },
+  {
+    "id": "DES-R19-U2-136",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-ldap-dn",
+    "sourcePage": 40
+  },
+  {
+    "id": "DES-R19-U2-137",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-ldap-dn",
+    "sourcePage": 40
+  },
+  {
+    "id": "DES-R19-U2-138",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-ldap-scope",
+    "sourcePage": 40
+  },
+  {
+    "id": "DES-R19-U2-139",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-ldap-scope",
+    "sourcePage": 40
+  },
+  {
+    "id": "DES-R19-U2-140",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-ldap-filter",
+    "sourcePage": 40
+  },
+  {
+    "id": "DES-R19-U2-141",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-ldap-bind",
+    "sourcePage": 41
+  },
+  {
+    "id": "DES-R19-U2-142",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-ldap-bind",
+    "sourcePage": 41
+  },
+  {
+    "id": "DES-R19-U2-143",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-ldap-full",
+    "sourcePage": 42
+  },
+  {
+    "id": "DES-R19-U2-144",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "multi",
+    "conceptGroup": "U2-ldap-full",
+    "sourcePage": 42
+  },
+  {
+    "id": "DES-R19-U2-145",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-index",
+    "sourcePage": 8
+  },
+  {
+    "id": "DES-R19-U2-146",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-configfiles",
+    "sourcePage": 6
+  },
+  {
+    "id": "DES-R19-U2-147",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-log-fields",
+    "sourcePage": 30
+  },
+  {
+    "id": "DES-R19-U2-148",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "U2-prefork-config",
+    "sourcePage": 32
+  },
+  {
+    "id": "DES-R19-U2-149",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-directory-noindex",
+    "sourcePage": 10
+  },
+  {
+    "id": "DES-R19-U2-150",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-directory-noindex",
+    "sourcePage": 10
+  },
+  {
+    "id": "DES-R19-U2-151",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-directory-noindex",
+    "sourcePage": 10
+  },
+  {
+    "id": "DES-R19-U2-152",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-filesmatch",
+    "sourcePage": 11
+  },
+  {
+    "id": "DES-R19-U2-153",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "U2-vhost-dir",
+    "sourcePage": 17
+  },
+  {
+    "id": "DES-R19-U2-154",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "U2-auth-provider-modules",
+    "sourcePage": 25
+  },
+  {
+    "id": "DES-R19-U2-155",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "U2-require-user",
+    "sourcePage": 27
+  },
+  {
+    "id": "DES-R19-U2-156",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-log-identd",
+    "sourcePage": 30
+  },
+  {
+    "id": "DES-R19-U2-157",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-prefork-config",
+    "sourcePage": 32
+  },
+  {
+    "id": "DES-R19-U2-158",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-expires",
+    "sourcePage": 38
+  },
+  {
+    "id": "DES-R19-U2-159",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-body",
+    "sourcePage": 38
+  },
+  {
+    "id": "DES-R19-U2-160",
+    "subjectId": "despregamento",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "U2-ldap-scope",
+    "sourcePage": 40
+  },
+  {
+    "id": "DWCS-R20-U1-001",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-arpanet",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U1-002",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-standards",
+    "sourcePage": 2
+  },
+  {
+    "id": "DWCS-R20-U1-003",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-dns",
+    "sourcePage": 2
+  },
+  {
+    "id": "DWCS-R20-U1-004",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "match",
+    "conceptGroup": "DWCS-U1-www",
+    "sourcePage": 2
+  },
+  {
+    "id": "DWCS-R20-U1-005",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U1-tcpip",
+    "sourcePage": 2
+  },
+  {
+    "id": "DWCS-R20-U1-006",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-tcpudp",
+    "sourcePage": 3
+  },
+  {
+    "id": "DWCS-R20-U1-007",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "match",
+    "conceptGroup": "DWCS-U1-protocols-a",
+    "sourcePage": 4
+  },
+  {
+    "id": "DWCS-R20-U1-008",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "match",
+    "conceptGroup": "DWCS-U1-protocols-b",
+    "sourcePage": 4
+  },
+  {
+    "id": "DWCS-R20-U1-009",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U1-thick",
+    "sourcePage": 5
+  },
+  {
+    "id": "DWCS-R20-U1-010",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-thick",
+    "sourcePage": 5
+  },
+  {
+    "id": "DWCS-R20-U1-011",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U1-static-dynamic",
+    "sourcePage": 6
+  },
+  {
+    "id": "DWCS-R20-U1-012",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U1-static-dynamic",
+    "sourcePage": 6
+  },
+  {
+    "id": "DWCS-R20-U1-013",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-dynamic-benefits",
+    "sourcePage": 6
+  },
+  {
+    "id": "DWCS-R20-U1-014",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-dynamic-db",
+    "sourcePage": 6
+  },
+  {
+    "id": "DWCS-R20-U1-040",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U1-static-dynamic",
+    "sourcePage": 6
+  },
+  {
+    "id": "DWCS-R20-U1-042",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U1-dynamic-benefits",
+    "sourcePage": 6
+  },
+  {
+    "id": "DWCS-R20-U1-015",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-client",
+    "sourcePage": 7
+  },
+  {
+    "id": "DWCS-R20-U1-016",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U1-client",
+    "sourcePage": 7
+  },
+  {
+    "id": "DWCS-R20-U1-017",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U1-server-role",
+    "sourcePage": 7
+  },
+  {
+    "id": "DWCS-R20-U1-018",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-server-role",
+    "sourcePage": 7
+  },
+  {
+    "id": "DWCS-R20-U1-019",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "match",
+    "conceptGroup": "DWCS-U1-server-examples",
+    "sourcePage": 8
+  },
+  {
+    "id": "DWCS-R20-U1-020",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-tomcat",
+    "sourcePage": 8
+  },
+  {
+    "id": "DWCS-R20-U1-021",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-tomcat",
+    "sourcePage": 8
+  },
+  {
+    "id": "DWCS-R20-U1-022",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-apache-vs",
+    "sourcePage": 8
+  },
+  {
+    "id": "DWCS-R20-U1-043",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U1-server-examples",
+    "sourcePage": 8
+  },
+  {
+    "id": "DWCS-R20-U1-044",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U1-app-examples",
+    "sourcePage": 8
+  },
+  {
+    "id": "DWCS-R20-U1-023",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U1-server-languages",
+    "sourcePage": 9
+  },
+  {
+    "id": "DWCS-R20-U1-024",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-server-languages",
+    "sourcePage": 9
+  },
+  {
+    "id": "DWCS-R20-U1-045",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-server-languages",
+    "sourcePage": 9
+  },
+  {
+    "id": "DWCS-R20-U1-025",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-amp",
+    "sourcePage": 10
+  },
+  {
+    "id": "DWCS-R20-U1-026",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-amp",
+    "sourcePage": 10
+  },
+  {
+    "id": "DWCS-R20-U1-027",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U1-platforms",
+    "sourcePage": 10
+  },
+  {
+    "id": "DWCS-R20-U1-028",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-jakarta",
+    "sourcePage": 10
+  },
+  {
+    "id": "DWCS-R20-U1-029",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-asp",
+    "sourcePage": 10
+  },
+  {
+    "id": "DWCS-R20-U1-046",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "match",
+    "conceptGroup": "DWCS-U1-platforms",
+    "sourcePage": 10
+  },
+  {
+    "id": "DWCS-R20-U1-030",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U1-cgi",
+    "sourcePage": 11
+  },
+  {
+    "id": "DWCS-R20-U1-031",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-java-web",
+    "sourcePage": 11
+  },
+  {
+    "id": "DWCS-R20-U1-047",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-cgi",
+    "sourcePage": 11
+  },
+  {
+    "id": "DWCS-R20-U1-032",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-jsp",
+    "sourcePage": 12
+  },
+  {
+    "id": "DWCS-R20-U1-033",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U1-getpost",
+    "sourcePage": 12
+  },
+  {
+    "id": "DWCS-R20-U1-034",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-getpost",
+    "sourcePage": 12
+  },
+  {
+    "id": "DWCS-R20-U1-041",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-get-image",
+    "sourcePage": 12
+  },
+  {
+    "id": "DWCS-R20-U1-037",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U1-mvc",
+    "sourcePage": 14
+  },
+  {
+    "id": "DWCS-R20-U1-038",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-mvc",
+    "sourcePage": 14
+  },
+  {
+    "id": "DWCS-R20-U1-039",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-tools",
+    "sourcePage": 14
+  },
+  {
+    "id": "DWCS-R20-U1-035",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-post-security",
+    "sourcePage": 15
+  },
+  {
+    "id": "DWCS-R20-U1-036",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-post-reload",
+    "sourcePage": 15
+  },
+  {
+    "id": "DWCS-R20-U1-048",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-upload-post",
+    "sourcePage": 15
+  },
+  {
+    "id": "DWCS-R20-U1-049",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-static-dynamic",
+    "sourcePage": 6
+  },
+  {
+    "id": "DWCS-R20-U1-050",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "single",
+    "conceptGroup": "DWCS-U1-execution-location",
+    "sourcePage": 7
+  },
+  {
+    "id": "DWCS-R20-U1-051",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "short",
+    "conceptGroup": "DWCS-U1-server-examples",
+    "sourcePage": 8
+  },
+  {
+    "id": "DWCS-R20-U1-052",
+    "subjectId": "dwcs",
+    "unit": 1,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U1-server-languages",
+    "sourcePage": 9
+  },
+  {
+    "id": "DWCS-R20-U2-001",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-php",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U2-002",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-phpinfo",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U2-003",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-tags",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U2-004",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-case",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U2-005",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-isset",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U2-006",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-isset",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U2-007",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-copy",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U2-101",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-isset",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U2-115",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-semicolon",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U2-008",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "DWCS-U2-comments",
+    "sourcePage": 2
+  },
+  {
+    "id": "DWCS-R20-U2-009",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-types",
+    "sourcePage": 2
+  },
+  {
+    "id": "DWCS-R20-U2-010",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-juggling",
+    "sourcePage": 3
+  },
+  {
+    "id": "DWCS-R20-U2-011",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-casts",
+    "sourcePage": 3
+  },
+  {
+    "id": "DWCS-R20-U2-012",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-numeric",
+    "sourcePage": 3
+  },
+  {
+    "id": "DWCS-R20-U2-013",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-constant",
+    "sourcePage": 5
+  },
+  {
+    "id": "DWCS-R20-U2-014",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-print",
+    "sourcePage": 5
+  },
+  {
+    "id": "DWCS-R20-U2-015",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-printf",
+    "sourcePage": 5
+  },
+  {
+    "id": "DWCS-R20-U2-016",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-quotes",
+    "sourcePage": 6
+  },
+  {
+    "id": "DWCS-R20-U2-017",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-interpolation",
+    "sourcePage": 7
+  },
+  {
+    "id": "DWCS-R20-U2-018",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "DWCS-U2-style",
+    "sourcePage": 8
+  },
+  {
+    "id": "DWCS-R20-U2-019",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-strict-comparison",
+    "sourcePage": 9
+  },
+  {
+    "id": "DWCS-R20-U2-020",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-strict-comparison",
+    "sourcePage": 9
+  },
+  {
+    "id": "DWCS-R20-U2-116",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-arithmetic",
+    "sourcePage": 9
+  },
+  {
+    "id": "DWCS-R20-U2-021",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-increments",
+    "sourcePage": 10
+  },
+  {
+    "id": "DWCS-R20-U2-117",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-logical",
+    "sourcePage": 10
+  },
+  {
+    "id": "DWCS-R20-U2-022",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-precedence",
+    "sourcePage": 11
+  },
+  {
+    "id": "DWCS-R20-U2-023",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-spaceship",
+    "sourcePage": 11
+  },
+  {
+    "id": "DWCS-R20-U2-024",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-null-elvis",
+    "sourcePage": 11
+  },
+  {
+    "id": "DWCS-R20-U2-025",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-null-elvis",
+    "sourcePage": 11
+  },
+  {
+    "id": "DWCS-R20-U2-114",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-precedence",
+    "sourcePage": 11
+  },
+  {
+    "id": "DWCS-R20-U2-026",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-ternary",
+    "sourcePage": 12
+  },
+  {
+    "id": "DWCS-R20-U2-027",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "DWCS-U2-structured",
+    "sourcePage": 13
+  },
+  {
+    "id": "DWCS-R20-U2-028",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-dangling-else",
+    "sourcePage": 16
+  },
+  {
+    "id": "DWCS-R20-U2-029",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-elseif",
+    "sourcePage": 17
+  },
+  {
+    "id": "DWCS-R20-U2-030",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-while",
+    "sourcePage": 18
+  },
+  {
+    "id": "DWCS-R20-U2-031",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-while",
+    "sourcePage": 18
+  },
+  {
+    "id": "DWCS-R20-U2-032",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-for",
+    "sourcePage": 20
+  },
+  {
+    "id": "DWCS-R20-U2-033",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-switch",
+    "sourcePage": 21
+  },
+  {
+    "id": "DWCS-R20-U2-034",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-switch-choice",
+    "sourcePage": 23
+  },
+  {
+    "id": "DWCS-R20-U2-035",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-alt-syntax",
+    "sourcePage": 24
+  },
+  {
+    "id": "DWCS-R20-U2-036",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-break-continue",
+    "sourcePage": 25
+  },
+  {
+    "id": "DWCS-R20-U2-037",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-break-level",
+    "sourcePage": 25
+  },
+  {
+    "id": "DWCS-R20-U2-038",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-arrays",
+    "sourcePage": 27
+  },
+  {
+    "id": "DWCS-R20-U2-039",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-array-keys",
+    "sourcePage": 30
+  },
+  {
+    "id": "DWCS-R20-U2-118",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-print-r",
+    "sourcePage": 31
+  },
+  {
+    "id": "DWCS-R20-U2-040",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-unset-array",
+    "sourcePage": 32
+  },
+  {
+    "id": "DWCS-R20-U2-041",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-key-null",
+    "sourcePage": 34
+  },
+  {
+    "id": "DWCS-R20-U2-042",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "DWCS-U2-array-functions",
+    "sourcePage": 34
+  },
+  {
+    "id": "DWCS-R20-U2-102",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-key-null",
+    "sourcePage": 34
+  },
+  {
+    "id": "DWCS-R20-U2-043",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-merge-diff",
+    "sourcePage": 35
+  },
+  {
+    "id": "DWCS-R20-U2-044",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-range",
+    "sourcePage": 36
+  },
+  {
+    "id": "DWCS-R20-U2-045",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-php-version-array",
+    "sourcePage": 36
+  },
+  {
+    "id": "DWCS-R20-U2-046",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-foreach",
+    "sourcePage": 38
+  },
+  {
+    "id": "DWCS-R20-U2-103",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U2-sparse",
+    "sourcePage": 38
+  },
+  {
+    "id": "DWCS-R20-U2-047",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-sparse",
+    "sourcePage": 40
+  },
+  {
+    "id": "DWCS-R20-U2-048",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-matrix-access",
+    "sourcePage": 42
+  },
+  {
+    "id": "DWCS-R20-U2-049",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-irregular",
+    "sourcePage": 43
+  },
+  {
+    "id": "DWCS-R20-U2-050",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-matrix-create",
+    "sourcePage": 45
+  },
+  {
+    "id": "DWCS-R20-U2-051",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-matrix-traverse",
+    "sourcePage": 46
+  },
+  {
+    "id": "DWCS-R20-U2-052",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "DWCS-U2-superglobals",
+    "sourcePage": 48
+  },
+  {
+    "id": "DWCS-R20-U2-053",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-superglobals",
+    "sourcePage": 48
+  },
+  {
+    "id": "DWCS-R20-U2-058",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-request-method",
+    "sourcePage": 50
+  },
+  {
+    "id": "DWCS-R20-U2-054",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-form-attributes",
+    "sourcePage": 51
+  },
+  {
+    "id": "DWCS-R20-U2-055",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-form-attributes",
+    "sourcePage": 51
+  },
+  {
+    "id": "DWCS-R20-U2-119",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-get-data",
+    "sourcePage": 51
+  },
+  {
+    "id": "DWCS-R20-U2-056",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-self-post",
+    "sourcePage": 54
+  },
+  {
+    "id": "DWCS-R20-U2-104",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U2-self-post",
+    "sourcePage": 54
+  },
+  {
+    "id": "DWCS-R20-U2-057",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-form-types",
+    "sourcePage": 55
+  },
+  {
+    "id": "DWCS-R20-U2-059",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-multi-form",
+    "sourcePage": 57
+  },
+  {
+    "id": "DWCS-R20-U2-105",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-multi-form",
+    "sourcePage": 57
+  },
+  {
+    "id": "DWCS-R20-U2-060",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-multi-form",
+    "sourcePage": 58
+  },
+  {
+    "id": "DWCS-R20-U2-061",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U2-escaping",
+    "sourcePage": 61
+  },
+  {
+    "id": "DWCS-R20-U2-062",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-escaping",
+    "sourcePage": 61
+  },
+  {
+    "id": "DWCS-R20-U2-106",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-escaping",
+    "sourcePage": 61
+  },
+  {
+    "id": "DWCS-R20-U2-063",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-escape-flags",
+    "sourcePage": 62
+  },
+  {
+    "id": "DWCS-R20-U2-064",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-upload-form",
+    "sourcePage": 65
+  },
+  {
+    "id": "DWCS-R20-U2-120",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-upload-form",
+    "sourcePage": 65
+  },
+  {
+    "id": "DWCS-R20-U2-065",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "DWCS-U2-upload-fields",
+    "sourcePage": 67
+  },
+  {
+    "id": "DWCS-R20-U2-107",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-upload-many",
+    "sourcePage": 67
+  },
+  {
+    "id": "DWCS-R20-U2-121",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-upload-full-path",
+    "sourcePage": 67
+  },
+  {
+    "id": "DWCS-R20-U2-108",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U2-upload-valid",
+    "sourcePage": 68
+  },
+  {
+    "id": "DWCS-R20-U2-066",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-upload-move",
+    "sourcePage": 70
+  },
+  {
+    "id": "DWCS-R20-U2-067",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-ini",
+    "sourcePage": 73
+  },
+  {
+    "id": "DWCS-R20-U2-068",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-ini-local",
+    "sourcePage": 75
+  },
+  {
+    "id": "DWCS-R20-U2-109",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-ini-local",
+    "sourcePage": 75
+  },
+  {
+    "id": "DWCS-R20-U2-069",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-errors",
+    "sourcePage": 76
+  },
+  {
+    "id": "DWCS-R20-U2-070",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-error-mask",
+    "sourcePage": 76
+  },
+  {
+    "id": "DWCS-R20-U2-071",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-upload-limits",
+    "sourcePage": 77
+  },
+  {
+    "id": "DWCS-R20-U2-072",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "match",
+    "conceptGroup": "DWCS-U2-ini-misc",
+    "sourcePage": 77
+  },
+  {
+    "id": "DWCS-R20-U2-073",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U2-function-design",
+    "sourcePage": 80
+  },
+  {
+    "id": "DWCS-R20-U2-074",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-defaults",
+    "sourcePage": 81
+  },
+  {
+    "id": "DWCS-R20-U2-075",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-return-echo",
+    "sourcePage": 81
+  },
+  {
+    "id": "DWCS-R20-U2-076",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-return-echo",
+    "sourcePage": 81
+  },
+  {
+    "id": "DWCS-R20-U2-110",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-return-echo",
+    "sourcePage": 81
+  },
+  {
+    "id": "DWCS-R20-U2-077",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-typed-signature",
+    "sourcePage": 82
+  },
+  {
+    "id": "DWCS-R20-U2-078",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-strict-types",
+    "sourcePage": 82
+  },
+  {
+    "id": "DWCS-R20-U2-079",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-strict-types",
+    "sourcePage": 82
+  },
+  {
+    "id": "DWCS-R20-U2-080",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-overload",
+    "sourcePage": 82
+  },
+  {
+    "id": "DWCS-R20-U2-081",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-phpdoc",
+    "sourcePage": 84
+  },
+  {
+    "id": "DWCS-R20-U2-111",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U2-phpdoc",
+    "sourcePage": 84
+  },
+  {
+    "id": "DWCS-R20-U2-082",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-phpdoc",
+    "sourcePage": 85
+  },
+  {
+    "id": "DWCS-R20-U2-083",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-include-require",
+    "sourcePage": 86
+  },
+  {
+    "id": "DWCS-R20-U2-086",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-path",
+    "sourcePage": 86
+  },
+  {
+    "id": "DWCS-R20-U2-085",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-magic-path",
+    "sourcePage": 87
+  },
+  {
+    "id": "DWCS-R20-U2-122",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-magic-path",
+    "sourcePage": 87
+  },
+  {
+    "id": "DWCS-R20-U2-084",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-once",
+    "sourcePage": 88
+  },
+  {
+    "id": "DWCS-R20-U2-087",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-scope",
+    "sourcePage": 89
+  },
+  {
+    "id": "DWCS-R20-U2-088",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-scope",
+    "sourcePage": 89
+  },
+  {
+    "id": "DWCS-R20-U2-112",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U2-scope",
+    "sourcePage": 89
+  },
+  {
+    "id": "DWCS-R20-U2-089",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-global",
+    "sourcePage": 90
+  },
+  {
+    "id": "DWCS-R20-U2-090",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-block-scope",
+    "sourcePage": 91
+  },
+  {
+    "id": "DWCS-R20-U2-091",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-uninitialized",
+    "sourcePage": 92
+  },
+  {
+    "id": "DWCS-R20-U2-092",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-strlen",
+    "sourcePage": 93
+  },
+  {
+    "id": "DWCS-R20-U2-093",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-contains",
+    "sourcePage": 94
+  },
+  {
+    "id": "DWCS-R20-U2-094",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-replace",
+    "sourcePage": 94
+  },
+  {
+    "id": "DWCS-R20-U2-095",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-normalize",
+    "sourcePage": 95
+  },
+  {
+    "id": "DWCS-R20-U2-096",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-substr",
+    "sourcePage": 97
+  },
+  {
+    "id": "DWCS-R20-U2-097",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-split-join",
+    "sourcePage": 98
+  },
+  {
+    "id": "DWCS-R20-U2-098",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-prefix-suffix",
+    "sourcePage": 100
+  },
+  {
+    "id": "DWCS-R20-U2-099",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-strpos",
+    "sourcePage": 101
+  },
+  {
+    "id": "DWCS-R20-U2-100",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "short",
+    "conceptGroup": "DWCS-U2-strpos",
+    "sourcePage": 101
+  },
+  {
+    "id": "DWCS-R20-U2-113",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-strpos",
+    "sourcePage": 101
+  },
+  {
+    "id": "DWCS-R20-U2-123",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-form-processing-combined",
+    "sourcePage": 53
+  },
+  {
+    "id": "DWCS-R20-U2-124",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-matrix-row-total",
+    "sourcePage": 45
+  },
+  {
+    "id": "DWCS-R20-U2-125",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "single",
+    "conceptGroup": "DWCS-U2-function-declaration",
+    "sourcePage": 80
+  },
+  {
+    "id": "DWCS-R20-U2-126",
+    "subjectId": "dwcs",
+    "unit": 2,
+    "kind": "code",
+    "conceptGroup": "DWCS-U2-phpdoc-contract",
+    "sourcePage": 84
+  },
+  {
+    "id": "DWCS-R20-U3-001",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "order",
+    "conceptGroup": "DWCS-U3-http-flow",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U3-002",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U3-stateless",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U3-003",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "single",
+    "conceptGroup": "DWCS-U3-stateless",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U3-004",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-request",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U3-005",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-response",
+    "sourcePage": 1
+  },
+  {
+    "id": "DWCS-R20-U3-063",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-request-image",
+    "sourcePage": 2
+  },
+  {
+    "id": "DWCS-R20-U3-006",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-cookie-definition",
+    "sourcePage": 3
+  },
+  {
+    "id": "DWCS-R20-U3-007",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "order",
+    "conceptGroup": "DWCS-U3-cookie-cycle",
+    "sourcePage": 4
+  },
+  {
+    "id": "DWCS-R20-U3-008",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U3-cookie-cycle",
+    "sourcePage": 4
+  },
+  {
+    "id": "DWCS-R20-U3-009",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "single",
+    "conceptGroup": "DWCS-U3-headers-cookie",
+    "sourcePage": 4
+  },
+  {
+    "id": "DWCS-R20-U3-070",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-headers-cookie",
+    "sourcePage": 4
+  },
+  {
+    "id": "DWCS-R20-U3-010",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-cookie-arguments",
+    "sourcePage": 5
+  },
+  {
+    "id": "DWCS-R20-U3-011",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-cookie-expiry",
+    "sourcePage": 7
+  },
+  {
+    "id": "DWCS-R20-U3-012",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-cookie-expiry",
+    "sourcePage": 7
+  },
+  {
+    "id": "DWCS-R20-U3-066",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "single",
+    "conceptGroup": "DWCS-U3-cookie-expiry",
+    "sourcePage": 7
+  },
+  {
+    "id": "DWCS-R20-U3-013",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-cookie-path",
+    "sourcePage": 8
+  },
+  {
+    "id": "DWCS-R20-U3-014",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-cookie-domain",
+    "sourcePage": 8
+  },
+  {
+    "id": "DWCS-R20-U3-015",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-cookie-flags",
+    "sourcePage": 9
+  },
+  {
+    "id": "DWCS-R20-U3-016",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U3-cookie-flags",
+    "sourcePage": 9
+  },
+  {
+    "id": "DWCS-R20-U3-017",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U3-samesite",
+    "sourcePage": 9
+  },
+  {
+    "id": "DWCS-R20-U3-061",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "single",
+    "conceptGroup": "DWCS-U3-samesite",
+    "sourcePage": 9
+  },
+  {
+    "id": "DWCS-R20-U3-018",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-cookie-options",
+    "sourcePage": 10
+  },
+  {
+    "id": "DWCS-R20-U3-019",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-cookie-next",
+    "sourcePage": 11
+  },
+  {
+    "id": "DWCS-R20-U3-020",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-redirect",
+    "sourcePage": 11
+  },
+  {
+    "id": "DWCS-R20-U3-064",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-redirect-image",
+    "sourcePage": 11
+  },
+  {
+    "id": "DWCS-R20-U3-021",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-cookie-delete",
+    "sourcePage": 12
+  },
+  {
+    "id": "DWCS-R20-U3-022",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-headers-sent",
+    "sourcePage": 12
+  },
+  {
+    "id": "DWCS-R20-U3-023",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "single",
+    "conceptGroup": "DWCS-U3-cookie-success",
+    "sourcePage": 12
+  },
+  {
+    "id": "DWCS-R20-U3-024",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-devtools-cookie",
+    "sourcePage": 13
+  },
+  {
+    "id": "DWCS-R20-U3-025",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-cookie-law",
+    "sourcePage": 15
+  },
+  {
+    "id": "DWCS-R20-U3-026",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-private-browsing",
+    "sourcePage": 16
+  },
+  {
+    "id": "DWCS-R20-U3-027",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U3-session-definition",
+    "sourcePage": 16
+  },
+  {
+    "id": "DWCS-R20-U3-067",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U3-session-definition",
+    "sourcePage": 16
+  },
+  {
+    "id": "DWCS-R20-U3-028",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "order",
+    "conceptGroup": "DWCS-U3-sid-cycle",
+    "sourcePage": 17
+  },
+  {
+    "id": "DWCS-R20-U3-029",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-sid-url",
+    "sourcePage": 17
+  },
+  {
+    "id": "DWCS-R20-U3-030",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-session-start",
+    "sourcePage": 18
+  },
+  {
+    "id": "DWCS-R20-U3-031",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-session-counter",
+    "sourcePage": 18
+  },
+  {
+    "id": "DWCS-R20-U3-032",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "single",
+    "conceptGroup": "DWCS-U3-session-auth",
+    "sourcePage": 21
+  },
+  {
+    "id": "DWCS-R20-U3-033",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-session-storage",
+    "sourcePage": 21
+  },
+  {
+    "id": "DWCS-R20-U3-071",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-session-storage",
+    "sourcePage": 21
+  },
+  {
+    "id": "DWCS-R20-U3-034",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-session-unset",
+    "sourcePage": 23
+  },
+  {
+    "id": "DWCS-R20-U3-035",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U3-session-delete",
+    "sourcePage": 23
+  },
+  {
+    "id": "DWCS-R20-U3-062",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U3-session-delete",
+    "sourcePage": 23
+  },
+  {
+    "id": "DWCS-R20-U3-036",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "match",
+    "conceptGroup": "DWCS-U3-session-functions",
+    "sourcePage": 25
+  },
+  {
+    "id": "DWCS-R20-U3-037",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "match",
+    "conceptGroup": "DWCS-U3-session-directives",
+    "sourcePage": 26
+  },
+  {
+    "id": "DWCS-R20-U3-038",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-only-cookies",
+    "sourcePage": 26
+  },
+  {
+    "id": "DWCS-R20-U3-039",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U3-auth-mechanisms",
+    "sourcePage": 27
+  },
+  {
+    "id": "DWCS-R20-U3-040",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "match",
+    "conceptGroup": "DWCS-U3-auth-mechanisms",
+    "sourcePage": 27
+  },
+  {
+    "id": "DWCS-R20-U3-041",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-mfa",
+    "sourcePage": 27
+  },
+  {
+    "id": "DWCS-R20-U3-042",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "single",
+    "conceptGroup": "DWCS-U3-mfa",
+    "sourcePage": 27
+  },
+  {
+    "id": "DWCS-R20-U3-043",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-oauth-oidc",
+    "sourcePage": 27
+  },
+  {
+    "id": "DWCS-R20-U3-068",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "single",
+    "conceptGroup": "DWCS-U3-auth-mechanisms",
+    "sourcePage": 27
+  },
+  {
+    "id": "DWCS-R20-U3-044",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U3-hash-salt",
+    "sourcePage": 28
+  },
+  {
+    "id": "DWCS-R20-U3-045",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-hash-verify",
+    "sourcePage": 28
+  },
+  {
+    "id": "DWCS-R20-U3-069",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "single",
+    "conceptGroup": "DWCS-U3-hash-compare",
+    "sourcePage": 28
+  },
+  {
+    "id": "DWCS-R20-U3-046",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-hash-compare",
+    "sourcePage": 29
+  },
+  {
+    "id": "DWCS-R20-U3-065",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-hash-image",
+    "sourcePage": 29
+  },
+  {
+    "id": "DWCS-R20-U3-047",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-credentials",
+    "sourcePage": 31
+  },
+  {
+    "id": "DWCS-R20-U3-048",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "match",
+    "conceptGroup": "DWCS-U3-auth-files",
+    "sourcePage": 33
+  },
+  {
+    "id": "DWCS-R20-U3-049",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-auth-separation",
+    "sourcePage": 34
+  },
+  {
+    "id": "DWCS-R20-U3-050",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-flash",
+    "sourcePage": 35
+  },
+  {
+    "id": "DWCS-R20-U3-051",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-json",
+    "sourcePage": 36
+  },
+  {
+    "id": "DWCS-R20-U3-052",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-login-validation",
+    "sourcePage": 37
+  },
+  {
+    "id": "DWCS-R20-U3-053",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-login-null",
+    "sourcePage": 38
+  },
+  {
+    "id": "DWCS-R20-U3-054",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "short",
+    "conceptGroup": "DWCS-U3-login-session",
+    "sourcePage": 40
+  },
+  {
+    "id": "DWCS-R20-U3-055",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-private",
+    "sourcePage": 42
+  },
+  {
+    "id": "DWCS-R20-U3-056",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U3-logout",
+    "sourcePage": 44
+  },
+  {
+    "id": "DWCS-R20-U3-057",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-logout-incomplete",
+    "sourcePage": 45
+  },
+  {
+    "id": "DWCS-R20-U3-058",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U3-rbac",
+    "sourcePage": 48
+  },
+  {
+    "id": "DWCS-R20-U3-059",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "single",
+    "conceptGroup": "DWCS-U3-rbac",
+    "sourcePage": 48
+  },
+  {
+    "id": "DWCS-R20-U3-060",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-role-check",
+    "sourcePage": 48
+  },
+  {
+    "id": "DWCS-R20-U3-072",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "develop",
+    "conceptGroup": "DWCS-U3-state-comparison",
+    "sourcePage": 16
+  },
+  {
+    "id": "DWCS-R20-U3-073",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "single",
+    "conceptGroup": "DWCS-U3-cookie-cycle",
+    "sourcePage": 4
+  },
+  {
+    "id": "DWCS-R20-U3-074",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "multi",
+    "conceptGroup": "DWCS-U3-auth-mechanisms",
+    "sourcePage": 27
+  },
+  {
+    "id": "DWCS-R20-U3-075",
+    "subjectId": "dwcs",
+    "unit": 3,
+    "kind": "code",
+    "conceptGroup": "DWCS-U3-session-unset",
+    "sourcePage": 23
+  }
+]

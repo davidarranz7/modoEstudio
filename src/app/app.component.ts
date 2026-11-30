@@ -1,4 +1,5 @@
 import { DWCS_PRIORITY_SHARE } from './core/exam-priority';
+import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -29,7 +30,12 @@ export class AppComponent {
   readonly questionTypes=[{id:'group-test',label:'Tipo test'},{id:'group-short',label:'Respuesta corta'},{id:'group-develop',label:'Desarrollo'}];
   readonly visibleSubjects=computed(()=>this.subjects.filter(s=>this.chosenSubject()==='all'||s.id===this.chosenSubject()));
   readonly amount=signal(20);
-  constructor(){effect(()=>{if(this.opened()){const f=this.study.filters();const selected=f.subjectUnits??{[f.subjectId]:[...f.units]};const keys=Object.keys(selected).filter(id=>selected[id]?.length);this.chosenSubject.set(keys.length>1?'all':keys[0]??f.subjectId);this.chosenUnits.set(selected);this.chosenTypes.set([]);this.amount.set(f.count);}});}
+  readonly sessionMode=signal<'practice'|'exam'>('practice');
+  private readonly document=inject(DOCUMENT);
+  constructor(){
+    effect(()=>{if(this.opened()){const f=this.study.filters();const selected=f.subjectUnits??{[f.subjectId]:[...f.units]};const keys=Object.keys(selected).filter(id=>selected[id]?.length);this.chosenSubject.set(keys.length>1?'all':keys[0]??f.subjectId);this.chosenUnits.set(selected);this.chosenTypes.set([]);this.amount.set(f.count);this.sessionMode.set(f.strict?'exam':'practice');}});
+    effect(()=>{const dark=this.study.theme()==='dark';this.document.documentElement.classList.toggle('dark',dark);this.document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#10141b':'#2364d7');});
+  }
   readonly available=computed(()=>this.study.questions().filter(q=>this.chosenUnits()[q.subjectId]?.includes(q.unit)&&(!this.chosenTypes().length||this.chosenTypes().some(t=>matchesModality(q,t)))));
   chooseSubject(id:string):void {this.chosenSubject.set(id);this.chosenUnits.set(Object.fromEntries(this.subjects.filter(s=>id==='all'||s.id===id).map(s=>[s.id,s.themes.map(t=>t.id)])));}
   toggleSelectedUnit(id:string,u:number):void {this.chosenUnits.update(old=>{const arr=old[id]??[];return {...old,[id]:arr.includes(u)?arr.filter(x=>x!==u):[...arr,u]};});}
@@ -40,8 +46,8 @@ export class AppComponent {
     if(this.study.hasActiveExam()&&!window.confirm('¿Descartar el examen en curso y comenzar otro?'))return;
     if(this.study.hasActiveExam())this.study.discardActiveExam();
     const selected=this.chosenUnits(),subjectId=Object.keys(selected).find(k=>selected[k].length)??'despregamento';
-    const config={...this.study.filters(),subjectId,units:selected[subjectId],subjectUnits:selected,modalities:this.chosenTypes(),mode:'mixed' as const,count:this.amount(),level:'all' as const,source:'all' as const,content:'all' as const,withImages:false,weakOnly:false,section:'all',pendingOnly:false,strict:false,preparation:'exam' as const,priorityShare:subjectId==='dwcs'?DWCS_PRIORITY_SHARE:this.study.filters().priorityShare};
-    if(this.study.start(undefined,config)){this.closeLauncher();this.study.updateFilters({subjectId,units:[...selected[subjectId]],count:this.amount(),subjectUnits:undefined,modalities:undefined});void this.router.navigateByUrl('/estudiar');}
+    const config={...this.study.filters(),subjectId,units:selected[subjectId],subjectUnits:selected,modalities:this.chosenTypes(),mode:'mixed' as const,count:this.amount(),level:'all' as const,source:'all' as const,content:'all' as const,withImages:false,weakOnly:false,section:'all',pendingOnly:false,strict:this.sessionMode()==='exam',preparation:'exam' as const,priorityShare:subjectId==='dwcs'?DWCS_PRIORITY_SHARE:this.study.filters().priorityShare};
+    if(this.study.start(undefined,config)){this.closeLauncher();this.study.updateFilters({subjectId,units:[...selected[subjectId]],count:this.amount(),strict:config.strict,subjectUnits:undefined,modalities:undefined});void this.router.navigateByUrl('/estudiar');}
   }
   readonly currentPath = toSignal(this.router.events.pipe(filter((event:unknown):event is NavigationEnd => event instanceof NavigationEnd),map((event:NavigationEnd) => event.urlAfterRedirects),startWith(this.router.url)),{initialValue:this.router.url});
   readonly studyScreen = computed(() => this.currentPath().startsWith('/estudiar') && this.study.hasActiveExam());

@@ -1,0 +1,128 @@
+[
+  {
+    "path": "public/apuntes/despregamento-ud1.pdf",
+    "sha256": "c727c6acac104d32265fab038420906c752d2d2553fa2f3533f14b57852f7215",
+    "bytes": 206294
+  },
+  {
+    "path": "public/apuntes/despregamento-ud2.pdf",
+    "sha256": "754472350d76935e8e8f330a050e60ccf20c0105babf316f307b2bbf6db10e14",
+    "bytes": 794100
+  },
+  {
+    "path": "public/apuntes/dwcs-tarea01.1-original.zip",
+    "sha256": "3d61c86ada898c42d5d25225fde7e107219441e02155482fc2452df1ba77358c",
+    "bytes": 2382
+  },
+  {
+    "path": "public/apuntes/dwcs-ud1-original-protocolos.pdf",
+    "sha256": "838ca3998b0f3b56d5bdfed62b9384d97aec6e149062a151b2bafeb29281a403",
+    "bytes": 363124
+  },
+  {
+    "path": "public/apuntes/dwcs-ud1.pdf",
+    "sha256": "27af5bcf90d7920450cb7a9e1074fb30c06967ba397b435cf28bd45470472e6a",
+    "bytes": 1141023
+  },
+  {
+    "path": "public/apuntes/dwcs-ud2.pdf",
+    "sha256": "23b2dc53faf68e1b9fdfb112c56ba35a15287e63ede2a8d8bf834dba1fa3b0f1",
+    "bytes": 1687951
+  },
+  {
+    "path": "public/apuntes/dwcs-ud3.pdf",
+    "sha256": "2cba35fbf2f49afe1890b458a292a41ecd4166f1a2aa718375623f292abdd225",
+    "bytes": 1248141
+  },
+  {
+    "path": "public/fonts/LICENSE-DM-Sans.txt",
+    "sha256": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7"
+  },
+  {
+    "path": "public/fonts/LICENSE-JetBrains-Mono.txt",
+    "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b"
+  },
+  {
+    "path": "public/fonts/SOURCES.txt",
+    "sha256": "2d3a44892b8ea5ad6d6821dc2c089ef27a816eb87398b77353b83b182820c020"
+  },
+  {
+    "path": "public/fonts/dm-sans-latin-wght-normal.woff2",
+    "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+    "bytes": 36932
+  },
+  {
+    "path": "public/fonts/jetbrains-mono-latin-wght-normal.woff2",
+    "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+    "bytes": 40404
+  },
+  {
+    "path": "public/icons/favicon-32.png",
+    "sha256": "ce5404c4dcdbc6b7713018b9283588182b2c24b6da3e4a329eeac8b793a41835",
+    "bytes": 934
+  },
+  {
+    "path": "public/icons/icon-192.png",
+    "sha256": "bab59327e59b9c9ab57c4f10302a855ab4a5fc49db39f69e12287fc2f3a9c7d2",
+    "bytes": 4848
+  },
+  {
+    "path": "public/icons/icon-512.png",
+    "sha256": "ac4c4b632970deb5329cd805838fc8435ed915f161a49133c01e57b1ab02893d",
+    "bytes": 13295
+  },
+  {
+    "path": "public/manifest.webmanifest",
+    "sha256": "fd7df38d282f6b1b78261e16f1aef88053d88239d7e247d0c0ef2f02fcb54085"
+  },
+  {
+    "path": "public/temario/dwcs-r20-arquitecturas.png",
+    "sha256": "05a4eb7cfb10b79e8a2ad13d555be06e29f9a4d7be1230ba22c6cacf2add7580",
+    "bytes": 138549
+  },
+  {
+    "path": "public/temario/dwcs-r20-bcrypt.png",
+    "sha256": "d19d2f9d6c1316ea2319f515c8cda5192a715b645c338500471601a801205a4a",
+    "bytes": 70623
+  },
+  {
+    "path": "public/temario/dwcs-r20-get.png",
+    "sha256": "9d6681794c1ec6f19ed90e1fc3472307bb2f4d64f215458060e883cfb02950c2",
+    "bytes": 415345
+  },
+  {
+    "path": "public/temario/dwcs-r20-peticion.png",
+    "sha256": "255373237ff72e77e729bc27fda7c4536b03b0da571ca88cfd01a2867f62854a",
+    "bytes": 131623
+  },
+  {
+    "path": "public/temario/dwcs-r20-precedencia.png",
+    "sha256": "9b19f133dda21e396743bcf3b9ff8ead8f782208ba71317ea27eece06d0a1752",
+    "bytes": 222215
+  },
+  {
+    "path": "public/temario/dwcs-r20-redirect.png",
+    "sha256": "f854d73e0b467347076d5cbc06380aca33c0be510bce2e24a9a60445af8e9715",
+    "bytes": 39744
+  },
+  {
+    "path": "public/temario/r19-u1-micro.png",
+    "sha256": "0985312a7046064a0c9b3de15b33b86b19ac7f4106d03d806fe67714d45a7189",
+    "bytes": 57845
+  },
+  {
+    "path": "public/temario/r19-u1-sw.png",
+    "sha256": "a42c37031cdc714b46a97a1460304dee57570d5cd144ea2b237b7dd4c2931667",
+    "bytes": 13198
+  },
+  {
+    "path": "public/temario/r19-u2-403.png",
+    "sha256": "8519eb3d4c53e1ae3b7ae102e4e2f08d6a0798b1487ba14287774b04f36ec5ba",
+    "bytes": 65224
+  },
+  {
+    "path": "public/temario/r19-u2-status.png",
+    "sha256": "174c0350c26028b89aa92c60512ef7f7626755c16579e99c27908ad338dba405",
+    "bytes": 359439
+  }
+]

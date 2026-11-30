@@ -20,6 +20,18 @@ function validateQuestion(value: unknown): Question {
   if (['single','multi'].includes(q.kind) && (q.options.length < 2 || !q.correct.length || q.correct.some(index => !Number.isInteger(index) || index < 0 || index >= q.options.length) || new Set(q.correct).size !== q.correct.length || (q.kind === 'single' && q.correct.length !== 1))) throw new Error(`Respuestas de test incoherentes: ${q.id}`);
   if (!['single','multi'].includes(q.kind) && (q.correct.length || q.options.length)) throw new Error(`Pregunta abierta con opciones de test: ${q.id}`);
   if (typeof q.code !== 'string' || typeof q.check !== 'string') throw new Error(`Campos de código o corrección incorrectos: ${q.id}`);
+  if (q.optionFeedback !== undefined && (!Array.isArray(q.optionFeedback) || q.optionFeedback.length !== q.options.length || q.optionFeedback.some(text => typeof text !== 'string' || !text.trim() || text.length > 3000))) throw new Error(`Explicaciones de opciones incoherentes: ${q.id}`);
+  if (q.comparison !== undefined) {
+    const comparison = q.comparison;
+    if (!comparison || !Array.isArray(comparison.headers) || comparison.headers.length < 2 || comparison.headers.length > 6 || comparison.headers.some(text => typeof text !== 'string') || !Array.isArray(comparison.rows) || !comparison.rows.length || comparison.rows.length > 30) throw new Error(`Comparación incompleta: ${q.id}`);
+    if (comparison.rows.some(row => !Array.isArray(row) || row.length !== comparison.headers.length || row.some(text => typeof text !== 'string' || text.length > 3000))) throw new Error(`Filas de comparación incoherentes: ${q.id}`);
+  }
+  if (q.expectedError !== undefined && typeof q.expectedError !== 'string') throw new Error(`Error esperado no válido: ${q.id}`);
+  if (q.revision !== undefined && (!Number.isInteger(q.revision) || q.revision < 1)) throw new Error(`Revisión no válida: ${q.id}`);
+  if (q.previousVersion) {
+    const previous = q.previousVersion;
+    if (!Number.isInteger(previous.revision) || previous.revision < 1 || previous.revision >= (q.revision ?? 1) || typeof previous.prompt !== 'string' || typeof previous.solution !== 'string' || !Array.isArray(previous.options) || !previous.options.every(text => typeof text === 'string') || !Array.isArray(previous.correct) || previous.correct.some(index => !Number.isInteger(index) || index < 0 || index >= previous.options.length)) throw new Error(`Versión histórica no válida: ${q.id}`);
+  }
   if(q.kind==='match' && (!Array.isArray(q.pairs) || q.pairs.length<2 || q.pairs.some(p=>typeof p.left!=='string'||typeof p.right!=='string')))throw new Error(`Relaciones incompletas: ${q.id}`);
   if(q.kind==='order' && (!Array.isArray(q.sequence)||q.sequence.length<3||q.sequence.some(v=>typeof v!=='string')))throw new Error(`Secuencia incompleta: ${q.id}`);
   if (q.kind === 'code' && !['write','interpret'].includes(q.codeTask ?? '')) throw new Error(`Modalidad de código ausente: ${q.id}`);

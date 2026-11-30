@@ -14,7 +14,7 @@
   <section class="section">
     <div class="section-title"><h2>Selección de preguntas</h2><span>Configuración personal</span></div>
     <div class="academic-filters">
-      <label>Preparación<select [value]="study.filters().preparation??'general'" (change)="study.updateFilters({preparation:$any($event.target).value})"><option value="general">Estudio general · selección aleatoria</option><option value="exam">Examen DWCS · prioridad y repaso</option></select></label>
+      <label>Preparación<select [value]="study.filters().preparation??'general'" (change)="study.updateFilters({preparation:$any($event.target).value})"><option value="general">Estudio general · repaso adaptativo</option><option value="exam">Examen DWCS · prioridad y repaso</option></select></label>
       @if(study.filters().preparation==='exam'){
         <label>Contenidos destacados<select [value]="study.filters().priorityShare??70" (change)="study.updateFilters({priorityShare:+$any($event.target).value})"><option value="50">50 % destacados / 50 % resto</option><option value="70">70 % destacados / 30 % resto</option><option value="85">85 % destacados / 15 % resto</option></select></label>
       }
@@ -36,8 +36,8 @@
   <section class="section"><div class="section-title"><h2>Historial de exámenes</h2><span>{{study.results().length}} terminados</span></div>
     @for(result of recent();track result.id){
       <button class="exam-result-row" type="button" (click)="details(result.id)">
-        <span class="exam-result-score" [class.score-low]="accuracy(result.good,result.total)<50"><strong>{{accuracy(result.good,result.total)}}%</strong><small>aciertos</small></span>
-        <span class="exam-result-copy"><strong>{{subjectName(result.subjectId)}}</strong><small>{{modes[result.config.mode]}} · {{formatDate(result.completedAt)}}</small><span>{{result.good}} correctas · {{result.bad}} incorrectas · {{result.skipped}} omitidas</span></span>
+        <span class="exam-result-score" [class.score-low]="score(result)<5"><strong>{{score(result).toFixed(2)}}</strong><small>/ 10{{pending(result)?' provisional':''}}</small></span>
+        <span class="exam-result-copy"><strong>{{resultSubject(result)}}</strong><small>{{modes[result.config.mode]}} · {{formatDate(result.completedAt)}}</small><span>{{result.good}} correctas · {{result.medium}} parciales · {{result.bad}} incorrectas · {{result.skipped}} omitidas</span>@if(pending(result)){<small>{{pending(result)}} respuestas por autoevaluar</small>}</span>
         <app-icon name="chevron" [size]="18"/>
       </button>
     } @empty {

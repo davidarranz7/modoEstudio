@@ -1,5 +1,5 @@
 import { Injectable, computed, signal, inject } from '@angular/core';
-import { Question, QuestionKind } from './questions';
+import { Question, QuestionKind, questionAtRevision } from './questions';
 import { questionMetadata } from './exam-priority';
 import { selectQuestions } from './question-selection';
 import { DEFAULT_SUBJECT_ID, findSubject } from './subjects';
@@ -41,6 +41,7 @@ export type ReportReason = 'enunciado'|'contexto'|'respuesta'|'respuesta-incompl
 export interface QuestionReport { reason: ReportReason; reasons: ReportReason[]; comment: string; date: string; status: 'pendiente'|'corregida'|'descartada'; useful?: boolean; }
 export interface SavedQuestionDraft { draft: string; files: Record<string,string>; }
 export interface ExamAnswer {
+  questionRevision?: number;
   files?: Record<string,string>;
   questionId: string;
   grade: Grade | null;
@@ -65,6 +66,8 @@ export interface ExamResult {
   answers: ExamAnswer[];
 }
 export interface ExamSession {
+  questionRevisions?: Record<string, number>;
+  questionStates?: Record<string, QuestionState>;
   history?: { id: string; before: AnswerRecord }[];
   ids: string[];
   pointer: number;
@@ -85,6 +88,10 @@ export interface ExamSession {
   resultId?: string;
   hintLevel?: number;
   files?: Record<string,string>;
+}
+export interface QuestionState {
+  selected:number[];matched:Record<string,string>;ordered:string[];draft:string;files:Record<string,string>;
+  revealed:boolean;graded:boolean;lastGrade:Grade|null;hintLevel:number;
 }
 const storageKey = 'estudio-des-r19-progress';
 const sessionKey = 'estudio-des-r19-session';
@@ -126,7 +133,7 @@ export function matchesModality(q:Question,mode:string):boolean {
   }
 }
 const cleanAnswer = (q: Question, session: ExamSession, grade: Grade | null, skipped = grade === null): ExamAnswer => ({
-  questionId: q.id, grade, skipped, score: skipped ? 0 : objectiveScore(q,session) ?? (grade===null?undefined:grade==='good'?1:grade==='medium'?0.5:0), selected: [...session.selected], matched:{...(session.matched??{})}, ordered:[...(session.ordered??[])], draft: session.draft, files:{...(session.files??{})}
+  questionId: q.id, questionRevision: q.revision ?? 1, grade, skipped, score: skipped ? 0 : objectiveScore(q,session) ?? (grade===null?undefined:grade==='good'?1:grade==='medium'?0.5:0), selected: [...session.selected], matched:{...(session.matched??{})}, ordered:[...(session.ordered?.length?session.ordered:q.kind==='order'?[...(q.sequence??[])].reverse():[])], draft: session.draft, files:{...(session.files??{})}
 });
 
 @Injectable({ providedIn: 'root' })
@@ -139,7 +146,7 @@ export class StudyService {
   readonly reports = signal<Record<string, QuestionReport>>({});
   readonly drafts = signal<Record<string, SavedQuestionDraft>>({});
   readonly reportCount = computed(() => Object.values(this.reports()).filter(r=>r.reasons?.length || r.comment).length);
-  readonly theme = signal<'dark' | 'light'>('light');
+  readonly theme = signal<'dark' | 'light'>('dark');
   readonly storageError = signal('');
   readonly questionMetadata = questionMetadata;
   readonly session = signal<ExamSession | null>(null);
@@ -155,8 +162,10 @@ export class StudyService {
   });
   readonly current = computed(() => {
     const s = this.session();
-    return s ? this.questions().find(q => q.id === s.ids[s.pointer]) ?? null : null;
+    const question = s ? this.questions().find(q => q.id === s.ids[s.pointer]) : undefined;
+    return question ? questionAtRevision(question, s?.questionRevisions?.[question.id] ?? 1) : null;
   });
+  readonly canGoPrevious=computed(()=>{const s=this.session();return !!s&&!s.completed&&s.pointer>0;});
   readonly percent = computed(() => {
     const s = this.session();
     return s ? (s.completed ? 100 : Math.round(s.pointer / s.ids.length * 100)) : 0;
@@ -210,6 +219,10 @@ export class StudyService {
   }
   isDefective(id:string):boolean {const report=this.reports()[id];return !!(report?.status==='pendiente' && report.reasons?.length);}
   record(id: string): AnswerRecord { return this.records()[id] ?? defaultRecord(); }
+  questionForAnswer(answer: ExamAnswer): Question | undefined {
+    const question = this.questions().find(q => q.id === answer.questionId);
+    return question ? questionAtRevision(question, answer.questionRevision ?? 1) : undefined;
+  }
   private readStored(key: string): ReturnType<typeof JSON.parse> | null {
     try {
       const raw=localStorage.getItem(key);
@@ -342,7 +355,7 @@ export class StudyService {
     const valid = this.questions().filter(q => this.matches(q, f));
     const options = ids?.length ? [...new Set(ids)].filter(id => valid.some(q => q.id === id)) : selectQuestions(valid, f.count, this.records(), f).map(q => q.id);
     if (!options.length) return false;
-    this.session.set({ ids: options, pointer: 0, selected: [], matched:{}, ordered:[], ...this.draftState(options[0]), hintLevel:0, revealed: false, graded: false, lastGrade: null, good: 0, medium: 0, bad: 0, completed: false, history: [], answers: [], startedAt: new Date().toISOString(), config: { ...f, units: [...f.units] } });
+    this.session.set({ ids: options, questionRevisions: Object.fromEntries(options.map(id => [id, this.questions().find(q => q.id === id)?.revision ?? 1])), pointer: 0, selected: [], matched:{}, ordered:[], ...(f.strict?{draft:'',files:{}}:this.draftState(options[0])), hintLevel:0, revealed: false, graded: false, lastGrade: null, good: 0, medium: 0, bad: 0, completed: false, history: [], answers: [], questionStates:{}, startedAt: new Date().toISOString(), config: { ...f, units: [...f.units] } });
     this.persistSession();
     return true;
   }
@@ -366,9 +379,17 @@ export class StudyService {
     const s = this.session();
     if (!s || s.revealed) return;
     const q = this.current();
+    if(!q||!['single','multi'].includes(q.kind)||!Number.isInteger(index)||index<0||index>=q.options.length)return;
     this.updateSession({ selected: q?.kind === 'single' ? [index] : s.selected.includes(index) ? s.selected.filter(n => n !== index) : [...s.selected, index] });
   }
-  chooseMatch(left:string,right:string):void {const s=this.session();if(!s||s.revealed)return;this.updateSession({matched:{...(s.matched??{}),[left]:right}});}
+  chooseMatch(left:string,right:string,questionId?:string):void {
+    const s=this.session(),q=this.current();
+    if(!s||s.revealed||q?.kind!=='match'||(questionId&&q.id!==questionId)||!q.pairs?.some(p=>p.left===left))return;
+    if(right&&!q.pairs.some(p=>p.right===right))return;
+    const matched={...(s.matched??{})};
+    if(right)matched[left]=right;else delete matched[left];
+    this.updateSession({matched});
+  }
   orderItems():string[] {const q=this.current();const s=this.session();return s?.ordered?.length?s.ordered:q?.sequence?[...q.sequence].reverse():[];}
   moveOrder(index:number,direction:-1|1):void {const s=this.session();if(!s||s.revealed)return;const items=this.orderItems();const other=index+direction;if(other<0||other>=items.length)return;[items[index],items[other]]=[items[other],items[index]];this.updateSession({ordered:items});}
   write(value: string): void { this.updateSession({ draft: value }); this.saveDraft(); }
@@ -397,19 +418,41 @@ export class StudyService {
   private submitStrict(s: ExamSession, q: Question): void {
     const test = ['single','multi','match','order'].includes(q.kind);
     const isBlank = q.kind==='match'?Object.keys(s.matched??{}).length===0:q.kind==='order'?false:test?s.selected.length===0:!s.draft.trim();
-    const correct = q.kind==='match' ? q.pairs?.every(p=>s.matched?.[p.left]===p.right) : q.kind==='order' ? q.sequence?.every((v,i)=>this.orderItems()[i]===v) : q.correct.length === s.selected.length && q.correct.every(n => s.selected.includes(n));
     const score=objectiveScore(q,s)??0;
     const grade: Grade|null = isBlank || !test ? null : score===1?'good':score>0?'medium':'bad';
-    const entry = cleanAnswer(q,s,grade,isBlank);
-    const history=[...(s.history??[])];
-    if(grade){
-      const before={...this.record(q.id)};
-      this.updateRecord(q.id,{seen:before.seen+1,[grade]:before[grade]+1,lastGrade:grade,lastDate:new Date().toISOString(),lastDraft:s.draft});
-      history.push({id:q.id,before});
+    this.advance(this.recordAnswer(s,q,grade,isBlank));
+  }
+  private rememberQuestion(s:ExamSession):ExamSession {
+    const state:QuestionState={selected:[...s.selected],matched:{...(s.matched??{})},ordered:[...(s.ordered??[])],draft:s.draft,files:{...(s.files??{})},revealed:s.revealed,graded:s.graded,lastGrade:s.lastGrade,hintLevel:s.hintLevel??0};
+    return {...s,questionStates:{...(s.questionStates??{}),[s.ids[s.pointer]]:state}};
+  }
+  private moveTo(s:ExamSession,pointer:number):void {
+    const remembered=this.rememberQuestion(s),id=s.ids[pointer],answer=s.answers?.find(a=>a.questionId===id);
+    const saved=remembered.questionStates?.[id];
+    const state=saved??(answer?{selected:answer.selected,matched:answer.matched??{},ordered:answer.ordered??[],draft:answer.draft,files:answer.files??{},revealed:!answer.skipped,graded:answer.grade!==null,lastGrade:answer.grade,hintLevel:0}:null);
+    const fresh:QuestionState={selected:[],matched:{},ordered:[],...(s.config.strict?{draft:'',files:{}}:this.draftState(id)),revealed:false,graded:false,lastGrade:null,hintLevel:0};
+    const target=state??fresh;
+    this.updateSession({...remembered,...target,pointer,selected:[...target.selected],matched:{...target.matched},ordered:[...target.ordered],files:{...target.files},...(s.config.strict?{revealed:false,graded:false,lastGrade:null}:{})});
+  }
+  previous():void {
+    const s=this.session();if(!s||s.completed||s.pointer===0)return;
+    this.saveDraft();this.moveTo(s,s.pointer-1);
+  }
+  private advance(s:ExamSession):void {
+    if(s.pointer+1>=s.ids.length)this.finish(this.rememberQuestion(s));
+    else this.moveTo(s,s.pointer+1);
+  }
+  /** One answer and one statistical contribution per question, even after returning and editing. */
+  private recordAnswer(s:ExamSession,q:Question,grade:Grade|null,skipped=false):ExamSession {
+    const history=[...(s.history??[])],original=history.find(entry=>entry.id===q.id);
+    if(grade||original){
+      const before=original?.before??{...this.record(q.id)};
+      if(!original)history.push({id:q.id,before});
+      this.updateRecord(q.id,{seen:before.seen+ +(grade!==null),good:before.good+ +(grade==='good'),medium:before.medium+ +(grade==='medium'),bad:before.bad+ +(grade==='bad'),lastGrade:grade??before.lastGrade,lastDate:grade?new Date().toISOString():before.lastDate,lastDraft:grade?s.draft:before.lastDraft});
     }
-    const next:ExamSession={...s,history,answers:[...(s.answers??[]),entry],good:s.good+ +(grade==='good'),bad:s.bad+ +(grade==='bad'),medium:s.medium+ +(grade==='medium')};
-    if(s.pointer+1>=s.ids.length)this.finish(next);
-    else this.updateSession({...next,pointer:s.pointer+1,selected:[],matched:{},ordered:[],...this.draftState(s.ids[s.pointer+1]),hintLevel:0,revealed:false,graded:false,lastGrade:null});
+    const byId=new Map((s.answers??[]).map(answer=>[answer.questionId,answer]));byId.set(q.id,cleanAnswer(q,s,grade,skipped));
+    const answers=s.ids.flatMap(id=>{const answer=byId.get(id);return answer?[answer]:[];});
+    return {...s,answers,history,good:answers.filter(a=>a.grade==='good').length,medium:answers.filter(a=>a.grade==='medium').length,bad:answers.filter(a=>a.grade==='bad').length};
   }
   assessResult(resultId:string,questionId:string,grade:Grade):void {
     const result=this.results().find(r=>r.id===resultId);
@@ -423,10 +466,8 @@ export class StudyService {
   grade(grade: Grade): void {
     const s = this.session();
     const q = this.current();
-    if (!s || !q || s.graded) return;
-    const before = { ...this.record(q.id) };
-    this.updateRecord(q.id, { seen: before.seen + 1, [grade]: before[grade] + 1, lastGrade: grade, lastDate: new Date().toISOString(), lastDraft: s.draft });
-    this.updateSession({ graded: true, lastGrade: grade, good: s.good + +(grade === 'good'), medium: s.medium + +(grade === 'medium'), bad: s.bad + +(grade === 'bad'), history: [...(s.history ?? []), { id: q.id, before }], answers: [...(s.answers ?? []), cleanAnswer(q, s, grade)] });
+    if (!s || !q || s.graded || !s.revealed || s.config.strict) return;
+    this.updateSession({...this.recordAnswer(s,q,grade),graded:true,lastGrade:grade});
   }
   private finish(s: ExamSession): void {
     const alreadySaved = s.resultId && this.results().some(r => r.id === s.resultId);
@@ -441,17 +482,14 @@ export class StudyService {
     const s = this.session();
     const q = this.current();
     if (!s || !q || s.revealed) return;
-    const next: ExamSession = { ...s, answers: [...(s.answers ?? []), cleanAnswer(q, s, null)] };
-    if (s.pointer + 1 >= s.ids.length) this.finish(next);
-    else this.updateSession({ answers: next.answers, pointer: s.pointer + 1, selected: [], matched:{}, ordered:[], ...this.draftState(s.ids[s.pointer+1]), hintLevel:0, revealed: false, graded: false, lastGrade: null });
+    this.advance(this.recordAnswer(s,q,null,true));
   }
   next(): void {
     const s = this.session();
     if (!s || (!s.graded&&!s.revealed)) return;
     const q=this.current();
-    const updated=!s.graded&&q?{...s,answers:[...(s.answers??[]),cleanAnswer(q,s,null,!s.draft.trim())]}:s;
-    if (s.pointer + 1 >= s.ids.length) this.finish(updated);
-    else this.updateSession({ answers:updated.answers, pointer: s.pointer + 1, selected: [], matched:{}, ordered:[], ...this.draftState(s.ids[s.pointer+1]), hintLevel:0, revealed: false, graded: false, lastGrade: null });
+    const updated=!s.graded&&q?this.recordAnswer(s,q,null,!s.draft.trim()):s;
+    this.advance(updated);
   }
   abandon(): void { this.session.set(null); this.persistSession(); }
   discardActiveExam(): void {

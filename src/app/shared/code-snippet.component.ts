@@ -20,7 +20,9 @@ export class CodeSnippetComponent implements OnChanges,OnDestroy {
  @Input() hint='Lee el código y razona su resultado sin ejecutarlo.';
  readonly lines=signal<SnippetLine[]>([]);readonly loading=signal(false);private version=0;
  async ngOnChanges():Promise<void>{
-  const version=++this.version;this.lines.set(this.code.split('\n').map((text,index)=>({number:index+1,tokens:[{text,kind:''}]})));this.loading.set(true);
+  const version=++this.version;this.lines.set(this.code.split('\n').map((text,index)=>({number:index+1,tokens:[{text,kind:''}]})));
+  if(!['PHP','HTML','CSS'].includes(this.language)){this.loading.set(false);return;}
+  this.loading.set(true);
   try{const {highlightSnippet}=await import('../core/code-snippet-highlight');if(version===this.version)this.lines.set(highlightSnippet(this.code,this.language));}
   catch{/* Keep the original read-only source visible if the optional highlighting chunk is unavailable. */}
   finally{if(version===this.version)this.loading.set(false);}

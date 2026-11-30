@@ -10,7 +10,7 @@ export class StatsComponent {
   readonly router = inject(Router);
   readonly study = inject(StudyService);
   readonly subjects = SUBJECTS;
-  readonly selectedSubject = signal(DEFAULT_SUBJECT_ID);
+  readonly selectedSubject = signal(this.study.filters().subjectId);
   readonly currentSubject = computed(() => findSubject(this.selectedSubject()));
   readonly subjectQuestions = computed(() => this.study.questions().filter(q => q.subjectId === this.selectedSubject()));
   readonly totals = computed(() => this.subjectQuestions().filter(q=>!this.study.isDefective(q.id)).reduce((acc,q) => {

@@ -9,11 +9,11 @@ export const DWCS_QUESTIONS: Question[] = [
     "level": "medio",
     "origin": "temario",
     "prompt": "¿Qué innovación de ARPANET permitió que la comunicación no dependiera de un único recorrido fijo entre equipos?",
-    "solution": "La conmutación de paquetes: la información se divide en paquetes que pueden circular por la red.\n\nLos apuntes relacionan este diseño con una red descentralizada y resistente; ARPANET fue un precursor de Internet.",
+    "solution": "La innovación es la **conmutación de paquetes**: dividir la información en unidades que circulan por la red.\n\nARPANET (Advanced Research Projects Agency Network) fue un precursor de Internet. El modelo de paquetes permite organizar una red descentralizada y resistente sin reservar un único recorrido fijo para toda la comunicación.",
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "La innovación fue la **conmutación de paquetes**: dividir la información en unidades que circulan por la red.\nEste diseño permite organizar una comunicación descentralizada sin depender de un único recorrido fijo.",
     "section": "1. Fundamentos de las aplicaciones web",
     "reference": "PDF original UD1, págs. 1-2",
     "sourcePage": 1,
@@ -27,7 +27,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "level": "medio",
     "origin": "temario",
     "prompt": "¿Cuál es la relación correcta entre IETF, RFC y W3C?",
-    "solution": "IETF desarrolla estándares abiertos de Internet y los RFC son documentos técnicos.\n\nW3C se centra en estándares de la Web, como HTML y CSS. Un RFC no es un protocolo por sí mismo.",
+    "solution": "**IETF** desarrolla estándares abiertos de Internet. Los **RFC** son documentos técnicos que describen protocolos, métodos y decisiones técnicas; un RFC no es por sí mismo un protocolo que se ejecuta.\n\n**W3C** trabaja en estándares de la Web, como HTML y CSS. Internet y Web están relacionados, pero no representan exactamente el mismo ámbito.",
     "options": [
       "W3C publica los RFC de transporte e IETF define exclusivamente HTML.",
       "IETF administra los dominios DNS y W3C proporciona direcciones IP.",
@@ -42,7 +42,14 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1. Fundamentos de las aplicaciones web",
     "reference": "PDF original UD1, pág. 2",
     "sourcePage": 2,
-    "conceptGroup": "DWCS-U1-standards"
+    "conceptGroup": "DWCS-U1-standards",
+    "scenario": "IETF: Internet Engineering Task Force (grupo de trabajo de ingeniería de Internet). RFC: Request for Comments (solicitud de comentarios). W3C: World Wide Web Consortium (consorcio de la Web).",
+    "optionFeedback": [
+      "Intercambia sus ámbitos: W3C se ocupa de estándares web e IETF de estándares de Internet.",
+      "La administración de dominios y direcciones IP no es el reparto de funciones que se pregunta.",
+      "Distingue la organización IETF, la serie de documentos RFC y la labor web de W3C.",
+      "RFC es un documento técnico, no un protocolo de transporte que se ejecute."
+    ]
   },
   {
     "id": "DWCS-R20-U1-003",
@@ -52,11 +59,11 @@ export const DWCS_QUESTIONS: Question[] = [
     "level": "medio",
     "origin": "temario",
     "prompt": "¿Qué problema resuelve DNS cuando escribimos un nombre de dominio en el navegador?",
-    "solution": "DNS permite resolver nombres de dominio legibles, como edu.xunta.gal, a direcciones IP.\n\nAsí el usuario no necesita recordar la dirección numérica del equipo al que quiere acceder.",
+    "solution": "**DNS** (Domain Name System, sistema de nombres de dominio) resuelve nombres legibles a direcciones IP.\n\nEjemplo: al utilizar un nombre como edu.xunta.gal, el sistema puede obtener la dirección necesaria para localizar el equipo. El usuario no necesita memorizarla.\n\nDNS ayuda a localizar el destino; HTTP regula el intercambio de la petición y la respuesta web.",
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**DNS** es el sistema de nombres de dominio.\nResuelve nombres legibles a direcciones IP para localizar el equipo o servicio sin memorizar su dirección numérica.",
     "section": "1. Fundamentos de las aplicaciones web",
     "reference": "PDF original UD1, pág. 2",
     "sourcePage": 2,
@@ -110,7 +117,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**Aplicación:** servicios y protocolos para las aplicaciones, como HTTP o SMTP.\n**Transporte:** comunicación entre extremos mediante TCP o UDP.\n**Internet:** direccionamiento y encaminamiento mediante IP.\n**Acceso a la red:** transmisión local mediante tecnologías como Ethernet o Wi-Fi.",
     "section": "1. Fundamentos de las aplicaciones web",
     "reference": "PDF original UD1, págs. 2-3",
     "sourcePage": 2,
@@ -139,7 +146,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1. Fundamentos de las aplicaciones web",
     "reference": "PDF original UD1, pág. 3",
     "sourcePage": 3,
-    "conceptGroup": "DWCS-U1-tcpudp"
+    "conceptGroup": "DWCS-U1-tcpudp",
+    "optionFeedback": [
+      "TCP utiliza el direccionamiento y encaminamiento de IP; no lo elimina.",
+      "DNS resuelve nombres y no ordena los datos del transporte.",
+      "UDP no garantiza automáticamente la entrega de todos los datagramas.",
+      "TCP proporciona un flujo fiable y ordenado con control y retransmisiones."
+    ]
   },
   {
     "id": "DWCS-R20-U1-007",
@@ -225,11 +238,30 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El **cliente pesado** concentra gran parte del procesamiento en el equipo del usuario.\nEl **cliente ligero** delega más lógica y gestión de datos en el servidor.\nLa diferencia es el reparto del trabajo, no la existencia de una interfaz gráfica.",
     "section": "1. Fundamentos de las aplicaciones web",
     "reference": "PDF original UD1, pág. 5",
     "sourcePage": 5,
-    "conceptGroup": "DWCS-U1-thick"
+    "conceptGroup": "DWCS-U1-thick",
+    "comparison": {
+      "headers": [
+        "Aspecto",
+        "Cliente pesado",
+        "Cliente ligero"
+      ],
+      "rows": [
+        [
+          "Procesamiento",
+          "Predomina en el equipo del usuario.",
+          "Predomina en el servidor."
+        ],
+        [
+          "Papel del otro extremo",
+          "El servidor puede aportar datos y almacenamiento.",
+          "El cliente presenta interfaz y envía peticiones."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U1-010",
@@ -241,10 +273,10 @@ export const DWCS_QUESTIONS: Question[] = [
     "prompt": "Una aplicación realiza casi todos sus cálculos en el equipo del usuario y solo consulta el servidor para guardar datos. ¿Cómo se clasifica según el reparto del procesamiento?",
     "solution": "Es un cliente pesado porque la mayor parte del procesamiento ocurre en el cliente.\n\nLa clasificación no determina por sí sola si el contenido web es estático o dinámico.",
     "options": [
-      "Servidor de aplicaciones sin cliente.",
+      "Cliente ligero, porque el servidor almacena los datos.",
       "Cliente pesado.",
-      "Cliente ligero con servidor pesado.",
-      "Web estática necesariamente."
+      "Cliente ligero, porque cualquier consulta requiere un servidor.",
+      "Cliente pesado únicamente si no utiliza ninguna base de datos."
     ],
     "correct": [
       1
@@ -254,7 +286,28 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1. Fundamentos de las aplicaciones web",
     "reference": "PDF original UD1, pág. 5",
     "sourcePage": 5,
-    "conceptGroup": "DWCS-U1-thick"
+    "conceptGroup": "DWCS-U1-thick",
+    "optionFeedback": [
+      "Que el servidor guarde datos no convierte en ligero a un cliente que concentra los cálculos.",
+      "El procesamiento principal reside en el cliente: es un cliente pesado.",
+      "Consultar un servidor no determina dónde se concentra el procesamiento.",
+      "Un cliente pesado también puede utilizar bases de datos; no depende de su ausencia."
+    ],
+    "revision": 2,
+    "previousVersion": {
+      "revision": 1,
+      "prompt": "Una aplicación realiza casi todos sus cálculos en el equipo del usuario y solo consulta el servidor para guardar datos. ¿Cómo se clasifica según el reparto del procesamiento?",
+      "solution": "Es un cliente pesado porque la mayor parte del procesamiento ocurre en el cliente.\n\nLa clasificación no determina por sí sola si el contenido web es estático o dinámico.",
+      "options": [
+        "Servidor de aplicaciones sin cliente.",
+        "Cliente pesado.",
+        "Cliente ligero con servidor pesado.",
+        "Web estática necesariamente."
+      ],
+      "correct": [
+        1
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U1-011",
@@ -268,7 +321,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "En la **web estática** el servidor entrega un archivo ya almacenado.\nEn la **web dinámica** el componente de aplicación ejecuta lógica y construye la respuesta.\nUna base de datos puede proporcionar datos, pero no es obligatoria en cada respuesta dinámica.",
     "section": "2. Web estática vs web dinámica",
     "reference": "PDF original UD1, pág. 6",
     "sourcePage": 6,
@@ -298,7 +351,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "2. Web estática vs web dinámica",
     "reference": "PDF original UD1, pág. 6",
     "sourcePage": 6,
-    "conceptGroup": "DWCS-U1-static-dynamic"
+    "conceptGroup": "DWCS-U1-static-dynamic",
+    "optionFeedback": [
+      "Construir una ficha con datos actuales requiere procesamiento al recibir la solicitud.",
+      "Una imagen fija puede entregarse como recurso ya almacenado.",
+      "El HTML almacenado puede servirse directamente sin construir una respuesta mediante lógica.",
+      "Calcular el total con datos enviados exige ejecutar la lógica del servidor."
+    ]
   },
   {
     "id": "DWCS-R20-U1-013",
@@ -312,7 +371,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Se pueden usar **precios actuales** al procesar la petición sin editar cada HTML a mano.\nLa misma aplicación puede **personalizar** la ficha según producto, usuario o parámetros.",
     "section": "2. Web estática vs web dinámica",
     "reference": "PDF original UD1, pág. 6",
     "sourcePage": 6,
@@ -340,7 +399,11 @@ export const DWCS_QUESTIONS: Question[] = [
     "reference": "PDF original UD1, pág. 6",
     "sourcePage": 6,
     "conceptGroup": "DWCS-U1-dynamic-db",
-    "format": "true-false"
+    "format": "true-false",
+    "optionFeedback": [
+      "Una respuesta puede generarse con cálculos o parámetros sin consultar una base de datos.",
+      "Dinámico se refiere al procesamiento que construye la respuesta, no a una consulta obligatoria."
+    ]
   },
   {
     "id": "DWCS-R20-U1-040",
@@ -354,7 +417,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "En **A** el servidor entrega el documento almacenado; en **B** hay procesamiento para generar la respuesta.\nEn el segundo recorrido, la base de datos proporciona información a la aplicación.\nEl navegador recibe la respuesta; no consulta directamente la base de datos del esquema.",
     "section": "2. Web estática vs web dinámica",
     "reference": "PDF original UD1, pág. 6",
     "sourcePage": 6,
@@ -386,7 +449,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "2. Web estática vs web dinámica",
     "reference": "PDF original UD1, pág. 6",
     "sourcePage": 6,
-    "conceptGroup": "DWCS-U1-dynamic-benefits"
+    "conceptGroup": "DWCS-U1-dynamic-benefits",
+    "optionFeedback": [
+      "Generar contenido dinámico sigue necesitando ejecutar lógica de servidor.",
+      "La respuesta puede usar datos actualizados sin editar cada HTML a mano.",
+      "El modelo dinámico no garantiza disponibilidad sin conexión al servidor.",
+      "El contenido puede adaptarse a los parámetros y contexto de la petición."
+    ]
   },
   {
     "id": "DWCS-R20-U1-015",
@@ -400,7 +469,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**HTML** estructura el contenido y **CSS** define su presentación.\n**JavaScript**, en el caso planteado, ejecuta el comportamiento en el navegador.\n**HTTP** transporta peticiones y respuestas: es un protocolo, no un lenguaje de presentación.",
     "section": "3. Lado cliente",
     "reference": "PDF original UD1, pág. 7",
     "sourcePage": 7,
@@ -432,7 +501,14 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "3. Lado cliente",
     "reference": "PDF original UD1, pág. 7",
     "sourcePage": 7,
-    "conceptGroup": "DWCS-U1-client"
+    "conceptGroup": "DWCS-U1-client",
+    "optionFeedback": [
+      "El caso especifica que JavaScript se ejecuta en el navegador.",
+      "CSS controla la presentación que interpreta el navegador.",
+      "Tomcat ejecuta componentes Java en el entorno servidor.",
+      "El enunciado sitúa PHP en el servidor.",
+      "El navegador interpreta HTML para representar el contenido."
+    ]
   },
   {
     "id": "DWCS-R20-U1-017",
@@ -446,7 +522,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El **servidor web** atiende HTTP y sirve recursos o deriva el procesamiento.\nEl **servidor de aplicaciones** ejecuta la lógica y puede ofrecer acceso a datos y otros servicios.\nUn mismo producto puede cumplir ambos papeles; no se definen por el número de máquinas.",
     "section": "4. Lado servidor",
     "reference": "PDF original UD1, pág. 7",
     "sourcePage": 7,
@@ -462,10 +538,10 @@ export const DWCS_QUESTIONS: Question[] = [
     "prompt": "Un componente recibe HTTP y entrega archivos; otro valida pedidos y consulta la base de datos. ¿Qué papel predomina en cada uno?",
     "solution": "El primer componente realiza la función de atención HTTP y entrega de recursos; el segundo concentra la lógica de negocio y acceso a datos.\n\nLos roles pueden solaparse, pero aquí se distinguen por sus responsabilidades.",
     "options": [
-      "Servidor de aplicaciones en ambos, porque HTTP impide servir archivos directamente.",
+      "Servidor de aplicaciones en ambos, porque los dos pueden devolver datos.",
       "Servidor web en el primero y servidor de aplicaciones en el segundo.",
       "Servidor de aplicaciones en el primero y servidor web en el segundo.",
-      "Servidor web en ambos, porque cualquier proceso que usa datos es un servidor web."
+      "Servidor web en ambos, porque atender HTTP y validar pedidos son la misma responsabilidad."
     ],
     "correct": [
       1
@@ -475,7 +551,28 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4. Lado servidor",
     "reference": "PDF original UD1, pág. 7",
     "sourcePage": 7,
-    "conceptGroup": "DWCS-U1-server-role"
+    "conceptGroup": "DWCS-U1-server-role",
+    "optionFeedback": [
+      "Que ambos devuelvan datos no elimina la diferencia entre servir recursos y ejecutar reglas de negocio.",
+      "El primer papel es atención HTTP; el segundo, procesamiento de negocio y acceso a datos.",
+      "Intercambia los papeles del enunciado.",
+      "Atender HTTP y validar pedidos son responsabilidades distintas, aunque puedan integrarse."
+    ],
+    "revision": 2,
+    "previousVersion": {
+      "revision": 1,
+      "prompt": "Un componente recibe HTTP y entrega archivos; otro valida pedidos y consulta la base de datos. ¿Qué papel predomina en cada uno?",
+      "solution": "El primer componente realiza la función de atención HTTP y entrega de recursos; el segundo concentra la lógica de negocio y acceso a datos.\n\nLos roles pueden solaparse, pero aquí se distinguen por sus responsabilidades.",
+      "options": [
+        "Servidor de aplicaciones en ambos, porque HTTP impide servir archivos directamente.",
+        "Servidor web en el primero y servidor de aplicaciones en el segundo.",
+        "Servidor de aplicaciones en el primero y servidor web en el segundo.",
+        "Servidor web en ambos, porque cualquier proceso que usa datos es un servidor web."
+      ],
+      "correct": [
+        1
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U1-019",
@@ -529,7 +626,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Tomcat ejecuta aplicaciones web Java con **servlets y JSP**.\nNo incluye de serie todos los servicios empresariales de la plataforma completa, como EJB o transacciones distribuidas.",
     "section": "4.1. Servidores web y servidores de aplicaciones",
     "reference": "PDF original UD1, pág. 8",
     "sourcePage": 8,
@@ -558,7 +655,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4.1. Servidores web y servidores de aplicaciones",
     "reference": "PDF original UD1, pág. 8",
     "sourcePage": 8,
-    "conceptGroup": "DWCS-U1-tomcat"
+    "conceptGroup": "DWCS-U1-tomcat",
+    "optionFeedback": [
+      "Tomcat ya puede utilizar JSP para generar HTML.",
+      "Tomcat ya puede ejecutar servlets que atienden HTTP.",
+      "Una aplicación basada en servlets no exige la plataforma empresarial completa.",
+      "Esos servicios empresariales incluidos en la plataforma justifican el entorno completo."
+    ]
   },
   {
     "id": "DWCS-R20-U1-022",
@@ -572,7 +675,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**Apache HTTP Server** atiende peticiones web y entrega recursos.\n**Tomcat** es un contenedor de servlets y JSP para aplicaciones Java; compartir el nombre Apache no los hace el mismo producto.",
     "section": "4.1. Servidores web y servidores de aplicaciones",
     "reference": "PDF original UD1, pág. 8",
     "sourcePage": 8,
@@ -604,7 +707,14 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4.1. Servidores web y servidores de aplicaciones",
     "reference": "PDF original UD1, pág. 8",
     "sourcePage": 8,
-    "conceptGroup": "DWCS-U1-server-examples"
+    "conceptGroup": "DWCS-U1-server-examples",
+    "optionFeedback": [
+      "GlassFish ofrece servicios de ejecución empresarial Java.",
+      "Apache HTTP Server tiene como función principal servir recursos web.",
+      "Nginx es un servidor web con funciones de proxy y otras prestaciones.",
+      "JBoss EAP es un servidor de aplicaciones empresariales Java.",
+      "IIS es un servidor web de Microsoft."
+    ]
   },
   {
     "id": "DWCS-R20-U1-044",
@@ -632,7 +742,14 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4.1. Servidores web y servidores de aplicaciones",
     "reference": "PDF original UD1, pág. 8",
     "sourcePage": 8,
-    "conceptGroup": "DWCS-U1-app-examples"
+    "conceptGroup": "DWCS-U1-app-examples",
+    "optionFeedback": [
+      "Nginx es un servidor web/proxy general, no un contenedor Java de la lista.",
+      "GlassFish ejecuta aplicaciones empresariales Java.",
+      "Apache HTTP Server no es el contenedor de servlets Tomcat.",
+      "Tomcat ejecuta aplicaciones Java web con servlets y JSP.",
+      "JBoss EAP es un servidor empresarial Java."
+    ]
   },
   {
     "id": "DWCS-R20-U1-023",
@@ -646,7 +763,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**Scripting:** un motor del servidor ejecuta código como PHP.\n**Programa o componente externo:** genera la respuesta invocado por el servidor, por ejemplo mediante CGI con Perl.\n**Code-behind:** funcionalidad separada de la presentación y vinculada a ella, como el ejemplo ASP.NET del tema.",
     "section": "4.2. Lenguajes del programación en el entorno servidor",
     "reference": "PDF original UD1, pág. 9",
     "sourcePage": 9,
@@ -675,7 +792,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4.2. Lenguajes del programación en el entorno servidor",
     "reference": "PDF original UD1, pág. 9",
     "sourcePage": 9,
-    "conceptGroup": "DWCS-U1-server-languages"
+    "conceptGroup": "DWCS-U1-server-languages",
+    "optionFeedback": [
+      "El motor ejecuta PHP en el servidor y produce el resultado que se enviará.",
+      "El navegador no recibe el PHP para ejecutarlo dentro de la página.",
+      "Resolver dominios es la finalidad de DNS.",
+      "El motor PHP produce contenido para una respuesta HTTP, no sustituye HTTP por otro protocolo."
+    ]
   },
   {
     "id": "DWCS-R20-U1-045",
@@ -700,7 +823,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4.2. Lenguajes del programación en el entorno servidor",
     "reference": "PDF original UD1, pág. 9",
     "sourcePage": 9,
-    "conceptGroup": "DWCS-U1-server-languages"
+    "conceptGroup": "DWCS-U1-server-languages",
+    "optionFeedback": [
+      "La funcionalidad se mantiene separada y asociada a la presentación.",
+      "Ejecutar un programa externo describe CGI tradicional y no define code-behind.",
+      "Separar funcionalidad de presentación no exige que la página sea estática.",
+      "La separación no traslada necesariamente la lógica al navegador."
+    ]
   },
   {
     "id": "DWCS-R20-U1-025",
@@ -714,7 +843,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**AMP:** Apache, MySQL y PHP, Perl o Python.\nLa inicial distingue el sistema: **LAMP/Linux, WAMP/Windows y MAMP/macOS**.",
     "section": "4.3. Tecnologías",
     "reference": "PDF original UD1, pág. 10",
     "sourcePage": 10,
@@ -743,7 +872,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4.3. Tecnologías",
     "reference": "PDF original UD1, pág. 10",
     "sourcePage": 10,
-    "conceptGroup": "DWCS-U1-amp"
+    "conceptGroup": "DWCS-U1-amp",
+    "optionFeedback": [
+      "MAMP identifica el entorno asociado a macOS.",
+      "Jakarta EE es una plataforma Java, no la pila Apache/MySQL/PHP descrita.",
+      "WAMP combina Windows con Apache, MySQL y el lenguaje de la familia AMP.",
+      "LAMP utiliza Linux, no Windows."
+    ]
   },
   {
     "id": "DWCS-R20-U1-027",
@@ -757,11 +892,35 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**Jakarta EE:** especificaciones Java con servlets, JSP y servicios empresariales.\n**AMP:** combinación de Apache, MySQL y un lenguaje como PHP, Perl o Python.\n**ASP.NET:** tecnología web de .NET, asociada en el tema a C#/Visual Basic, IIS y Visual Studio.\nLas tres generan aplicaciones dinámicas, pero no son el mismo tipo de plataforma o conjunto de componentes.",
     "section": "4.3. Tecnologías",
     "reference": "PDF original UD1, págs. 10-11",
     "sourcePage": 10,
-    "conceptGroup": "DWCS-U1-platforms"
+    "conceptGroup": "DWCS-U1-platforms",
+    "comparison": {
+      "headers": [
+        "Entorno",
+        "Lenguajes del tema",
+        "Componentes característicos"
+      ],
+      "rows": [
+        [
+          "Jakarta EE",
+          "Java.",
+          "Servlets, JSP y servicios empresariales."
+        ],
+        [
+          "AMP",
+          "PHP, Perl o Python.",
+          "Apache y MySQL más el lenguaje elegido."
+        ],
+        [
+          "ASP.NET",
+          "C# o Visual Basic .NET.",
+          "Tecnología web de .NET; el tema utiliza IIS y Visual Studio."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U1-028",
@@ -775,7 +934,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Los **servlets** atienden peticiones y coordinan la respuesta.\nLas **JSP** se orientan a la presentación y generación de contenido dinámico.\nLos **EJB** son componentes empresariales para la lógica y servicios de la aplicación.",
     "section": "4.3. Tecnologías",
     "reference": "PDF original UD1, pág. 10",
     "sourcePage": 10,
@@ -793,7 +952,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**ASP.NET** permite desarrollar aplicaciones web sobre .NET.\nEl tema utiliza **C# o Visual Basic .NET** como lenguajes.\nEjemplos del entorno: **IIS**, **Visual Studio** y **SQL Server**; no son una lista obligatoria para todo despliegue.",
     "section": "4.3. Tecnologías",
     "reference": "PDF original UD1, págs. 10-11",
     "sourcePage": 10,
@@ -847,7 +1006,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El servidor recibe la petición e invoca un **programa externo mediante CGI**.\nEl programa genera una salida que se devuelve al cliente como respuesta.\nEn CGI tradicional, crear procesos para atender peticiones introduce coste de rendimiento; Perl es un ejemplo, no el único lenguaje.",
     "section": "4.4. Ejemplos",
     "reference": "PDF original UD1, pág. 11",
     "sourcePage": 11,
@@ -865,7 +1024,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**doGet()** y **doPost()** atienden las peticiones GET y POST respectivamente.\nEl contenedor invoca el método del servlet para procesar la petición y generar la respuesta.",
     "section": "4.4. Ejemplos",
     "reference": "PDF original UD1, págs. 11-12",
     "sourcePage": 11,
@@ -894,7 +1053,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4.4. Ejemplos",
     "reference": "PDF original UD1, pág. 11",
     "sourcePage": 11,
-    "conceptGroup": "DWCS-U1-cgi"
+    "conceptGroup": "DWCS-U1-cgi",
+    "optionFeedback": [
+      "La petición requiere un programa que procese y genere su salida, no un envío directo obligatorio a la base de datos.",
+      "El servidor devuelve la salida producida; no entrega el código para ejecutarlo en el navegador.",
+      "CGI es una interfaz y admite programas en distintos lenguajes; no los convierte en servlets.",
+      "El servidor invoca el programa y usa su salida para construir la respuesta."
+    ]
   },
   {
     "id": "DWCS-R20-U1-032",
@@ -908,7 +1073,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "`<%` y `%>` delimitan **fragmentos Java dentro de una JSP** en el ejemplo estudiado.\nEse código se procesa en el servidor para generar la respuesta, no se ejecuta como Java en el navegador.",
     "section": "4.4. Ejemplos",
     "reference": "PDF original UD1, pág. 12",
     "sourcePage": 12,
@@ -926,11 +1091,35 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**GET** suele recuperar información y coloca los parámetros del formulario en la URL.\n**POST** envía datos en el cuerpo de la petición; un marcador normal no conserva ese cuerpo.\nLa URL GET puede compartirse y quedar en historial; el cuerpo POST no forma parte de esa URL.\nNinguno de los métodos cifra por sí solo: los datos sensibles necesitan protección de transporte con HTTPS.",
     "section": "4.5. Métodos HTTP: GET vs POST",
     "reference": "PDF original UD1, págs. 12-15",
     "sourcePage": 12,
-    "conceptGroup": "DWCS-U1-getpost"
+    "conceptGroup": "DWCS-U1-getpost",
+    "comparison": {
+      "headers": [
+        "Aspecto",
+        "GET en formulario",
+        "POST en formulario"
+      ],
+      "rows": [
+        [
+          "Datos",
+          "Cadena de consulta de la URL.",
+          "Cuerpo de la petición."
+        ],
+        [
+          "Compartir y marcar",
+          "La URL conserva los parámetros.",
+          "El enlace no reproduce normalmente el cuerpo."
+        ],
+        [
+          "Protección",
+          "El método no cifra los datos.",
+          "También necesita HTTPS para proteger el transporte."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U1-034",
@@ -955,7 +1144,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4.5. Métodos HTTP: GET vs POST",
     "reference": "PDF original UD1, págs. 12-13",
     "sourcePage": 12,
-    "conceptGroup": "DWCS-U1-getpost"
+    "conceptGroup": "DWCS-U1-getpost",
+    "optionFeedback": [
+      "HTTP no conserva automáticamente los filtros de una búsqueda anterior.",
+      "Los filtros se pueden compartir por GET, pero las credenciales no deben incluirse en la URL.",
+      "La cadena de consulta permite conservar y compartir los filtros mediante el enlace.",
+      "Un enlace normal no reproduce el cuerpo de un POST."
+    ]
   },
   {
     "id": "DWCS-R20-U1-041",
@@ -969,7 +1164,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Los parámetros son **searchTerm=pantalones** y **section=WOMAN**.\nAl estar en la cadena de consulta GET, compartir el enlace conserva los filtros de búsqueda.",
     "section": "4.5. Métodos HTTP: GET vs POST",
     "reference": "PDF original UD1, pág. 12",
     "sourcePage": 12,
@@ -989,11 +1184,30 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "En **MVC**, el servlet actúa como controlador de la petición y coordina los resultados.\nLa **JSP** actúa como vista y presenta los datos en HTML.\nLa separación facilita mantener la lógica de control y la presentación.",
     "section": "4.6. JSP vs Servlets",
     "reference": "PDF original UD1, pág. 14",
     "sourcePage": 14,
-    "conceptGroup": "DWCS-U1-mvc"
+    "conceptGroup": "DWCS-U1-mvc",
+    "comparison": {
+      "headers": [
+        "Componente",
+        "Papel MVC",
+        "Ejemplo de búsqueda"
+      ],
+      "rows": [
+        [
+          "Servlet",
+          "Controlador.",
+          "Recibe parámetros y coordina la obtención de resultados."
+        ],
+        [
+          "JSP",
+          "Vista.",
+          "Presenta los resultados en HTML."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U1-038",
@@ -1005,9 +1219,9 @@ export const DWCS_QUESTIONS: Question[] = [
     "prompt": "En una aplicación Java basada en el patrón MVC que utiliza servlets y JSP, ¿qué reparto de responsabilidades es el más adecuado?",
     "solution": "La tabla asigna al servlet la responsabilidad de controlador y a JSP la de vista.\n\nAmbos se ejecutan en el entorno servidor y cooperan para presentar una respuesta al usuario.",
     "options": [
-      "JSP para actuar siempre como controlador y servlet exclusivamente para maquetación.",
-      "JSP ejecutada por el navegador y servlet como fichero CSS.",
-      "Servlet para almacenar datos en lugar de una base de datos y JSP como protocolo HTTP.",
+      "JSP como controlador y servlet como vista.",
+      "Servlet como controlador y JSP como capa de almacenamiento.",
+      "Servlet como vista y JSP como modelo de datos.",
       "Servlet para coordinar la petición y JSP para presentar los datos."
     ],
     "correct": [
@@ -1018,7 +1232,28 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4.6. JSP vs Servlets",
     "reference": "PDF original UD1, pág. 14",
     "sourcePage": 14,
-    "conceptGroup": "DWCS-U1-mvc"
+    "conceptGroup": "DWCS-U1-mvc",
+    "optionFeedback": [
+      "Invierte los papeles habituales de vista y controlador en el patrón planteado.",
+      "La JSP presenta datos; no es la capa de almacenamiento.",
+      "Asigna al servlet la vista y a la JSP el modelo, en lugar del reparto solicitado.",
+      "El servlet coordina la petición y la JSP presenta los resultados."
+    ],
+    "revision": 2,
+    "previousVersion": {
+      "revision": 1,
+      "prompt": "En una aplicación Java basada en el patrón MVC que utiliza servlets y JSP, ¿qué reparto de responsabilidades es el más adecuado?",
+      "solution": "La tabla asigna al servlet la responsabilidad de controlador y a JSP la de vista.\n\nAmbos se ejecutan en el entorno servidor y cooperan para presentar una respuesta al usuario.",
+      "options": [
+        "JSP para actuar siempre como controlador y servlet exclusivamente para maquetación.",
+        "JSP ejecutada por el navegador y servlet como fichero CSS.",
+        "Servlet para almacenar datos en lugar de una base de datos y JSP como protocolo HTTP.",
+        "Servlet para coordinar la petición y JSP para presentar los datos."
+      ],
+      "correct": [
+        3
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U1-039",
@@ -1032,7 +1267,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**XAMPP** proporciona componentes locales de servidor y PHP para ejecutar la aplicación.\n**Visual Studio Code** edita y organiza el código; el navegador permite comprobar la respuesta.\nUn editor por sí solo no sustituye al intérprete ni al servidor.",
     "section": "5. Herramientas de desarrollo",
     "reference": "PDF original UD1, pág. 14",
     "sourcePage": 14,
@@ -1060,7 +1295,11 @@ export const DWCS_QUESTIONS: Question[] = [
     "reference": "PDF original UD1, pág. 15",
     "sourcePage": 15,
     "conceptGroup": "DWCS-U1-post-security",
-    "format": "true-false"
+    "format": "true-false",
+    "optionFeedback": [
+      "POST coloca los datos en el cuerpo, pero eso no cifra la conexión.",
+      "La protección en tránsito depende de HTTPS/TLS, no de elegir POST."
+    ]
   },
   {
     "id": "DWCS-R20-U1-036",
@@ -1074,7 +1313,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Recargar puede **reenviar el cuerpo POST** y repetir una operación como una inscripción.\nLa confirmación ayuda a evitar ese reenvío involuntario; no es un aviso de cifrado o de contraseña incorrecta.",
     "section": "4.5. Métodos HTTP: GET vs POST",
     "reference": "PDF original UD1, pág. 15",
     "sourcePage": 15,
@@ -1092,7 +1331,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El formulario utiliza **POST** para enviar datos en el cuerpo.\n**multipart/form-data** separa las partes del formulario y permite transmitir el contenido de los archivos.\nEl servidor puede imponer límites de tamaño; POST no es ilimitado.",
     "section": "4.5. Métodos HTTP: GET vs POST",
     "reference": "PDF original UD1, pág. 15",
     "sourcePage": 15,
@@ -1110,7 +1349,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "La respuesta **estática** proviene de un documento previamente almacenado.\nLa **dinámica** se construye ejecutando lógica según datos o petición; ambas pueden entregar HTML.",
     "section": "2. Web estática vs web dinámica",
     "reference": "PDF original UD1, pág. 6",
     "sourcePage": 6,
@@ -1139,7 +1378,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "3. Lado cliente",
     "reference": "PDF original UD1, pág. 7",
     "sourcePage": 7,
-    "conceptGroup": "DWCS-U1-execution-location"
+    "conceptGroup": "DWCS-U1-execution-location",
+    "optionFeedback": [
+      "Que el usuario vea el resultado no implica que todos los cálculos se hayan ejecutado allí.",
+      "El caso sitúa la validación JavaScript en el navegador y el cálculo PHP en el servidor.",
+      "HTTP comunica los extremos, pero no traslada por sí mismo la ejecución JavaScript al servidor.",
+      "Invierte las ubicaciones indicadas para este caso concreto."
+    ]
   },
   {
     "id": "DWCS-R20-U1-051",
@@ -1153,7 +1398,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Tres ejemplos de servidores web son **Apache HTTP Server, Nginx e IIS**.\nDos ejemplos empresariales Java son **JBoss EAP y GlassFish**; también valen otros productos adecuados como WildFly o Payara.\nSe distinguen por servir recursos HTTP frente a proporcionar el entorno y servicios de ejecución empresarial.",
     "section": "4.1. Servidores web y servidores de aplicaciones",
     "reference": "PDF original UD1, pág. 8",
     "sourcePage": 8,
@@ -1185,7 +1430,14 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4.2. Lenguajes del programación en el entorno servidor",
     "reference": "PDF original UD1, pág. 9",
     "sourcePage": 9,
-    "conceptGroup": "DWCS-U1-server-languages"
+    "conceptGroup": "DWCS-U1-server-languages",
+    "optionFeedback": [
+      "Un motor del servidor puede ejecutar PHP mezclado con HTML.",
+      "CGI es una interfaz que admite distintos lenguajes, no exige PHP.",
+      "Separar funcionalidad asociada a la presentación es la característica de code-behind.",
+      "El navegador recibe el HTML resultante y no necesita interpretar PHP.",
+      "El servidor puede delegar la generación en un programa externo."
+    ]
   },
   {
     "id": "DWCS-R20-U2-001",
@@ -1199,7 +1451,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El **servidor ejecuta PHP** y envía el resultado, por ejemplo HTML.\nEl navegador interpreta ese contenido web y no necesita ejecutar el código fuente PHP.",
     "section": "1. PHP",
     "reference": "PDF original UD2, pág. 1",
     "sourcePage": 1,
@@ -1217,7 +1469,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**phpinfo()** muestra información extensa del entorno: configuración, módulos, versión y archivo de configuración cargado.\n**phpversion()** devuelve la versión de PHP.",
     "section": "1. PHP",
     "reference": "PDF original UD2, pág. 1",
     "sourcePage": 1,
@@ -1246,7 +1498,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1. PHP",
     "reference": "PDF original UD2, pág. 1",
     "sourcePage": 1,
-    "conceptGroup": "DWCS-U2-tags"
+    "conceptGroup": "DWCS-U2-tags",
+    "optionFeedback": [
+      "La apertura completa <?php no depende de short_open_tag.",
+      "Las etiquetas HTML php no delimitan código PHP.",
+      "La apertura corta <? depende de esa directiva.",
+      "Es la delimitación presentada para JSP, no la apertura completa de PHP."
+    ]
   },
   {
     "id": "DWCS-R20-U2-004",
@@ -1260,7 +1518,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$precio = 12;\n$Precio = 20;\necho $precio . '|' . $Precio;",
-    "check": "",
+    "check": "La salida es **12|20**.\nLos nombres `$precio` y `$Precio` distinguen mayúsculas y representan variables independientes.",
     "section": "1.1. Variables",
     "reference": "PDF original UD2, pág. 1",
     "sourcePage": 1,
@@ -1280,7 +1538,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$a = 0;\n$b = null;\n$c = '';\nvar_dump(isset($a));\nvar_dump(isset($b));\nvar_dump(isset($a, $c));",
-    "check": "",
+    "check": "Los resultados son **true, false, true**, en ese orden.\nisset exige valores definidos y distintos de null: **0 y la cadena vacía sí cumplen**, null no.",
     "section": "1.1. Variables",
     "reference": "PDF original UD2, pág. 1",
     "sourcePage": 1,
@@ -1300,7 +1558,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Con varios argumentos, **todos** deben estar definidos y ser distintos de null para devolver true.\nUn argumento que no cumpla basta para obtener false; 0 o una cadena vacía no son null.",
     "section": "1.1. Variables",
     "reference": "PDF original UD2, pág. 1",
     "sourcePage": 1,
@@ -1318,7 +1576,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$a = 10;\n$b = $a;\n$b = 25;\necho $a . '|' . $b;",
-    "check": "",
+    "check": "La salida es **10|25**.\nLa asignación es por **valor**: cambiar `$b` no modifica `$a`.",
     "section": "1.1. Variables",
     "reference": "PDF original UD2, pág. 1",
     "sourcePage": 1,
@@ -1349,7 +1607,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.1. Variables",
     "reference": "PDF original UD2, pág. 1",
     "sourcePage": 1,
-    "conceptGroup": "DWCS-U2-isset"
+    "conceptGroup": "DWCS-U2-isset",
+    "optionFeedback": [
+      "El entero cero está definido y no es null: isset devuelve true.",
+      "La cadena vacía está definida y no es null: isset devuelve true.",
+      "El valor null hace que isset devuelva false.",
+      "El booleano false es un valor distinto de null: isset devuelve true."
+    ]
   },
   {
     "id": "DWCS-R20-U2-115",
@@ -1363,7 +1627,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El terminador habitual es el **punto y coma (;)**.\nLa etiqueta de cierre PHP implica la terminación de la última sentencia; sin ella se escribe el punto y coma donde la sintaxis lo exige.",
     "section": "1. PHP",
     "reference": "PDF original UD2, pág. 1",
     "sourcePage": 1,
@@ -1410,11 +1674,30 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El **tipado dinámico** permite que el tipo dependa del valor asignado a la variable.\nEl **tipado débil** permite conversiones implícitas en determinados contextos; no impide utilizar declaraciones de tipos.",
     "section": "1.3. Tipos de datos",
     "reference": "PDF original UD2, págs. 2-3",
     "sourcePage": 2,
-    "conceptGroup": "DWCS-U2-types"
+    "conceptGroup": "DWCS-U2-types",
+    "comparison": {
+      "headers": [
+        "Concepto",
+        "Qué describe",
+        "Ejemplo"
+      ],
+      "rows": [
+        [
+          "Dinámico",
+          "El tipo depende del valor asignado.",
+          "Una variable puede recibir valores de distintos tipos."
+        ],
+        [
+          "Débil",
+          "Hay conversiones implícitas en ciertos contextos.",
+          "Sumar un entero y una cadena numérica."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U2-010",
@@ -1428,7 +1711,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$numero = '12';\necho $numero + 3;\necho '|' . gettype($numero);",
-    "check": "",
+    "check": "La salida es **15|string**.\nLa suma interpreta temporalmente la cadena numérica como número, pero no reasigna `$numero`: conserva su tipo string.",
     "section": "1.3. Tipos de datos",
     "reference": "PDF original UD2, pág. 3",
     "sourcePage": 3,
@@ -1448,7 +1731,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$a = (int) 7.9;\n$b = (bool) 0;\n$c = (string) 12;\nvar_dump($a);\nvar_dump($b);\nvar_dump($c);",
-    "check": "",
+    "check": "Los resultados son **int(7), bool(false) y string(2) \"12\"**.\nEl cast a int trunca 7.9, el cero pasa a false y el 12 se convierte en texto de dos caracteres.",
     "section": "1.3. Tipos de datos",
     "reference": "PDF original UD2, págs. 3-4",
     "sourcePage": 3,
@@ -1468,7 +1751,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$x = '25';\nvar_dump(is_numeric($x));\nvar_dump(is_int($x));\nvar_dump(is_null($x));",
-    "check": "",
+    "check": "Los resultados son **true, false, false**.\n`25` entre comillas es una cadena numérica, no un int ni null.",
     "section": "1.3. Tipos de datos",
     "reference": "PDF original UD2, pág. 3",
     "sourcePage": 3,
@@ -1488,7 +1771,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Se declara con **const** o **define()**, por ejemplo `const IVA = 0.21;`.\nSe utiliza **sin $** y no puede reasignarse como una variable.",
     "section": "1.4. Constantes en PHP",
     "reference": "PDF original UD2, pág. 5",
     "sourcePage": 5,
@@ -1506,8 +1789,8 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [
       "echo devuelve el número de caracteres escritos.",
       "print devuelve 1 y puede utilizarse en una expresión.",
-      "echo convierte cualquier variable en un array.",
-      "print solo puede generar texto plano, no HTML."
+      "echo y print devuelven ambos el entero 1.",
+      "print no devuelve ningún valor y echo devuelve 1."
     ],
     "correct": [
       1
@@ -1517,7 +1800,28 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.5. Generación de HTML",
     "reference": "PDF original UD2, pág. 5",
     "sourcePage": 5,
-    "conceptGroup": "DWCS-U2-print"
+    "conceptGroup": "DWCS-U2-print",
+    "optionFeedback": [
+      "echo produce salida pero no devuelve un número utilizable en una expresión.",
+      "print produce salida y devuelve el entero 1.",
+      "Solo print devuelve ese 1; echo no devuelve un valor utilizable.",
+      "Intercambia los comportamientos de ambas construcciones."
+    ],
+    "revision": 2,
+    "previousVersion": {
+      "revision": 1,
+      "prompt": "¿Qué diferencia existe entre echo y print respecto al valor que devuelven?",
+      "solution": "echo: genera salida, pero no devuelve un valor que pueda utilizarse en una expresión.\nprint: también genera salida y devuelve el entero 1.\n\nAmbas permiten generar HTML; printf() es una función distinta que aplica formatos a la salida.",
+      "options": [
+        "echo devuelve el número de caracteres escritos.",
+        "print devuelve 1 y puede utilizarse en una expresión.",
+        "echo convierte cualquier variable en un array.",
+        "print solo puede generar texto plano, no HTML."
+      ],
+      "correct": [
+        1
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U2-015",
@@ -1531,7 +1835,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$precio = 12.346;\nprintf('Total: %.2f EUR', $precio);",
-    "check": "",
+    "check": "La salida exacta es **Total: 12.35 EUR**.\n`%.2f` muestra dos decimales y redondea el valor presentado sin modificar `$precio`.",
     "section": "1.5. Generación de HTML",
     "reference": "PDF original UD2, pág. 5",
     "sourcePage": 5,
@@ -1551,7 +1855,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$nombre = 'Ana';\necho 'Hola $nombre' . \"\\n\";\necho \"Hola $nombre\";",
-    "check": "",
+    "check": "La primera línea es **Hola $nombre** y la segunda **Hola Ana**.\nLas comillas simples conservan la variable como texto; las dobles la interpolan.\n`\"\\n\"` añade el salto de línea entre ambas.",
     "section": "1.6. Cadenas de caracteres",
     "reference": "PDF original UD2, pág. 6",
     "sourcePage": 6,
@@ -1571,7 +1875,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$datos = ['curso' => 'DAW'];\necho \"Ciclo: {$datos['curso']}\";",
-    "check": "",
+    "check": "La salida es **Ciclo: DAW**.\nLas llaves delimitan el acceso al elemento del array dentro de la cadena; `$` sigue inmediatamente a `{`.",
     "section": "1.6. Cadenas de caracteres",
     "reference": "PDF original UD2, pág. 7",
     "sourcePage": 7,
@@ -1623,7 +1927,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nvar_dump(5 == '5');\nvar_dump(5 === '5');\nvar_dump(true == 1);\nvar_dump(true === 1);",
-    "check": "",
+    "check": "Los booleanos son **true, false, true, false**.\n`==` permite conversiones; `===` exige coincidencia de **valor y tipo**.",
     "section": "1.8. Operadores",
     "reference": "PDF original UD2, págs. 9-10",
     "sourcePage": 9,
@@ -1643,7 +1947,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Se utiliza **===** cuando deben coincidir valor y tipo.\nEvita aceptar una equivalencia causada por conversión implícita, como confundir el entero 5 con la cadena \"5\".",
     "section": "1.8. Operadores",
     "reference": "PDF original UD2, págs. 9-10",
     "sourcePage": 9,
@@ -1661,7 +1965,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$a = 7;\n$b = 2;\necho ($a / $b) . '|';\necho ($a % $b) . '|';\necho ($b ** 3);",
-    "check": "",
+    "check": "Los resultados son **3.5|1|8**.\n`/` calcula el cociente, `%` el resto de la división entera y `**` la potencia.",
     "section": "1.8. Operadores",
     "reference": "PDF original UD2, pág. 9",
     "sourcePage": 9,
@@ -1681,7 +1985,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$a = 4;\n$b = $a++;\n$c = ++$a;\necho \"$a|$b|$c\";",
-    "check": "",
+    "check": "La salida es **6|4|6**.\nEl postincremento asigna el 4 anterior a `$b` y deja `$a` en 5; el preincremento lo lleva a 6 antes de asignar `$c`.",
     "section": "1.8. Operadores",
     "reference": "PDF original UD2, pág. 10",
     "sourcePage": 10,
@@ -1701,7 +2005,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nvar_dump(true && false);\nvar_dump(true || false);\nvar_dump(true xor true);\nvar_dump(true xor false);",
-    "check": "",
+    "check": "Los booleanos son **false, true, false, true**.\n`&&` requiere dos valores verdaderos, `||` al menos uno y **xor exactamente uno**.",
     "section": "1.8. Operadores",
     "reference": "PDF original UD2, pág. 10",
     "sourcePage": 10,
@@ -1721,7 +2025,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$a = true && false;\n$b = true and false;\nvar_dump($a);\nvar_dump($b);",
-    "check": "",
+    "check": "Los resultados son **false para $a y true para $b**.\n`&&` tiene prioridad sobre la asignación; `and` tiene menos prioridad que `=`, de modo que `$b` recibe true antes de evaluar el resto.",
     "section": "1.8. Operadores",
     "reference": "PDF original UD2, pág. 11",
     "sourcePage": 11,
@@ -1741,7 +2045,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nvar_dump(2 <=> 9);\nvar_dump(8 <=> 8);\nvar_dump(9 <=> 2);",
-    "check": "",
+    "check": "Los enteros son **-1, 0 y 1**, respectivamente.\n`<=>` compara si el operando izquierdo es menor, igual o mayor que el derecho.",
     "section": "1.8. Operadores",
     "reference": "PDF original UD2, pág. 11",
     "sourcePage": 11,
@@ -1761,7 +2065,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$nombre = '';\nvar_dump($nombre ?? 'Invitado');\nvar_dump($nombre ?: 'Invitado');",
-    "check": "",
+    "check": "`??` conserva la **cadena vacía** y `?:` devuelve **Invitado**.\nLa coalescencia comprueba existencia/null; Elvis utiliza la evaluación booleana.",
     "section": "1.8. Operadores",
     "reference": "PDF original UD2, págs. 11-13",
     "sourcePage": 11,
@@ -1781,11 +2085,30 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**??** conserva los valores definidos y distintos de null.\n**?:** utiliza la alternativa para valores falsos; por eso 0, false y una cadena vacía dan resultados diferentes.",
     "section": "1.8. Operadores",
     "reference": "PDF original UD2, págs. 11-13",
     "sourcePage": 11,
-    "conceptGroup": "DWCS-U2-null-elvis"
+    "conceptGroup": "DWCS-U2-null-elvis",
+    "comparison": {
+      "headers": [
+        "Operador",
+        "Selecciona la alternativa cuando",
+        "Con 0, false o cadena vacía"
+      ],
+      "rows": [
+        [
+          "??",
+          "La variable no existe o contiene null.",
+          "Conserva el valor."
+        ],
+        [
+          "?:",
+          "La expresión se evalúa como falsa.",
+          "Utiliza la alternativa."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U2-114",
@@ -1799,7 +2122,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**&& tiene más prioridad que =; and tiene menos**.\nEn el ejemplo, `$a = true && false` asigna false y `$a = true and false` asigna true antes de evaluar and; los paréntesis fijan el orden deseado.",
     "section": "1.8. Operadores",
     "reference": "PDF original UD2, pág. 11",
     "sourcePage": 11,
@@ -1819,7 +2142,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$edad = 18;\n$mensaje = $edad >= 18 ? 'Mayor' : 'Menor';\necho $mensaje;",
-    "check": "",
+    "check": "Se almacena y muestra **Mayor**.\n`>= 18` incluye exactamente 18 y el ternario selecciona su primer resultado.",
     "section": "1.8. Operadores",
     "reference": "PDF original UD2, pág. 12",
     "sourcePage": 12,
@@ -1871,7 +2194,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$a = true;\n$b = false;\nif ($a)\n    if ($b)\n        echo 'B';\n    else\n        echo 'C';",
-    "check": "",
+    "check": "Se imprime **C**.\nEl else pertenece a `if ($b)`, el if más cercano sin else; `$a` permite entrar y `$b` es false.",
     "section": "1.10. Estructuras de control. Ejemplos",
     "reference": "PDF original UD2, pág. 16",
     "sourcePage": 16,
@@ -1891,7 +2214,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$nota = 8;\nif ($nota >= 5) {\n    echo 'Aprobado';\n} elseif ($nota >= 7) {\n    echo 'Notable';\n} else {\n    echo 'Suspenso';\n}",
-    "check": "",
+    "check": "Se imprime **Aprobado**.\nLa primera condición ya es verdadera y excluye las ramas siguientes; los límites más restrictivos deben ir antes para clasificar por tramos.",
     "section": "1.10. Estructuras de control. Ejemplos",
     "reference": "PDF original UD2, pág. 17",
     "sourcePage": 17,
@@ -1911,11 +2234,30 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**while** comprueba antes del cuerpo y puede ejecutarse cero veces.\n**do-while** comprueba después y ejecuta el cuerpo al menos una vez.",
     "section": "1.10. Estructuras de control. Ejemplos",
     "reference": "PDF original UD2, págs. 18-19",
     "sourcePage": 18,
-    "conceptGroup": "DWCS-U2-while"
+    "conceptGroup": "DWCS-U2-while",
+    "comparison": {
+      "headers": [
+        "Bucle",
+        "Comprobación",
+        "Si la condición empieza falsa"
+      ],
+      "rows": [
+        [
+          "while",
+          "Antes del cuerpo.",
+          "Cero iteraciones."
+        ],
+        [
+          "do-while",
+          "Después del cuerpo.",
+          "Al menos una iteración."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U2-031",
@@ -1929,7 +2271,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$a = 5;\n$b = 5;\nwhile ($a < 3) {\n    $a++;\n}\ndo {\n    $b++;\n} while ($b < 3);\necho \"$a|$b\";",
-    "check": "",
+    "check": "Los valores finales son **5|6**.\nwhile no entra; do-while incrementa `$b` una vez antes de comprobar la condición falsa.",
     "section": "1.10. Estructuras de control. Ejemplos",
     "reference": "PDF original UD2, págs. 18-19",
     "sourcePage": 18,
@@ -1949,7 +2291,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nfor ($i = 1; $i <= 3; $i++) {\n    echo $i . ' ';\n}\necho '| ' . $i;",
-    "check": "",
+    "check": "Se muestra **1 2 3 | 4**.\nEl contador se incrementa después de cada vuelta; cuando llega a 4, la condición falla y ese valor se conserva.",
     "section": "1.10. Estructuras de control. Ejemplos",
     "reference": "PDF original UD2, pág. 20",
     "sourcePage": 20,
@@ -1969,7 +2311,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$opcion = '2';\nswitch ($opcion) {\n    case 1:\n        echo 'A';\n        break;\n    case 2:\n        echo 'B';\n    case 3:\n        echo 'C';\n        break;\n    default:\n        echo 'D';\n}",
-    "check": "",
+    "check": "La salida es **BC**.\nswitch compara de forma amplia: la cadena \"2\" coincide con case 2.\nLa ausencia de break continúa con el cuerpo de case 3 hasta encontrar su break.",
     "section": "1.10. Estructuras de control. Ejemplos",
     "reference": "PDF original UD2, págs. 21-22",
     "sourcePage": 21,
@@ -1989,7 +2331,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**switch** es apropiado para comparar una misma expresión con valores concretos.\n**if/elseif/else** permite condiciones diferentes, rangos y combinaciones lógicas.",
     "section": "1.10. Estructuras de control. Ejemplos",
     "reference": "PDF original UD2, pág. 23",
     "sourcePage": 23,
@@ -2007,12 +2349,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php $logueado = false; ?>\n<?php if ($logueado): ?>\n<p>Bienvenido</p>\n<?php else: ?>\n<p>Inicia sesión</p>\n<?php endif; ?>",
-    "check": "",
+    "check": "Se envía el párrafo **<p>Inicia sesión</p>**.\nLa condición es false y entra en else; la estructura alternativa termina con **endif;**.",
     "section": "1.10. Estructuras de control. Ejemplos",
     "reference": "PDF original UD2, pág. 24",
     "sourcePage": 24,
     "conceptGroup": "DWCS-U2-alt-syntax",
-    "codeTask": "interpret"
+    "codeTask": "interpret",
+    "expectedOutput": "<p>Inicia sesión</p>\n"
   },
   {
     "id": "DWCS-R20-U2-036",
@@ -2026,7 +2369,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nfor ($i = 1; $i <= 6; $i++) {\n    if ($i === 2) {\n        continue;\n    }\n    if ($i === 5) {\n        break;\n    }\n    echo $i;\n}",
-    "check": "",
+    "check": "Se imprime **134**.\n**continue** omite la salida de 2 y continúa el bucle; **break** lo termina al llegar a 5, antes de imprimirlo.",
     "section": "1.10. Estructuras de control. Ejemplos",
     "reference": "PDF original UD2, págs. 25-26",
     "sourcePage": 25,
@@ -2046,7 +2389,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**break** sale de la estructura actual y **break 2**, de dos estructuras anidadas existentes.\n**continue** salta el resto de la iteración y prosigue el bucle; no equivale a finalizarlo.",
     "section": "1.10. Estructuras de control. Ejemplos",
     "reference": "PDF original UD2, págs. 25-26",
     "sourcePage": 25,
@@ -2064,7 +2407,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Un array indexado utiliza **claves numéricas**; uno asociativo puede utilizar **claves de texto**.\nSe accede al valor mediante su clave entre corchetes; PHP permite combinar claves y tipos de valores.",
     "section": "1.11. Arrays",
     "reference": "PDF original UD2, págs. 27-29",
     "sourcePage": 27,
@@ -2082,7 +2425,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$datos = ['curso' => 'DAW'];\n$datos[] = 'DAM';\n$datos['curso'] = 'ASIR';\nprint_r($datos);",
-    "check": "",
+    "check": "La clave **curso** queda con el valor **ASIR**.\nSe añade la clave numérica **0** con el valor **DAM**; reasignar una clave existente la sustituye y `[]` añade una entrada.",
     "section": "1.11. Arrays",
     "reference": "PDF original UD2, págs. 30-31",
     "sourcePage": 30,
@@ -2102,7 +2445,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**print_r** representa las claves y valores del array de forma legible.\n**<pre>** conserva espacios y saltos de línea en su visualización HTML; no modifica los datos ni sus claves.",
     "section": "1.11. Arrays",
     "reference": "PDF original UD2, pág. 31",
     "sourcePage": 31,
@@ -2120,7 +2463,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$datos = ['A', 'B', 'C'];\nunset($datos[1]);\necho count($datos) . '|';\necho implode(',', array_keys($datos));",
-    "check": "",
+    "check": "Quedan **dos elementos**, con claves **0 y 2**; la salida es 2|0,2.\nunset elimina la entrada indicada pero no renumera las demás; count mide cuántas existen.",
     "section": "1.12. Funciones para trabajar con arrays",
     "reference": "PDF original UD2, págs. 32-33",
     "sourcePage": 32,
@@ -2140,13 +2483,32 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$datos = ['precio' => null];\nvar_dump(array_key_exists('precio', $datos));\nvar_dump(isset($datos['precio']));",
-    "check": "",
+    "check": "**array_key_exists devuelve true** porque la clave precio existe.\n**isset devuelve false** porque el valor es null; distingue existencia de clave y valor no nulo.",
     "section": "1.12. Funciones para trabajar con arrays",
     "reference": "PDF original UD2, pág. 34",
     "sourcePage": 34,
     "conceptGroup": "DWCS-U2-key-null",
     "codeTask": "interpret",
-    "expectedOutput": "bool(true)\nbool(false)\n"
+    "expectedOutput": "bool(true)\nbool(false)\n",
+    "comparison": {
+      "headers": [
+        "Comprobación",
+        "Clave ausente",
+        "Clave con null"
+      ],
+      "rows": [
+        [
+          "array_key_exists",
+          "false.",
+          "true."
+        ],
+        [
+          "isset",
+          "false.",
+          "false."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U2-042",
@@ -2211,7 +2573,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.12. Funciones para trabajar con arrays",
     "reference": "PDF original UD2, pág. 34",
     "sourcePage": 34,
-    "conceptGroup": "DWCS-U2-key-null"
+    "conceptGroup": "DWCS-U2-key-null",
+    "optionFeedback": [
+      "array_values devuelve valores, pero no comprueba si existe una clave concreta.",
+      "is_numeric comprueba el carácter numérico del valor y no la existencia de esa clave.",
+      "array_key_exists admite que una clave existente tenga valor null.",
+      "isset devuelve false para null y no permite distinguir ese caso de una clave ausente."
+    ]
   },
   {
     "id": "DWCS-R20-U2-043",
@@ -2225,7 +2593,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$a = ['PHP', 'Java', 'SQL'];\n$b = ['Java', 'HTML'];\necho implode(',', array_merge($a, $b));\necho '|';\necho implode(',', array_diff($a, $b));",
-    "check": "",
+    "check": "La salida es **PHP,Java,SQL,Java,HTML|PHP,SQL**.\narray_merge combina los arrays sin eliminar los valores duplicados.\narray_diff conserva los valores del primero ausentes en el segundo, con sus claves; implode los presenta separados por comas.",
     "section": "1.12. Funciones para trabajar con arrays",
     "reference": "PDF original UD2, pág. 35",
     "sourcePage": 35,
@@ -2245,7 +2613,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$numeros = range(8, 2, 2);\necho implode(' - ', $numeros);",
-    "check": "",
+    "check": "range genera **8, 6, 4 y 2**: secuencia descendente con paso dos.\nimplode intercala el separador y muestra **8 - 6 - 4 - 2**.",
     "section": "1.12. Funciones para trabajar con arrays",
     "reference": "PDF original UD2, págs. 36-37",
     "sourcePage": 36,
@@ -2265,7 +2633,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**array_first() no está disponible en PHP 8.2**: se incorporó en PHP 8.5.\n**array_key_first()** obtiene la primera clave; antes de acceder al valor se comprueba que el array no esté vacío.",
     "section": "1.12. Funciones para trabajar con arrays",
     "reference": "PDF original UD2, pág. 36",
     "sourcePage": 36,
@@ -2283,7 +2651,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$tarifas = ['PHP' => 15, 'JS' => 18];\nforeach ($tarifas as $nombre => $precio) {\n    echo $nombre . ':' . $precio . ' ';\n}",
-    "check": "",
+    "check": "Se imprime **PHP:15 JS:18**, con un espacio final.\n`$nombre` recibe cada **clave** y `$precio` su **valor**, siguiendo las entradas del array.",
     "section": "1.13. Foreach",
     "reference": "PDF original UD2, págs. 38-39",
     "sourcePage": 38,
@@ -2315,7 +2683,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.13. Foreach",
     "reference": "PDF original UD2, págs. 38-41",
     "sourcePage": 38,
-    "conceptGroup": "DWCS-U2-sparse"
+    "conceptGroup": "DWCS-U2-sparse",
+    "optionFeedback": [
+      "foreach recorre las entradas reales aunque sus claves tengan huecos.",
+      "count cuenta entradas: no garantiza que exista cada índice entre cero y count-1.",
+      "for no crea un ámbito de bloque local independiente en PHP.",
+      "La forma clave => valor permite obtener ambos en cada iteración."
+    ]
   },
   {
     "id": "DWCS-R20-U2-047",
@@ -2329,7 +2703,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "count no garantiza claves **numéricas consecutivas**.\nUn for basado en 0..count-1 puede acceder a claves inexistentes; **foreach** recorre las entradas reales.",
     "section": "1.13. Foreach",
     "reference": "PDF original UD2, págs. 40-41",
     "sourcePage": 40,
@@ -2347,7 +2721,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$tabla = [\n    [10, 20, 30],\n    [40, 50, 60]\n];\necho $tabla[0][2] . '|' . $tabla[1][0];",
-    "check": "",
+    "check": "Los valores son **30|40**.\nEl primer índice elige la fila y el segundo la posición dentro de ella; las listas del ejemplo empiezan en cero.",
     "section": "1.14. Arrays multidimensionales",
     "reference": "PDF original UD2, págs. 42-43",
     "sourcePage": 42,
@@ -2367,7 +2741,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**No es obligatorio** que las filas tengan la misma longitud o profundidad.\nUn array multidimensional es un array que contiene otros arrays y puede incluir otras clases de valores.",
     "section": "1.14. Arrays multidimensionales",
     "reference": "PDF original UD2, pág. 43",
     "sourcePage": 43,
@@ -2385,7 +2759,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$tabla = [];\nfor ($i = 0; $i < 2; $i++) {\n    for ($j = 0; $j < 3; $j++) {\n        $tabla[$i][$j] = $i + $j;\n    }\n}\necho count($tabla) . '|' . count($tabla[0]);\necho '|' . $tabla[1][2];",
-    "check": "",
+    "check": "Se crean **dos filas y tres posiciones por fila**.\n`$tabla[1][2]` vale **3** porque se asigna 1 + 2; la salida completa es 2|3|3.",
     "section": "1.15. Crear y recorrer arrays multidimensionales",
     "reference": "PDF original UD2, pág. 45",
     "sourcePage": 45,
@@ -2405,7 +2779,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$tabla = [[2, 4], [5, 7, 1]];\nforeach ($tabla as $fila) {\n    $suma = 0;\n    foreach ($fila as $valor) {\n        $suma += $valor;\n    }\n    echo $suma . ' ';\n}",
-    "check": "",
+    "check": "Se muestran **6 y 13**, con un espacio tras cada suma.\n`$suma = 0` debe reiniciarse para cada fila; fuera del bucle exterior acumularía también la fila anterior.",
     "section": "1.15. Crear y recorrer arrays multidimensionales",
     "reference": "PDF original UD2, págs. 46-47",
     "sourcePage": 46,
@@ -2465,7 +2839,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Una **superglobal** está disponible directamente dentro de las funciones.\nUna global ordinaria no se importa automáticamente: puede pasarse como argumento o accederse mediante global.",
     "section": "1.16. Variables superglobales",
     "reference": "PDF original UD2, pág. 48",
     "sourcePage": 48,
@@ -2483,7 +2857,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**REQUEST_METHOD** comprueba el método HTTP; **isset($_POST[\"nombre\"])** comprueba un campo no nulo.\nPuede llegar un POST sin nombre, por lo que las dos condiciones no son equivalentes.",
     "section": "1.16. Variables superglobales",
     "reference": "PDF original UD2, pág. 50",
     "sourcePage": 50,
@@ -2501,11 +2875,40 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**method** selecciona el método HTTP y **action**, la URL de destino.\n**name** determina la clave recibida por PHP; id no sustituye a name en el envío.",
     "section": "1.17. Formularios HTML: GET y POST",
     "reference": "PDF original UD2, págs. 51-53",
     "sourcePage": 51,
-    "conceptGroup": "DWCS-U2-form-attributes"
+    "conceptGroup": "DWCS-U2-form-attributes",
+    "comparison": {
+      "headers": [
+        "Atributo",
+        "Qué determina",
+        "Ejemplo"
+      ],
+      "rows": [
+        [
+          "method",
+          "Método HTTP.",
+          "post"
+        ],
+        [
+          "action",
+          "URL receptora.",
+          "recibir.php"
+        ],
+        [
+          "name",
+          "Clave del campo enviado.",
+          "name=\"edad\" → $_POST[\"edad\"]"
+        ],
+        [
+          "id",
+          "Identificación del elemento HTML.",
+          "id=\"years\" no cambia la clave edad."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U2-055",
@@ -2530,7 +2933,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.17. Formularios HTML: GET y POST",
     "reference": "PDF original UD2, págs. 51-53",
     "sourcePage": 51,
-    "conceptGroup": "DWCS-U2-form-attributes"
+    "conceptGroup": "DWCS-U2-form-attributes",
+    "optionFeedback": [
+      "POST proporciona el dato y name determina la clave edad.",
+      "$_SERVER describe aspectos de la petición y el entorno; no contiene ese campo enviado.",
+      "El método indicado es POST, no GET.",
+      "years es el id HTML; la clave del envío es el atributo name, edad."
+    ]
   },
   {
     "id": "DWCS-R20-U2-119",
@@ -2544,7 +2953,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nif (isset($_GET['cantidad'])) {\n    var_dump($_GET['cantidad']);\n    var_dump((int) $_GET['cantidad']);\n}",
-    "check": "",
+    "check": "Primero se obtiene **string(1) \"3\"** porque GET aporta el parámetro como cadena.\nEl cast produce **int(3)**; isset verifica presencia/no-null y no valida el formato numérico.",
     "section": "1.17. Formularios HTML: GET y POST",
     "reference": "PDF original UD2, págs. 51-55",
     "sourcePage": 51,
@@ -2563,7 +2972,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nif ($_SERVER['REQUEST_METHOD'] === 'POST') {\n    echo 'Procesando';\n}\n?>\n<form action=\"\" method=\"post\">\n    <input name=\"nombre\">\n    <button>Enviar</button>\n</form>",
-    "check": "",
+    "check": "**action vacío** envía el formulario a la URL actual.\n**Procesando** se muestra en POST, no en la carga GET inicial.\nComprobar el método no verifica por sí solo que exista el campo nombre.",
     "section": "1.17. Formularios HTML: GET y POST",
     "reference": "PDF original UD2, págs. 54-55",
     "sourcePage": 54,
@@ -2595,7 +3004,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.17. Formularios HTML: GET y POST",
     "reference": "PDF original UD2, págs. 54-56",
     "sourcePage": 54,
-    "conceptGroup": "DWCS-U2-self-post"
+    "conceptGroup": "DWCS-U2-self-post",
+    "optionFeedback": [
+      "Un control number normalmente sigue enviando una cadena, no un entero PHP.",
+      "action vacío apunta a la URL actual.",
+      "POST proporciona normalmente estos campos mediante $_POST.",
+      "El método y la presencia de un campo son comprobaciones distintas."
+    ]
   },
   {
     "id": "DWCS-R20-U2-057",
@@ -2609,7 +3024,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "PHP recibe normalmente **\"25\" como cadena**.\nConvertir a int no demuestra que la entrada original fuera válida ni que cumpla el rango; se comprueban existencia, tipo y formato necesarios.",
     "section": "1.17. Formularios HTML: GET y POST",
     "reference": "PDF original UD2, págs. 55-56",
     "sourcePage": 55,
@@ -2627,7 +3042,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<form method=\"post\">\n    <input type=\"checkbox\" name=\"cursos[]\" value=\"PHP\">\n    <input type=\"checkbox\" name=\"cursos[]\" value=\"Java\">\n    <input type=\"checkbox\" name=\"cursos[]\" value=\"SQL\">\n    <button>Enviar</button>\n</form>",
-    "check": "",
+    "check": "Se recibe **$_POST[\"cursos\"]** con un array que contiene **PHP y SQL**.\nLos corchetes de `cursos[]` indican agrupación, pero no forman parte de la clave PHP.\nEl checkbox Java no marcado no se envía.",
     "section": "1.18. Selección múltiple en formularios HTML y PHP",
     "reference": "PDF original UD2, págs. 57-60",
     "sourcePage": 57,
@@ -2657,7 +3072,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.18. Selección múltiple en formularios HTML y PHP",
     "reference": "PDF original UD2, págs. 57-60",
     "sourcePage": 57,
-    "conceptGroup": "DWCS-U2-multi-form"
+    "conceptGroup": "DWCS-U2-multi-form",
+    "optionFeedback": [
+      "Los corchetes agrupan en PHP, pero falta multiple para permitir varias selecciones.",
+      "Combina selección múltiple con la agrupación que PHP interpreta como array.",
+      "multiple permite seleccionar, pero falta [] en name para la agrupación.",
+      "Los corchetes en id no sustituyen a los del atributo name."
+    ]
   },
   {
     "id": "DWCS-R20-U2-060",
@@ -2671,7 +3092,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**multiple** permite seleccionar varias opciones en el navegador.\n**name con []** permite que PHP agrupe sus valores como array.\nSi no se selecciona nada, la clave puede no llegar y debe contemplarse.",
     "section": "1.18. Selección múltiple en formularios HTML y PHP",
     "reference": "PDF original UD2, págs. 58-60",
     "sourcePage": 58,
@@ -2689,7 +3110,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**htmlspecialchars()** escapa caracteres especiales para incorporarlos como texto en el contexto HTML adecuado.\nTransforma `<`, `>`, `&` y, según las opciones, comillas; por ejemplo `<b>` se representa como `&lt;b&gt;`.\nNo valida el dato ni protege consultas SQL; para estas se requieren medidas como consultas preparadas.",
     "section": "1.19. Mostrar datos de formularios de forma segura",
     "reference": "PDF original UD2, págs. 61-64",
     "sourcePage": 61,
@@ -2707,7 +3128,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$nombre = '<b>Ana</b>';\necho htmlspecialchars($nombre);",
-    "check": "",
+    "check": "La salida contiene **&lt;b&gt;Ana&lt;/b&gt;**.\nEl navegador muestra **<b>Ana</b> como texto literal**, sin poner Ana en negrita, porque las etiquetas están escapadas.",
     "section": "1.19. Mostrar datos de formularios de forma segura",
     "reference": "PDF original UD2, págs. 61-64",
     "sourcePage": 61,
@@ -2738,7 +3159,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.19. Mostrar datos de formularios de forma segura",
     "reference": "PDF original UD2, págs. 61-64",
     "sourcePage": 61,
-    "conceptGroup": "DWCS-U2-escaping"
+    "conceptGroup": "DWCS-U2-escaping",
+    "optionFeedback": [
+      "El escape evita interpretar como etiquetas los caracteres especiales del nombre en ese contexto HTML.",
+      "Las restricciones de longitud se comprueban por separado.",
+      "htmlspecialchars transforma texto; no elimina archivos ni todos los scripts del servidor.",
+      "La protección de consultas SQL requiere medidas diferentes, como consultas preparadas."
+    ]
   },
   {
     "id": "DWCS-R20-U2-063",
@@ -2763,7 +3190,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.19. Mostrar datos de formularios de forma segura",
     "reference": "PDF original UD2, págs. 62-63",
     "sourcePage": 62,
-    "conceptGroup": "DWCS-U2-escape-flags"
+    "conceptGroup": "DWCS-U2-escape-flags",
+    "optionFeedback": [
+      "La opción trata las comillas, no exclusivamente los caracteres acentuados.",
+      "ENT_QUOTES incluye tanto comillas simples como dobles en el escape.",
+      "Las transforma en entidades; no las elimina del dato presentado.",
+      "Escapar HTML no valida una consulta SQL."
+    ]
   },
   {
     "id": "DWCS-R20-U2-064",
@@ -2777,7 +3210,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El formulario debe usar **POST** y **enctype=\"multipart/form-data\"**.\nEl control file necesita un name; PHP ofrece la información recibida mediante **$_FILES**.",
     "section": "1.20. Envío de ficheros",
     "reference": "PDF original UD2, págs. 65-66",
     "sourcePage": 65,
@@ -2795,7 +3228,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Los valores son **method=\"post\"** y **enctype=\"multipart/form-data\"**.\nPOST envía el cuerpo y multipart codifica los archivos junto a otros campos; el control también necesita name.",
     "section": "1.20. Envío de ficheros",
     "reference": "PDF original UD2, pág. 65",
     "sourcePage": 65,
@@ -2854,7 +3287,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El input usa **type=\"file\", multiple y name terminado en []**.\n$_FILES agrupa propiedades: por ejemplo, `$_FILES[\"ficheros\"][\"name\"][0]` y `[\"error\"][0]`.\nSe comprueba el resultado de cada archivo; permitir selección múltiple no garantiza subidas correctas.",
     "section": "1.20. Envío de ficheros",
     "reference": "PDF original UD2, págs. 67-69",
     "sourcePage": 67,
@@ -2872,7 +3305,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**full_path** procede del navegador y puede no describir una jerarquía real.\nNo es una ruta fiable del servidor ni sustituye a **tmp_name** para localizar el temporal.",
     "section": "1.20. Envío de ficheros",
     "reference": "PDF original UD2, pág. 67",
     "sourcePage": 67,
@@ -2903,7 +3336,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.20. Envío de ficheros",
     "reference": "PDF original UD2, págs. 68-69",
     "sourcePage": 68,
-    "conceptGroup": "DWCS-U2-upload-valid"
+    "conceptGroup": "DWCS-U2-upload-valid",
+    "optionFeedback": [
+      "El servidor debe aplicar su propio límite de tamaño.",
+      "El cliente puede alterar campos ocultos y metadatos; no son prueba suficiente.",
+      "El tipo se valida con controles del servidor adecuados a la aplicación.",
+      "Un código de error informa de si la recepción se completó correctamente."
+    ]
   },
   {
     "id": "DWCS-R20-U2-066",
@@ -2917,7 +3356,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**move_uploaded_file()** mueve una subida HTTP POST desde el temporal a un destino elegido.\nEl origen se obtiene de **tmp_name**, no del nombre original suministrado por el cliente.\nSe comprueba el error de subida y el resultado del movimiento.",
     "section": "1.20. Envío de ficheros",
     "reference": "PDF original UD2, págs. 70-72",
     "sourcePage": 70,
@@ -2935,7 +3374,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Una **directiva** configura el comportamiento de PHP y suele escribirse en php.ini como nombre = valor.\n**phpinfo()** permite identificar el archivo realmente cargado y sus valores; su ubicación depende del entorno.",
     "section": "1.21. Directivas",
     "reference": "PDF original UD2, págs. 73-75",
     "sourcePage": 73,
@@ -2953,7 +3392,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**php.ini** configura el entorno que lo carga; puede requerir reiniciar o recargar sus procesos.\n**ini_set()** cambia una directiva modificable para la ejecución del script sin editar el archivo.\n**ini_get()** consulta el valor actual.",
     "section": "1.21. Directivas",
     "reference": "PDF original UD2, págs. 75-79",
     "sourcePage": 75,
@@ -2982,7 +3421,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.21. Directivas",
     "reference": "PDF original UD2, págs. 75-79",
     "sourcePage": 75,
-    "conceptGroup": "DWCS-U2-ini-local"
+    "conceptGroup": "DWCS-U2-ini-local",
+    "optionFeedback": [
+      "ini_set modifica PHP durante el script, no la configuración del navegador.",
+      "El cambio es de la ejecución actual y no reescribe php.ini.",
+      "No edita permanentemente el archivo ni cambia por sí mismo las peticiones posteriores.",
+      "display_errors no decide por sí sola qué categorías selecciona error_reporting."
+    ]
   },
   {
     "id": "DWCS-R20-U2-069",
@@ -2996,7 +3441,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**error_reporting** selecciona categorías de errores o avisos.\n**display_errors** determina si se muestran en la salida; seleccionar un error no implica necesariamente mostrarlo al visitante.",
     "section": "1.21. Directivas",
     "reference": "PDF original UD2, pág. 76",
     "sourcePage": 76,
@@ -3014,12 +3459,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "error_reporting = E_ALL & ~E_DEPRECATED & ~E_STRICT",
-    "check": "",
+    "check": "En el modelo **PHP 8.2 del tema**, se selecciona E_ALL excluyendo **E_DEPRECATED y E_STRICT**.\n`~` invierte los bits y `&` combina las máscaras para excluir esas categorías.\nMostrar los errores en pantalla depende además de display_errors.",
     "section": "1.21. Directivas",
     "reference": "PDF original UD2, pág. 76",
     "sourcePage": 76,
     "conceptGroup": "DWCS-U2-error-mask",
-    "codeTask": "interpret"
+    "codeTask": "interpret",
+    "scenario": "Interpreta la configuración histórica de PHP 8.2 utilizada en este apartado del tema. Algunas constantes de diagnóstico cambian en versiones posteriores."
   },
   {
     "id": "DWCS-R20-U2-071",
@@ -3033,7 +3479,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "file_uploads = On\nupload_max_filesize = 5M\npost_max_size = 7M\nmax_file_uploads = 3",
-    "check": "",
+    "check": "Cada archivo de **4M** cumple el límite individual de 5M y dos archivos no superan la cantidad máxima de tres.\nEl cuerpo conjunto supera **post_max_size = 7M**, incluso antes de contar los demás campos y su codificación.\nEl límite total se aplica a la petición completa, no por separado a cada archivo.",
     "section": "1.21. Directivas",
     "reference": "PDF original UD2, págs. 77-78",
     "sourcePage": 77,
@@ -3092,7 +3538,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Una función concentra una **tarea reutilizable**, con parámetros y resultado cuando corresponda.\nFacilita mantenimiento, pruebas y organización: una modificación central evita inconsistencias entre copias.",
     "section": "1.22. Funciones definidas por el usuario",
     "reference": "PDF original UD2, págs. 80-81",
     "sourcePage": 80,
@@ -3110,7 +3556,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nfunction total($precio, $unidades = 2) {\n    return $precio * $unidades;\n}\necho total(5) . '|' . total(5, 3);",
-    "check": "",
+    "check": "Se imprime **10|15**.\nLa primera llamada usa el valor opcional **2** y la segunda lo sustituye por el argumento **3**.",
     "section": "1.22. Funciones definidas por el usuario",
     "reference": "PDF original UD2, pág. 81",
     "sourcePage": 81,
@@ -3125,16 +3571,43 @@ export const DWCS_QUESTIONS: Question[] = [
     "kind": "short",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Diferencia return y echo dentro de una función que calcula un importe. ¿Qué sucede si la función no devuelve ningún valor explícito?",
-    "solution": "return: termina la función y entrega el valor al código que la llamó. Ese valor puede guardarse o utilizarse en otro cálculo.\n\necho: imprime directamente en la salida. No devuelve el importe calculado al llamador.\n\nSi una función no devuelve ningún valor explícito, su resultado es null, aunque haya impreso información.",
+    "prompt": "Diferencia return y echo al calcular un importe. ¿Qué ocurre al llegar al final sin devolver un valor en una función sin tipo de retorno y en otra declarada : float?",
+    "solution": "**return** termina la función y entrega un valor al código que la llamó. Ese valor puede guardarse y utilizarse en otro cálculo.\n\n**echo** escribe en la salida. Imprimir el importe no lo entrega como resultado de la llamada.\n\nSin tipo de retorno: si una función ordinaria llega al final sin return, devuelve null.\n\nCon retorno : float: alcanzar el final sin devolver el valor requerido provoca **TypeError**, aunque antes se haya impreso el importe.\n\nEjemplo de cálculo reutilizable:\n```PHP\n<?php\nfunction total(float $precio, int $cantidad): float {\n    return $precio * $cantidad;\n}\n$importe = total(5, 3);\necho $importe;\n```\n\nLa función devuelve 15 al llamador. La instrucción echo decide después mostrarlo; el valor también puede utilizarse para aplicar un descuento.",
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**return** entrega un valor al llamador y termina la función; **echo** escribe en la salida.\nUna función ordinaria **sin tipo de retorno** que llega al final devuelve null aunque haya impreso datos.\nUna función declarada **: float** que llega al final sin devolver un valor provoca TypeError; imprimir no satisface ese retorno.",
     "section": "1.22. Funciones definidas por el usuario",
-    "reference": "PDF original UD2, pág. 81",
+    "reference": "PDF original UD2, págs. 81-82",
     "sourcePage": 81,
-    "conceptGroup": "DWCS-U2-return-echo"
+    "conceptGroup": "DWCS-U2-return-echo",
+    "comparison": {
+      "headers": [
+        "Acción",
+        "Salida",
+        "Valor para el llamador"
+      ],
+      "rows": [
+        [
+          "echo",
+          "Escribe contenido.",
+          "No devuelve el importe."
+        ],
+        [
+          "return",
+          "No imprime por sí solo.",
+          "Entrega el valor y termina la función."
+        ]
+      ]
+    },
+    "revision": 2,
+    "previousVersion": {
+      "revision": 1,
+      "prompt": "Diferencia return y echo dentro de una función que calcula un importe. ¿Qué sucede si la función no devuelve ningún valor explícito?",
+      "solution": "return: termina la función y entrega el valor al código que la llamó. Ese valor puede guardarse o utilizarse en otro cálculo.\n\necho: imprime directamente en la salida. No devuelve el importe calculado al llamador.\n\nSi una función no devuelve ningún valor explícito, su resultado es null, aunque haya impreso información.",
+      "options": [],
+      "correct": []
+    }
   },
   {
     "id": "DWCS-R20-U2-076",
@@ -3148,7 +3621,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nfunction mostrar($a) {\n    echo $a * 2;\n}\n$resultado = mostrar(4);\necho \"\\n\";\nvar_dump($resultado);",
-    "check": "",
+    "check": "La función imprime **8**.\nComo no devuelve un valor, `$resultado` recibe **null** y var_dump muestra NULL en la línea siguiente.\nProducir salida no equivale a devolver el resultado al llamador.",
     "section": "1.22. Funciones definidas por el usuario",
     "reference": "PDF original UD2, pág. 81",
     "sourcePage": 81,
@@ -3179,7 +3652,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.22. Funciones definidas por el usuario",
     "reference": "PDF original UD2, págs. 81-83",
     "sourcePage": 81,
-    "conceptGroup": "DWCS-U2-return-echo"
+    "conceptGroup": "DWCS-U2-return-echo",
+    "optionFeedback": [
+      "print devuelve 1, no el importe que haya mostrado.",
+      "La función puede necesitar parámetros y PHP para calcular; HTML por sí solo no realiza esa lógica del servidor.",
+      "echo produce salida, pero no hace que la llamada devuelva el importe.",
+      "return entrega el valor para guardarlo y aplicarle después el descuento."
+    ]
   },
   {
     "id": "DWCS-R20-U2-077",
@@ -3193,7 +3672,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nfunction calcular(float $precio, int $cantidad): float {\n    return $precio * $cantidad;\n}\nvar_dump(calcular(2.5, 4));",
-    "check": "",
+    "check": "Los parámetros son **float $precio** e **int $cantidad** y el retorno declarado es **float**.\nLa llamada devuelve 10.0 y var_dump lo representa como **float(10)**.",
     "section": "1.22. Funciones definidas por el usuario",
     "reference": "PDF original UD2, pág. 82",
     "sourcePage": 82,
@@ -3213,12 +3692,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\ndeclare(strict_types=1);\nfunction doble(int $n): int {\n    return $n * 2;\n}\necho doble('5');",
-    "check": "",
+    "check": "Se produce **TypeError** y no se imprime 10.\nLa llamada se hace desde un archivo con strict_types=1 y entrega una cadena a un parámetro int.",
     "section": "1.22. Funciones definidas por el usuario",
     "reference": "PDF original UD2, págs. 82-83",
     "sourcePage": 82,
     "conceptGroup": "DWCS-U2-strict-types",
-    "codeTask": "interpret"
+    "codeTask": "interpret",
+    "expectedError": "TypeError: el argumento $n debe ser int; se ha recibido string."
   },
   {
     "id": "DWCS-R20-U2-079",
@@ -3232,7 +3712,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**strict_types=1** restringe las conversiones de argumentos escalares en llamadas realizadas desde ese archivo.\nUna cadena numérica no se acepta automáticamente como int; **un entero sí puede pasarse a float**.\nLa declaración se sitúa al principio del archivo, antes de las instrucciones.",
     "section": "1.22. Funciones definidas por el usuario",
     "reference": "PDF original UD2, págs. 82-83",
     "sourcePage": 82,
@@ -3245,14 +3725,14 @@ export const DWCS_QUESTIONS: Question[] = [
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "PHP permite declarar dos funciones con el mismo nombre diferenciándolas únicamente por el tipo o número de parámetros, como en Java. ¿Verdadero o falso?",
-    "solution": "Falso. PHP no admite esa sobrecarga tradicional de funciones.\n\nSe puede utilizar un único nombre con parámetros opcionales u otras estrategias, pero no definir dos funciones con el mismo nombre en el mismo ámbito para resolver llamadas por su firma.",
+    "prompt": "PHP no admite declarar dos funciones en el mismo ámbito diferenciándolas únicamente por el tipo o número de parámetros. ¿Verdadero o falso?",
+    "solution": "Respuesta correcta: **verdadero**.\n\nPHP no admite esa sobrecarga tradicional de funciones por firma. Dos declaraciones del mismo ámbito con el mismo nombre no se seleccionan automáticamente según sus argumentos.\n\nAlternativa: una única función puede admitir parámetros opcionales u otras estrategias previstas por el lenguaje.",
     "options": [
       "Verdadero",
       "Falso"
     ],
     "correct": [
-      1
+      0
     ],
     "code": "",
     "check": "",
@@ -3260,7 +3740,24 @@ export const DWCS_QUESTIONS: Question[] = [
     "reference": "PDF original UD2, pág. 82",
     "sourcePage": 82,
     "conceptGroup": "DWCS-U2-overload",
-    "format": "true-false"
+    "format": "true-false",
+    "optionFeedback": [
+      "PHP no permite declarar dos funciones del mismo ámbito diferenciándolas únicamente por la firma.",
+      "Sería válido sobrecargar de esa forma solo en otros lenguajes; en PHP se emplean parámetros opcionales u otras estrategias."
+    ],
+    "revision": 2,
+    "previousVersion": {
+      "revision": 1,
+      "prompt": "PHP permite declarar dos funciones con el mismo nombre diferenciándolas únicamente por el tipo o número de parámetros, como en Java. ¿Verdadero o falso?",
+      "solution": "Falso. PHP no admite esa sobrecarga tradicional de funciones.\n\nSe puede utilizar un único nombre con parámetros opcionales u otras estrategias, pero no definir dos funciones con el mismo nombre en el mismo ámbito para resolver llamadas por su firma.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U2-081",
@@ -3274,7 +3771,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "/**\n * Calcula el importe final.\n * @param float $precio Precio por unidad.\n * @param int $cantidad Número de unidades.\n * @return float Importe total.\n */\nfunction total(float $precio, int $cantidad): float {\n    return $precio * $cantidad;\n}",
-    "check": "",
+    "check": "La descripción indica la finalidad; **@param** documenta tipo, nombre y significado de cada parámetro.\n**@return** describe tipo y significado del resultado.\nPHP comprueba los tipos de la **firma**, no las etiquetas documentales.",
     "section": "1.23. PHPDoc",
     "reference": "PDF original UD2, págs. 84-85",
     "sourcePage": 84,
@@ -3306,7 +3803,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.23. PHPDoc",
     "reference": "PDF original UD2, págs. 84-85",
     "sourcePage": 84,
-    "conceptGroup": "DWCS-U2-phpdoc"
+    "conceptGroup": "DWCS-U2-phpdoc",
+    "optionFeedback": [
+      "Una etiqueta documental no impone por sí sola una comprobación al intérprete.",
+      "@throws documenta excepciones que la función puede lanzar.",
+      "@return describe el resultado de la función.",
+      "@param puede documentar tipo, nombre y finalidad del parámetro."
+    ]
   },
   {
     "id": "DWCS-R20-U2-082",
@@ -3320,7 +3823,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**@param:** tipo, nombre y significado del parámetro.\n**@return:** tipo y significado del resultado; **@throws:** excepción que puede lanzarse.\nLas etiquetas documentan y ayudan a herramientas, pero no sustituyen las comprobaciones ejecutables de PHP.",
     "section": "1.23. PHPDoc",
     "reference": "PDF original UD2, pág. 85",
     "sourcePage": 85,
@@ -3338,11 +3841,40 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Si falta el archivo, **include** avisa y permite continuar la ejecución.\n**require** interrumpe la ejecución normal con un error; se usa para dependencias imprescindibles.",
     "section": "1.24. Include y require",
     "reference": "PDF original UD2, pág. 86",
     "sourcePage": 86,
-    "conceptGroup": "DWCS-U2-include-require"
+    "conceptGroup": "DWCS-U2-include-require",
+    "comparison": {
+      "headers": [
+        "Instrucción",
+        "Si falta el archivo",
+        "Previene doble inclusión"
+      ],
+      "rows": [
+        [
+          "include",
+          "Advertencia; puede continuar.",
+          "No."
+        ],
+        [
+          "require",
+          "Error que interrumpe la ejecución normal.",
+          "No."
+        ],
+        [
+          "include_once",
+          "Como include.",
+          "Sí."
+        ],
+        [
+          "require_once",
+          "Como require.",
+          "Sí."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U2-086",
@@ -3356,7 +3888,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nrequire_once __DIR__ . '/../funciones.php';",
-    "check": "",
+    "check": "La ruta buscada es **/var/www/html/funciones.php**.\n`__DIR__` es /var/www/html/paginas y `..` sube un nivel.\n**require_once** exige el archivo y evita incorporarlo una segunda vez en esa ejecución.",
     "section": "1.24. Include y require",
     "reference": "PDF original UD2, págs. 86-88",
     "sourcePage": 86,
@@ -3375,7 +3907,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**__DIR__** es el directorio del archivo actual; **__FILE__** incluye también su nombre.\nConstruir una inclusión desde __DIR__ la vincula a la ubicación del archivo que contiene la instrucción.",
     "section": "1.24. Include y require",
     "reference": "PDF original UD2, pág. 87",
     "sourcePage": 87,
@@ -3393,7 +3925,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "La constante es **__DIR__**, directorio del archivo que contiene la expresión.\nPermite construir la inclusión desde ese lugar; __FILE__ incluiría también el nombre del archivo.",
     "section": "1.24. Include y require",
     "reference": "PDF original UD2, pág. 87",
     "sourcePage": 87,
@@ -3423,7 +3955,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.24. Include y require",
     "reference": "PDF original UD2, pág. 88",
     "sourcePage": 88,
-    "conceptGroup": "DWCS-U2-once"
+    "conceptGroup": "DWCS-U2-once",
+    "optionFeedback": [
+      "include puede repetir la incorporación y solo avisa si falta el archivo.",
+      "require exige el archivo, pero puede incorporarlo otra vez.",
+      "Omitir una comprobación no evita la doble inclusión.",
+      "require_once combina la dependencia obligatoria con la prevención de una segunda inclusión."
+    ]
   },
   {
     "id": "DWCS-R20-U2-087",
@@ -3437,7 +3975,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Las variables **globales ordinarias** no están disponibles automáticamente dentro de una función.\nLas variables **locales** pertenecen a la función; se pueden compartir datos mediante parámetros y return, o mediante global.\nLas superglobales constituyen una excepción y son accesibles directamente en varios ámbitos.",
     "section": "1.25. Ámbito de las variables",
     "reference": "PDF original UD2, págs. 89-90",
     "sourcePage": 89,
@@ -3455,7 +3993,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$n = 10;\nfunction cambiar() {\n    $n = 3;\n    echo $n . '|';\n}\ncambiar();\necho $n;",
-    "check": "",
+    "check": "La salida es **3|10**.\nLa variable local de cambiar() es distinta de la global; no se importa la global ni se reasigna desde un retorno.",
     "section": "1.25. Ámbito de las variables",
     "reference": "PDF original UD2, págs. 89-90",
     "sourcePage": 89,
@@ -3488,7 +4026,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.25. Ámbito de las variables",
     "reference": "PDF original UD2, págs. 89-92",
     "sourcePage": 89,
-    "conceptGroup": "DWCS-U2-scope"
+    "conceptGroup": "DWCS-U2-scope",
+    "optionFeedback": [
+      "if y for no crean por sí mismos un ámbito local de bloque en PHP.",
+      "global permite acceder desde la función a la variable del ámbito principal.",
+      "Las funciones tienen su propio ámbito local.",
+      "Si no se ejecuta la rama que asigna la variable, esta puede quedar sin definir."
+    ]
   },
   {
     "id": "DWCS-R20-U2-089",
@@ -3502,7 +4046,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$contador = 4;\nfunction incrementar() {\n    global $contador;\n    $contador += 2;\n}\nincrementar();\nincrementar();\necho $contador;",
-    "check": "",
+    "check": "El contador final es **8**.\n**global** hace que ambas llamadas modifiquen el mismo contador: 4 → 6 → 8.",
     "section": "1.25. Ámbito de las variables",
     "reference": "PDF original UD2, págs. 90-91",
     "sourcePage": 90,
@@ -3522,7 +4066,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nfor ($i = 0; $i < 4; $i++) {\n    $ultimo = $i;\n}\necho $i . '|' . $ultimo;",
-    "check": "",
+    "check": "Se muestra **4|3**.\nEl for no crea un ámbito local independiente: `$i` termina en 4 y `$ultimo` conserva el 3 de la última vuelta ejecutada.",
     "section": "1.25. Ámbito de las variables",
     "reference": "PDF original UD2, pág. 91",
     "sourcePage": 91,
@@ -3542,7 +4086,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$nota = 3;\nif ($nota >= 5) {\n    $mensaje = 'Aprobado';\n} else {\n    $aviso = 'Suspenso';\n}",
-    "check": "",
+    "check": "Queda definido **$aviso = \"Suspenso\"**, porque se ejecuta else.\n`$mensaje` no recibe valor; acceder directamente produciría un aviso de variable indefinida.\nLa causa es una asignación no ejecutada, no un ámbito local creado por if.",
     "section": "1.25. Ámbito de las variables",
     "reference": "PDF original UD2, pág. 92",
     "sourcePage": 92,
@@ -3561,7 +4105,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**strlen cuenta bytes** y la í ocupa dos bytes en UTF-8: el total es seis.\n**mb_strlen** con UTF-8 cuenta cinco caracteres si está disponible la extensión.",
     "section": "1.26. Funciones para trabajar con cadenas",
     "reference": "PDF original UD2, pág. 93",
     "sourcePage": 93,
@@ -3579,7 +4123,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$texto = 'Aprendo PHP';\nvar_dump(str_contains($texto, 'PHP'));\nvar_dump(str_contains($texto, 'php'));",
-    "check": "",
+    "check": "Los resultados son **true y false**.\nstr_contains distingue mayúsculas y minúsculas: PHP aparece y php no coincide.",
     "section": "1.26. Funciones para trabajar con cadenas",
     "reference": "PDF original UD2, pág. 94",
     "sourcePage": 94,
@@ -3599,7 +4143,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$texto = 'PHP y PHP';\n$nuevo = str_replace('PHP', 'Java', $texto);\necho $texto . '|' . $nuevo;",
-    "check": "",
+    "check": "La salida es **PHP y PHP|Java y Java**.\nstr_replace devuelve otra cadena con todas las coincidencias sustituidas; `$texto` no se modifica si no se reasigna.",
     "section": "1.26. Funciones para trabajar con cadenas",
     "reference": "PDF original UD2, pág. 94",
     "sourcePage": 94,
@@ -3619,7 +4163,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$nombre = '  ANA MARIA  ';\necho '[' . strtolower(trim($nombre)) . ']';",
-    "check": "",
+    "check": "Se imprime **[ana maria]**.\ntrim elimina los espacios de los extremos y conserva el espacio interior; strtolower pasa las letras ASCII a minúsculas.",
     "section": "1.26. Funciones para trabajar con cadenas",
     "reference": "PDF original UD2, págs. 95-96",
     "sourcePage": 95,
@@ -3639,7 +4183,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$codigo = 'DAW2026';\necho substr($codigo, 0, 3) . '|';\necho substr($codigo, 3);",
-    "check": "",
+    "check": "Se imprime **DAW|2026**.\nLa primera llamada extrae tres posiciones desde cero; la segunda devuelve el resto desde la posición tres.",
     "section": "1.26. Funciones para trabajar con cadenas",
     "reference": "PDF original UD2, pág. 97",
     "sourcePage": 97,
@@ -3659,7 +4203,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$datos = 'PHP;HTML;CSS';\n$lista = explode(';', $datos);\necho count($lista) . '|';\necho implode(' / ', $lista);",
-    "check": "",
+    "check": "La salida es **3|PHP / HTML / CSS**.\n**explode** divide la cadena en un array y **implode** une sus valores con el nuevo separador.",
     "section": "1.26. Funciones para trabajar con cadenas",
     "reference": "PDF original UD2, págs. 98-99",
     "sourcePage": 98,
@@ -3679,7 +4223,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$archivo = 'informe.PDF';\nvar_dump(str_starts_with($archivo, 'informe'));\nvar_dump(str_ends_with($archivo, '.pdf'));\nvar_dump(str_ends_with($archivo, '.PDF'));",
-    "check": "",
+    "check": "Los booleanos son **true, false, true**.\nLas funciones distinguen mayúsculas: .pdf no coincide con .PDF; comprobar un sufijo no verifica la seguridad del contenido.",
     "section": "1.26. Funciones para trabajar con cadenas",
     "reference": "PDF original UD2, pág. 100",
     "sourcePage": 100,
@@ -3699,7 +4243,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$texto = 'PHP y SQL';\nvar_dump((bool) strpos($texto, 'PHP'));\nvar_dump(strpos($texto, 'PHP') !== false);",
-    "check": "",
+    "check": "strpos encuentra PHP en la **posición 0**.\nAl convertir 0 a bool se obtiene **false**; la comparación estricta con false produce **true** porque 0 y false tienen tipos distintos.",
     "section": "1.26. Funciones para trabajar con cadenas",
     "reference": "PDF original UD2, págs. 101-102",
     "sourcePage": 101,
@@ -3719,7 +4263,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Una coincidencia al principio devuelve **0** y la ausencia devuelve **false**.\nSe utiliza una comparación estricta como **!== false** para admitir cualquier posición sin confundir ambos resultados.",
     "section": "1.26. Funciones para trabajar con cadenas",
     "reference": "PDF original UD2, págs. 101-102",
     "sourcePage": 101,
@@ -3748,7 +4292,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.26. Funciones para trabajar con cadenas",
     "reference": "PDF original UD2, págs. 101-102",
     "sourcePage": 101,
-    "conceptGroup": "DWCS-U2-strpos"
+    "conceptGroup": "DWCS-U2-strpos",
+    "optionFeedback": [
+      "La comparación > 0 excluye una coincidencia en la primera posición.",
+      "!== false distingue el entero cero del booleano que señala ausencia.",
+      "La conversión a bool confunde la posición cero con false.",
+      "La comparación no estricta también confunde cero y false."
+    ]
   },
   {
     "id": "DWCS-R20-U2-123",
@@ -3762,7 +4312,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nif ($_SERVER['REQUEST_METHOD'] === 'POST') {\n    $cantidad = (int) ($_POST['cantidad'] ?? 0);\n    $precio = (int) ($_POST['precio'] ?? 0);\n    echo $cantidad * $precio;\n}",
-    "check": "",
+    "check": "En **POST** se muestra **24** tras convertir las cadenas 3 y 8 a enteros.\nEn **GET** no entra en el bloque y no muestra ese cálculo, aunque existan parámetros en la URL.\nLos casts convierten tipos, pero no sustituyen la validación de formato o rango.",
     "section": "1.17. Formularios HTML: GET y POST",
     "reference": "PDF original UD2, págs. 53-56",
     "sourcePage": 53,
@@ -3781,7 +4331,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$tabla = [[2, 4], [7, 8]];\n$total = 0;\nforeach ($tabla as $fila) {\n    foreach ($fila as $valor) {\n        $total += $valor;\n    }\n}\necho $total;",
-    "check": "",
+    "check": "El total es **21**: 2 + 4 + 7 + 8.\nEl foreach exterior recorre filas y el interior sus valores.\nEl acumulador está fuera de ambos y suma toda la tabla, no se reinicia por fila.",
     "section": "1.15. Crear y recorrer arrays multidimensionales",
     "reference": "PDF original UD2, págs. 45-47",
     "sourcePage": 45,
@@ -3812,7 +4362,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1.22. Funciones definidas por el usuario",
     "reference": "PDF original UD2, págs. 80-82",
     "sourcePage": 80,
-    "conceptGroup": "DWCS-U2-function-declaration"
+    "conceptGroup": "DWCS-U2-function-declaration",
+    "optionFeedback": [
+      "Un parámetro obligatorio no debe colocarse después del opcional en la firma solicitada.",
+      "Primero va precio obligatorio, después cantidad = 1 y el retorno se declara float.",
+      "No define el valor opcional por defecto para cantidad.",
+      "Hace opcional el precio y declara int como retorno, incumpliendo lo solicitado."
+    ]
   },
   {
     "id": "DWCS-R20-U2-126",
@@ -3826,7 +4382,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n/**\n * Calcula el importe de dos unidades.\n * @param int $precio Precio unitario.\n * @return int Importe total.\n */\nfunction calcular(float $precio): float {\n    return $precio * 2;\n}",
-    "check": "",
+    "check": "**@param** debe indicar float $precio y **@return**, float.\nLas etiquetas incorrectas no cambian los tipos que PHP comprueba: los establece la **firma de la función**.",
     "section": "1.23. PHPDoc",
     "reference": "PDF original UD2, págs. 84-85",
     "sourcePage": 84,
@@ -3869,7 +4425,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**HTTP sin estado** no conserva automáticamente los datos de aplicación entre peticiones.\nReutilizar una conexión **TCP** ahorra aperturas, pero no mantiene por sí solo una cesta o identidad.\nCookies y sesiones permiten relacionar peticiones y recuperar esos datos.",
     "section": "1. HTTP: Protocolo sin estado",
     "reference": "PDF original UD3, págs. 1-3",
     "sourcePage": 1,
@@ -3898,7 +4454,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "1. HTTP: Protocolo sin estado",
     "reference": "PDF original UD3, págs. 1-3",
     "sourcePage": 1,
-    "conceptGroup": "DWCS-U3-stateless"
+    "conceptGroup": "DWCS-U3-stateless",
+    "optionFeedback": [
+      "La reutilización del transporte no copia automáticamente los campos de la petición anterior.",
+      "Una conexión TCP reutilizada no ejecuta session_start ni crea por sí sola una sesión PHP.",
+      "No es obligatorio guardar todos los datos en una cookie; pueden quedar en el servidor.",
+      "El mantenimiento del estado requiere mecanismos de la aplicación."
+    ]
   },
   {
     "id": "DWCS-R20-U3-004",
@@ -3912,7 +4474,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "GET /catalogo HTTP/1.1\nHost: ejemplo.com\nAccept-Language: fr",
-    "check": "",
+    "check": "**Método GET**, ruta **/catalogo** y versión **HTTP/1.1**.\n**Accept-Language: fr** expresa preferencia por francés; Host identifica el destino solicitado.",
     "section": "1. HTTP: Protocolo sin estado",
     "reference": "PDF original UD3, págs. 1-2",
     "sourcePage": 1,
@@ -3931,7 +4493,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "HTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 150",
-    "check": "",
+    "check": "**200 OK** indica una respuesta satisfactoria.\n**Content-Type: text/html** identifica contenido HTML.\n**Content-Length: 150** expresa bytes de contenido, no caracteres de las cabeceras.",
     "section": "1. HTTP: Protocolo sin estado",
     "reference": "PDF original UD3, págs. 1-2",
     "sourcePage": 1,
@@ -3950,7 +4512,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "La imagen muestra **GET**, ruta **/** y versión **HTTP/1.1**.\n**Accept-Language: fr** indica preferencia por francés; no obliga por sí sola al servidor a disponer de ese idioma.",
     "section": "1. HTTP: Protocolo sin estado",
     "reference": "PDF original UD3, pág. 2",
     "sourcePage": 2,
@@ -3970,7 +4532,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Una **cookie** conserva información de nombre y valor en el navegador.\nEl servidor solicita almacenarla mediante **Set-Cookie**.\nEl navegador la devuelve mediante **Cookie** en peticiones posteriores que cumplan sus condiciones.",
     "section": "2. Cookies en PHP",
     "reference": "PDF original UD3, págs. 3-4",
     "sourcePage": 3,
@@ -4013,7 +4575,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El servidor envía **Set-Cookie** en una respuesta y el navegador la almacena si la acepta.\nEn otra petición compatible, el navegador envía **Cookie**.\nPHP puede entonces consultar el dato en **$_COOKIE**; crear la cookie no modifica automáticamente ese array en la petición actual.",
     "section": "2. Cookies en PHP",
     "reference": "PDF original UD3, pág. 4",
     "sourcePage": 4,
@@ -4042,7 +4604,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "2. Cookies en PHP",
     "reference": "PDF original UD3, pág. 4",
     "sourcePage": 4,
-    "conceptGroup": "DWCS-U3-headers-cookie"
+    "conceptGroup": "DWCS-U3-headers-cookie",
+    "optionFeedback": [
+      "La respuesta usa Set-Cookie para crear o modificar; Cookie no cumple ambas funciones.",
+      "Invierte la dirección de las dos cabeceras.",
+      "Location redirige y Content-Type describe contenido, no crean y devuelven cookies.",
+      "Set-Cookie pertenece a la respuesta; Cookie a una petición posterior."
+    ]
   },
   {
     "id": "DWCS-R20-U3-070",
@@ -4056,7 +4624,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El servidor utiliza **Set-Cookie en la respuesta**.\nEl navegador devuelve **Cookie en una petición posterior** si la acepta y cumple las condiciones de envío.",
     "section": "2. Cookies en PHP",
     "reference": "PDF original UD3, pág. 4",
     "sourcePage": 4,
@@ -4075,7 +4643,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "setcookie admite argumentos **posicionales** o un **array asociativo de opciones** tras nombre y valor.\nEl array identifica opciones por nombre y permite configurar samesite explícitamente, reduciendo confusiones de orden.",
     "section": "2.1. Creación y configuración de cookies en PHP",
     "reference": "PDF original UD3, págs. 5-6",
     "sourcePage": 5,
@@ -4093,7 +4661,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nsetcookie('a', '1');\nsetcookie('b', '1', time() + 3600);\nsetcookie('c', '', time() - 3600);",
-    "check": "",
+    "check": "**a** es de sesión del navegador; **b** es persistente durante aproximadamente una hora.\n**c** solicita eliminación al fijar una caducidad pasada.\nPara eliminar la original deben coincidir nombre, dominio y ruta.",
     "section": "2.1. Creación y configuración de cookies en PHP",
     "reference": "PDF original UD3, pág. 7",
     "sourcePage": 7,
@@ -4112,7 +4680,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**expires** es una marca de tiempo Unix que expresa caducidad.\n**0:** cookie de sesión del navegador; **futuro:** persistente; **pasado:** solicitud de eliminación de la cookie correspondiente.",
     "section": "2.1. Creación y configuración de cookies en PHP",
     "reference": "PDF original UD3, pág. 7",
     "sourcePage": 7,
@@ -4141,7 +4709,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "2.1. Creación y configuración de cookies en PHP",
     "reference": "PDF original UD3, pág. 7",
     "sourcePage": 7,
-    "conceptGroup": "DWCS-U3-cookie-expiry"
+    "conceptGroup": "DWCS-U3-cookie-expiry",
+    "optionFeedback": [
+      "Cero crea una cookie de sesión del navegador, no una caducidad de una hora.",
+      "La marca actual más 3600 segundos fija aproximadamente una hora de duración.",
+      "Una fecha pasada solicita caducar la cookie correspondiente.",
+      "3600 aislado es una marca absoluta próxima al inicio de 1970, no una hora desde ahora."
+    ]
   },
   {
     "id": "DWCS-R20-U3-013",
@@ -4155,7 +4729,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nsetcookie('tema', 'oscuro', [\n    'path' => '/tienda/'\n]);",
-    "check": "",
+    "check": "Se envía a **/tienda/productos/**, pero no a **/admin/** bajo los supuestos del enunciado.\n**path** restringe rutas de la URL, no carpetas del sistema de archivos.",
     "section": "2.1. Creación y configuración de cookies en PHP",
     "reference": "PDF original UD3, pág. 8",
     "sourcePage": 8,
@@ -4174,7 +4748,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Sin domain queda asociada a **www.ejemplo.com** y no se envía a tienda.ejemplo.com.\nCon **domain=\"ejemplo.com\"** puede enviarse al dominio y sus subdominios si cumple los otros atributos.",
     "section": "2.1. Creación y configuración de cookies en PHP",
     "reference": "PDF original UD3, pág. 8",
     "sourcePage": 8,
@@ -4192,11 +4766,30 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**Secure** restringe el transporte a HTTPS en el caso habitual.\n**HttpOnly** impide leer directamente la cookie desde document.cookie y reduce el riesgo de robo por scripts.\nHttpOnly no impide que el navegador la envíe al servidor ni evita por sí solo todos los ataques XSS.",
     "section": "2.1. Creación y configuración de cookies en PHP",
     "reference": "PDF original UD3, pág. 9",
     "sourcePage": 9,
-    "conceptGroup": "DWCS-U3-cookie-flags"
+    "conceptGroup": "DWCS-U3-cookie-flags",
+    "comparison": {
+      "headers": [
+        "Atributo",
+        "Qué restringe",
+        "Qué no implica"
+      ],
+      "rows": [
+        [
+          "Secure",
+          "Envío por transporte seguro.",
+          "No cifra por sí mismo el almacenamiento local."
+        ],
+        [
+          "HttpOnly",
+          "Lectura directa desde JavaScript.",
+          "No impide por sí mismo que el navegador la envíe al servidor."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U3-016",
@@ -4222,7 +4815,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "2.1. Creación y configuración de cookies en PHP",
     "reference": "PDF original UD3, pág. 9",
     "sourcePage": 9,
-    "conceptGroup": "DWCS-U3-cookie-flags"
+    "conceptGroup": "DWCS-U3-cookie-flags",
+    "optionFeedback": [
+      "HttpOnly impide el acceso directo desde document.cookie.",
+      "Ni Secure ni HttpOnly cifran automáticamente el almacenamiento local.",
+      "El navegador puede seguir enviándola por HTTPS cuando se cumplen los atributos.",
+      "Secure restringe el envío a conexiones seguras en el caso habitual."
+    ]
   },
   {
     "id": "DWCS-R20-U3-017",
@@ -4236,11 +4835,35 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**Strict:** envío en contexto del mismo sitio; **Lax:** admite también ciertas navegaciones principales entre sitios, como enlaces GET.\n**None** permite contextos entre sitios y requiere **Secure**.\nSameSite ayuda a reducir **CSRF**, limitando envíos automáticos de cookies en peticiones entre sitios.",
     "section": "2.1. Creación y configuración de cookies en PHP",
     "reference": "PDF original UD3, pág. 9",
     "sourcePage": 9,
-    "conceptGroup": "DWCS-U3-samesite"
+    "conceptGroup": "DWCS-U3-samesite",
+    "comparison": {
+      "headers": [
+        "SameSite",
+        "Envío entre sitios",
+        "Condición destacada"
+      ],
+      "rows": [
+        [
+          "Strict",
+          "La política más restrictiva.",
+          "Contextos del mismo sitio."
+        ],
+        [
+          "Lax",
+          "Ciertas navegaciones principales, como un enlace GET.",
+          "Restringe formularios POST entre sitios."
+        ],
+        [
+          "None",
+          "Permite contextos entre sitios.",
+          "Requiere Secure."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U3-061",
@@ -4265,7 +4888,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "2.1. Creación y configuración de cookies en PHP",
     "reference": "PDF original UD3, pág. 9",
     "sourcePage": 9,
-    "conceptGroup": "DWCS-U3-samesite"
+    "conceptGroup": "DWCS-U3-samesite",
+    "optionFeedback": [
+      "Strict restringe el envío entre sitios y HttpOnly controla el acceso JavaScript.",
+      "SameSite=None requiere también Secure; esa combinación no cumple el requisito.",
+      "Lax no permite todos los contextos entre sitios y path no sustituye a SameSite.",
+      "None permite esos contextos y Secure cumple su requisito de transporte."
+    ]
   },
   {
     "id": "DWCS-R20-U3-018",
@@ -4279,7 +4908,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nsetcookie('tema', 'oscuro', [\n    'expires' => time() + 60 * 60 * 24 * 30,\n    'path' => '/',\n    'secure' => true,\n    'httponly' => true,\n    'samesite' => 'Lax'\n]);",
-    "check": "",
+    "check": "Cookie **tema=oscuro**, persistente durante **30 días** y con path=/ para todas las rutas del sitio.\n**Secure** restringe el envío a HTTPS y **HttpOnly** impide leerla con document.cookie.\n**SameSite Lax** regula los contextos de envío entre sitios; todos los atributos deben cumplirse y el navegador debe aceptarla.",
     "section": "2.1. Creación y configuración de cookies en PHP",
     "reference": "PDF original UD3, pág. 10",
     "sourcePage": 10,
@@ -4298,7 +4927,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nsetcookie('idioma', 'gl');\necho $_COOKIE['idioma'] ?? 'sin cookie';",
-    "check": "",
+    "check": "En la primera petición se imprime **sin cookie**.\nEn la siguiente compatible se imprime **gl** si el navegador aceptó y devolvió la cookie.\nsetcookie prepara una respuesta; $_COOKIE contiene lo recibido en la petición actual.",
     "section": "2.2. Consulta y eliminación de cookies en PHP",
     "reference": "PDF original UD3, pág. 11",
     "sourcePage": 11,
@@ -4317,7 +4946,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**Location** hace que el navegador solicite otra URL.\nEsa nueva petición puede devolver la cookie recién almacenada si cumple sus condiciones.\n**exit()** detiene el script actual; una redirección no impide por sí sola ejecutar instrucciones posteriores.",
     "section": "2.2. Consulta y eliminación de cookies en PHP",
     "reference": "PDF original UD3, pág. 11",
     "sourcePage": 11,
@@ -4335,7 +4964,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "La cabecera **Location** indica la nueva URL que debe solicitar el navegador.\n**301** es redirección permanente y **200**, respuesta satisfactoria del destino en el ejemplo.\n301 no es el código obligatorio de toda llamada PHP a header con Location.",
     "section": "2.2. Consulta y eliminación de cookies en PHP",
     "reference": "PDF original UD3, pág. 11",
     "sourcePage": 11,
@@ -4355,7 +4984,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nsetcookie('tema', '', [\n    'expires' => time() - 3600,\n    'path' => '/'\n]);",
-    "check": "",
+    "check": "La llamada **no elimina necesariamente la original** porque usa path=/ y la original tenía /tienda/.\nDeben coincidir **nombre, dominio y ruta**; se solicita caducar la cookie correcta con fecha pasada.",
     "section": "2.2. Consulta y eliminación de cookies en PHP",
     "reference": "PDF original UD3, pág. 12",
     "sourcePage": 12,
@@ -4374,7 +5003,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "setcookie y header modifican **cabeceras de respuesta**.\nDeben prepararse antes de enviar las cabeceras y el cuerpo; el buffering puede retrasar el envío, pero no conviene depender de él.",
     "section": "2.2. Consulta y eliminación de cookies en PHP",
     "reference": "PDF original UD3, pág. 12",
     "sourcePage": 12,
@@ -4387,14 +5016,14 @@ export const DWCS_QUESTIONS: Question[] = [
     "kind": "single",
     "level": "medio",
     "origin": "temario",
-    "prompt": "Si setcookie() devuelve true, queda garantizado que el navegador ha almacenado la cookie. ¿Verdadero o falso?",
-    "solution": "Falso. true indica que PHP ha podido preparar la cabecera de envío. El navegador todavía puede rechazar la cookie por sus políticas, atributos o configuración.\n\nSe puede comprobar posteriormente si la envía de vuelta.",
+    "prompt": "Que setcookie() devuelva true indica que PHP ha podido preparar su cabecera, pero no garantiza que el navegador acepte la cookie. ¿Verdadero o falso?",
+    "solution": "Respuesta correcta: **verdadero**.\n\nEl retorno informa de que PHP ha podido preparar la cabecera de envío. El navegador decide después si acepta la cookie según sus atributos, políticas y configuración.\n\nPuede comprobarse en una petición posterior si el navegador la devuelve. Preparar Set-Cookie y almacenar una cookie en el cliente son pasos distintos.",
     "options": [
       "Verdadero",
       "Falso"
     ],
     "correct": [
-      1
+      0
     ],
     "code": "",
     "check": "",
@@ -4402,7 +5031,24 @@ export const DWCS_QUESTIONS: Question[] = [
     "reference": "PDF original UD3, pág. 12",
     "sourcePage": 12,
     "conceptGroup": "DWCS-U3-cookie-success",
-    "format": "true-false"
+    "format": "true-false",
+    "optionFeedback": [
+      "El retorno true informa de que PHP pudo preparar la cabecera, no de la decisión futura del navegador.",
+      "El navegador todavía puede rechazarla; el retorno no certifica su almacenamiento."
+    ],
+    "revision": 2,
+    "previousVersion": {
+      "revision": 1,
+      "prompt": "Si setcookie() devuelve true, queda garantizado que el navegador ha almacenado la cookie. ¿Verdadero o falso?",
+      "solution": "Falso. true indica que PHP ha podido preparar la cabecera de envío. El navegador todavía puede rechazar la cookie por sus políticas, atributos o configuración.\n\nSe puede comprobar posteriormente si la envía de vuelta.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correct": [
+        1
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U3-024",
@@ -4416,7 +5062,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**Almacenamiento** muestra cookies guardadas y atributos.\n**Red** muestra las cabeceras de una petición y respuesta concretas.\nUna cookie guardada puede no haberse enviado en esa petición por sus restricciones de ruta, dominio o seguridad.",
     "section": "2.3. Cómo ver las cookies en el navegador",
     "reference": "PDF original UD3, págs. 13-14",
     "sourcePage": 13,
@@ -4434,7 +5080,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Según el marco estudiado, las cookies **estrictamente necesarias** para el servicio solicitado están exceptuadas de consentimiento.\nLas de **publicidad personalizada** requieren información clara y consentimiento previo.\nSe distingue el régimen de cookies del tratamiento de datos personales asociado.",
     "section": "2.4. Marco normativo",
     "reference": "PDF original UD3, pág. 15",
     "sourcePage": 15,
@@ -4448,11 +5094,11 @@ export const DWCS_QUESTIONS: Question[] = [
     "level": "medio",
     "origin": "temario",
     "prompt": "En Firefox, ¿qué ocurre con las cookies de seguimiento cuando se cierra la última ventana de navegación privada?",
-    "solution": "Se eliminan las cookies de seguimiento de los sitios visitados durante esa navegación privada, junto con el historial de esa sesión privada.\n\nNo significa que HTTP deje de enviar cookies mientras la ventana privada está abierta.",
+    "solution": "Al cerrar la **última ventana de navegación privada**, Firefox descarta las cookies y los datos temporales de esas ventanas.\n\nMientras la navegación privada está abierta, los sitios pueden utilizar cookies. Estas se mantienen separadas de las de las ventanas normales.\n\nLa navegación privada no incorpora las páginas visitadas al historial habitual y no borra por sí sola las cookies guardadas en la navegación normal.",
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Al cerrar la **última ventana privada**, se descartan las cookies y datos temporales de esa navegación privada.\nEso no impide utilizar cookies mientras las ventanas privadas están abiertas ni elimina por sí mismo las cookies de ventanas normales.",
     "section": "2.5. Navegación privada y cookies",
     "reference": "PDF original UD3, pág. 16",
     "sourcePage": 16,
@@ -4470,7 +5116,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Una **sesión PHP** mantiene datos entre peticiones; habitualmente el navegador conserva el SID y el servidor, los datos.\nGuardar el carrito en una **cookie** sitúa sus datos en el cliente, donde pueden manipularse.\nGuardarlo en **sesión** sitúa el carrito en el servidor y se recupera mediante el identificador recibido.",
     "section": "3. Uso de sesiones en PHP",
     "reference": "PDF original UD3, págs. 16-17",
     "sourcePage": 16,
@@ -4501,7 +5147,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "3. Uso de sesiones en PHP",
     "reference": "PDF original UD3, págs. 16-22",
     "sourcePage": 16,
-    "conceptGroup": "DWCS-U3-session-definition"
+    "conceptGroup": "DWCS-U3-session-definition",
+    "optionFeedback": [
+      "En el mecanismo habitual, los datos se conservan en el servidor.",
+      "La cookie transporta el identificador necesario para recuperar el contexto.",
+      "PHP relaciona el SID recibido con sus datos persistidos.",
+      "También existen sesiones anónimas, sin verificación de identidad."
+    ]
   },
   {
     "id": "DWCS-R20-U3-028",
@@ -4539,7 +5191,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El **SID en la URL** puede exponerse mediante historial, registros y enlaces compartidos.\nQuien consiga un identificador válido podría acceder al contexto ajeno; se prefieren cookies protegidas adecuadamente.",
     "section": "3. Uso de sesiones en PHP",
     "reference": "PDF original UD3, pág. 17",
     "sourcePage": 17,
@@ -4557,7 +5209,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Con un **SID válido asociado a datos**, session_start recupera la sesión en $_SESSION.\nSi no existe una sesión válida que recuperar, inicia una nueva; se llama antes de utilizar los datos y de enviar contenido.",
     "section": "3. Uso de sesiones en PHP",
     "reference": "PDF original UD3, pág. 18",
     "sourcePage": 18,
@@ -4575,7 +5227,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nsession_start();\nif (!isset($_SESSION['visitas'])) {\n    $_SESSION['visitas'] = 0;\n}\n$_SESSION['visitas']++;\necho $_SESSION['visitas'];",
-    "check": "",
+    "check": "Se muestran **1, 2 y 3** en las tres peticiones.\nLa primera inicializa visitas a cero y la incrementa; las siguientes recuperan el valor con el mismo SID antes de incrementarlo.",
     "section": "3. Uso de sesiones en PHP",
     "reference": "PDF original UD3, págs. 18-20",
     "sourcePage": 18,
@@ -4604,7 +5256,11 @@ export const DWCS_QUESTIONS: Question[] = [
     "reference": "PDF original UD3, pág. 21",
     "sourcePage": 21,
     "conceptGroup": "DWCS-U3-session-auth",
-    "format": "true-false"
+    "format": "true-false",
+    "optionFeedback": [
+      "Una sesión puede pertenecer a un visitante anónimo y no implica credenciales comprobadas.",
+      "El SID relaciona datos; autenticar requiere comprobar además la identidad."
+    ]
   },
   {
     "id": "DWCS-R20-U3-033",
@@ -4618,7 +5274,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Con la configuración de clase, los datos se buscan en **C:\\xampp\\tmp\\sess_abc123**; la ruta efectiva depende de session.save_path.\n**visitas|i:3;** representa la variable visitas con valor entero 3.\nEl navegador conserva el identificador y el archivo del servidor contiene los datos.",
     "section": "3. Uso de sesiones en PHP",
     "reference": "PDF original UD3, págs. 21-22",
     "sourcePage": 21,
@@ -4636,7 +5292,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El nombre predeterminado es **PHPSESSID**.\nSu valor es el **identificador**; los datos del modelo habitual quedan asociados a él en el servidor, no todos dentro de la cookie.",
     "section": "3. Uso de sesiones en PHP",
     "reference": "PDF original UD3, págs. 21-22",
     "sourcePage": 21,
@@ -4655,7 +5311,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nsession_start();\n$_SESSION['usuario'] = 'Ana';\n$_SESSION['cesta'] = [3, 5];\nunset($_SESSION['cesta']);",
-    "check": "",
+    "check": "Se elimina **cesta** y se conserva **usuario = Ana**.\nunset de una clave no destruye la sesión ni elimina las otras variables.",
     "section": "3.1. Eliminación de variables y destrucción de sesiones",
     "reference": "PDF original UD3, págs. 23-24",
     "sourcePage": 23,
@@ -4674,11 +5330,35 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**unset de cesta** elimina solo esa variable y mantiene las demás.\n**session_unset()** vacía las variables de la sesión activa, sin destruirla ni eliminar el SID.\n**session_destroy()** destruye los datos del servidor, pero no elimina por sí sola la cookie ni vacía necesariamente $_SESSION durante ese script.",
     "section": "3.1. Eliminación de variables y destrucción de sesiones",
     "reference": "PDF original UD3, págs. 23-24",
     "sourcePage": 23,
-    "conceptGroup": "DWCS-U3-session-delete"
+    "conceptGroup": "DWCS-U3-session-delete",
+    "comparison": {
+      "headers": [
+        "Operación",
+        "Variables",
+        "Sesión y cookie"
+      ],
+      "rows": [
+        [
+          "unset de una clave",
+          "Elimina esa clave.",
+          "La sesión continúa."
+        ],
+        [
+          "session_unset()",
+          "Vacía las variables.",
+          "La sesión y el SID continúan."
+        ],
+        [
+          "session_destroy()",
+          "No garantiza vaciar el array en memoria.",
+          "Destruye datos del servidor; no elimina automáticamente la cookie."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U3-062",
@@ -4705,7 +5385,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "3.1. Eliminación de variables y destrucción de sesiones",
     "reference": "PDF original UD3, págs. 23-24",
     "sourcePage": 23,
-    "conceptGroup": "DWCS-U3-session-delete"
+    "conceptGroup": "DWCS-U3-session-delete",
+    "optionFeedback": [
+      "La cookie identificadora requiere una eliminación explícita aparte.",
+      "El array en memoria puede conservar valores durante el script actual.",
+      "Actúa sobre los datos almacenados para la sesión actual.",
+      "No elimina las sesiones pertenecientes a los demás usuarios."
+    ]
   },
   {
     "id": "DWCS-R20-U3-036",
@@ -4795,7 +5481,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**session.use_cookies** controla si PHP utiliza cookies para transportar el SID.\n**session.use_only_cookies** restringe su transporte a cookies, evitando vías como la URL.",
     "section": "3.2. Funciones y directivas de sesión en PHP",
     "reference": "PDF original UD3, pág. 26",
     "sourcePage": 26,
@@ -4813,7 +5499,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "La **autenticación** verifica que la identidad coincide con la que se afirma.\n**Contraseña** contrasta credenciales; **certificado digital** acredita una identidad mediante el mecanismo correspondiente.\n**Token/llave** aporta un elemento de posesión y **biometría** un rasgo físico o de comportamiento.\nLa **federada** delega la verificación en un proveedor externo; son cinco mecanismos distintos.",
     "section": "4. Autenticación de usuarios",
     "reference": "PDF original UD3, pág. 27",
     "sourcePage": 27,
@@ -4871,7 +5557,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**MFA** combina factores de al menos dos **categorías diferentes**.\nLas categorías son **conocimiento, posesión e inherencia**: algo que se sabe, se tiene y se es.\nUn ejemplo válido es contraseña y código temporal del teléfono; dos contraseñas son solo conocimiento.",
     "section": "4. Autenticación de usuarios",
     "reference": "PDF original UD3, pág. 27",
     "sourcePage": 27,
@@ -4900,7 +5586,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4. Autenticación de usuarios",
     "reference": "PDF original UD3, pág. 27",
     "sourcePage": 27,
-    "conceptGroup": "DWCS-U3-mfa"
+    "conceptGroup": "DWCS-U3-mfa",
+    "optionFeedback": [
+      "Las dos contraseñas pertenecen a conocimiento.",
+      "Contraseña y PIN siguen siendo dos datos de la misma categoría.",
+      "Combina conocimiento de la contraseña y posesión del dispositivo.",
+      "Las preguntas secretas también pertenecen a conocimiento."
+    ]
   },
   {
     "id": "DWCS-R20-U3-043",
@@ -4914,11 +5606,27 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**OAuth 2.0** autoriza acceso a recursos con permisos concedidos.\n**OpenID Connect/OIDC** añade autenticación para comprobar identidad e iniciar sesión sobre OAuth 2.0.",
     "section": "4. Autenticación de usuarios",
     "reference": "PDF original UD3, pág. 27",
     "sourcePage": 27,
-    "conceptGroup": "DWCS-U3-oauth-oidc"
+    "conceptGroup": "DWCS-U3-oauth-oidc",
+    "comparison": {
+      "headers": [
+        "Tecnología",
+        "Finalidad"
+      ],
+      "rows": [
+        [
+          "OAuth 2.0",
+          "Conceder acceso a recursos con permisos."
+        ],
+        [
+          "OpenID Connect",
+          "Comprobar identidad e iniciar sesión sobre OAuth 2.0."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U3-068",
@@ -4943,7 +5651,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4. Autenticación de usuarios",
     "reference": "PDF original UD3, pág. 27",
     "sourcePage": 27,
-    "conceptGroup": "DWCS-U3-auth-mechanisms"
+    "conceptGroup": "DWCS-U3-auth-mechanisms",
+    "optionFeedback": [
+      "RBAC asigna permisos; no verifica por sí solo la identidad externa.",
+      "El caso no crea una contraseña local propia del portal.",
+      "La autenticación se delega en el proveedor de identidad externo.",
+      "No se ha especificado una comprobación biométrica como único mecanismo."
+    ]
   },
   {
     "id": "DWCS-R20-U3-044",
@@ -4957,7 +5671,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Un **hash de contraseña** permite comprobarla sin guardar ni descifrar su texto original.\nLa **sal aleatoria** hace que la misma contraseña normalmente produzca resultados distintos y dificulta precálculos reutilizables.\npassword_hash genera la sal y conserva la información necesaria en el hash; el algoritmo añade coste de comprobación.",
     "section": "4. Autenticación de usuarios",
     "reference": "PDF original UD3, págs. 28-30",
     "sourcePage": 28,
@@ -4975,7 +5689,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$h1 = password_hash('demo123', PASSWORD_BCRYPT);\n$h2 = password_hash('demo123', PASSWORD_BCRYPT);\nvar_dump(password_verify('demo123', $h1));\nvar_dump(password_verify('demo123', $h2));",
-    "check": "",
+    "check": "Los hashes normalmente **no coinciden como cadenas** debido a las sales aleatorias.\nLas dos llamadas a **password_verify devuelven true**, utilizando la información incluida en cada hash.",
     "section": "4. Autenticación de usuarios",
     "reference": "PDF original UD3, págs. 28-30",
     "sourcePage": 28,
@@ -5006,7 +5720,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4. Autenticación de usuarios",
     "reference": "PDF original UD3, págs. 28-29",
     "sourcePage": 28,
-    "conceptGroup": "DWCS-U3-hash-compare"
+    "conceptGroup": "DWCS-U3-hash-compare",
+    "optionFeedback": [
+      "El texto de la contraseña no coincide directamente con su hash.",
+      "Un hash de contraseña no se utiliza como cifrado reversible.",
+      "Una sal aleatoria nueva produce normalmente otra cadena, aunque la contraseña sea igual.",
+      "password_verify comprueba el dato introducido utilizando el hash almacenado."
+    ]
   },
   {
     "id": "DWCS-R20-U3-046",
@@ -5020,7 +5740,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Una nueva llamada genera normalmente una **sal diferente**, por lo que comparar las cadenas no valida correctamente la contraseña.\nSe recupera el hash almacenado y se utiliza **password_verify** con la contraseña introducida.",
     "section": "4. Autenticación de usuarios",
     "reference": "PDF original UD3, pág. 29",
     "sourcePage": 29,
@@ -5038,7 +5758,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "El formato bcrypt incluye **algoritmo, coste y sal**, además del resultado derivado.\npassword_verify utiliza esos datos para comprobar la contraseña; no descifra el hash ni compara un hash con una sal nueva.",
     "section": "4. Autenticación de usuarios",
     "reference": "PDF original UD3, pág. 29",
     "sourcePage": 29,
@@ -5058,7 +5778,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nif ($usuarioIntroducido === $usuarioRegistrado &&\n    password_verify($passwordIntroducida, $hash)) {\n    $_SESSION['usuario'] = $usuarioRegistrado;\n    echo 'Correcto';\n} else {\n    echo 'Credenciales incorrectas';\n}",
-    "check": "",
+    "check": "Se ejecuta **else** y se muestra **Credenciales incorrectas**.\nLa primera condición es falsa: el cortocircuito de && evita evaluar la verificación de contraseña y no se guarda un usuario autenticado.",
     "section": "4.1. Ejemplo simplificado de autenticación",
     "reference": "PDF original UD3, págs. 31-33",
     "sourcePage": 31,
@@ -5121,7 +5841,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**usuarios.php centraliza la búsqueda** y aísla el acceso a los datos.\nCambiar JSON por una base de datos puede resolverse manteniendo la interfaz de búsqueda, reduciendo cambios en formularios y autenticación.",
     "section": "4.2. Aplicación de ejemplo: autenticación de usuarios en PHP",
     "reference": "PDF original UD3, pág. 34",
     "sourcePage": 34,
@@ -5139,7 +5859,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "La **sesión** permite que el mensaje sobreviva a la redirección.\nSe elimina solo la clave del mensaje tras mostrarlo para que no se repita en cargas posteriores; no se cierra toda la sesión.",
     "section": "4.3. login.php",
     "reference": "PDF original UD3, pág. 35",
     "sourcePage": 35,
@@ -5157,7 +5877,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nfunction buscar($nombre) {\n    $datos = file_get_contents('usuarios.json');\n    $usuarios = json_decode($datos, true);\n    foreach ($usuarios as $usuario) {\n        if ($usuario['usuario'] === $nombre) {\n            return $usuario;\n        }\n    }\n    return null;\n}",
-    "check": "",
+    "check": "Si no encuentra el usuario, **buscar devuelve null**.\nEl segundo argumento **true** hace convertir objetos JSON en arrays asociativos.\nSi encuentra una coincidencia, devuelve esa entrada y termina la función antes del return null.",
     "section": "4.3. Acceso a los datos: usuarios.php",
     "reference": "PDF original UD3, pág. 36",
     "sourcePage": 36,
@@ -5176,7 +5896,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "La validación HTML se puede eludir modificando o enviando una petición directamente.\nEl servidor comprueba **método POST, existencia y tipo cadena** de los campos antes de buscar y verificar la contraseña.",
     "section": "4.4. Validación de usuario",
     "reference": "PDF original UD3, págs. 37-40",
     "sourcePage": 37,
@@ -5194,7 +5914,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\n$usuario = getUsuarioByUserName($username);\nif ($usuario !== null && password_verify($password, $usuario['password'])) {\n    echo 'Acceso correcto';\n} else {\n    echo 'Credenciales incorrectas';\n}",
-    "check": "",
+    "check": "Si el usuario es null, el **cortocircuito de &&** evita consultar su clave password y llamar a password_verify.\nSe ejecuta else y aparece **Credenciales incorrectas**.",
     "section": "4.4. Validación de usuario",
     "reference": "PDF original UD3, págs. 38-40",
     "sourcePage": 38,
@@ -5213,7 +5933,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Se conserva la **identidad necesaria**: identificador, nombre y rol cuando corresponda.\nNo se guarda la **contraseña**: ya se verificó y no es necesaria para identificar la sesión en cada petición.",
     "section": "4.4. Validación de usuario",
     "reference": "PDF original UD3, págs. 40-41",
     "sourcePage": 40,
@@ -5231,7 +5951,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nsession_start();\nif (!isset($_SESSION['id_usuario'])) {\n    header('Location: login.php');\n    exit;\n}\n?>\n<h1>Zona privada</h1>",
-    "check": "",
+    "check": "Recupera la sesión y comprueba si existe **id_usuario**.\nSi falta, redirige a **login.php** y exit impide generar la zona privada.\nLa comprobación se hace en el servidor, incluso si no se muestra el enlace al visitante.",
     "section": "4.5. Protección de páginas: privada.php",
     "reference": "PDF original UD3, págs. 42-44",
     "sourcePage": 42,
@@ -5250,7 +5970,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "Recuperar la sesión y **vaciar sus variables en memoria**.\n**Caducar la cookie** con el mismo nombre, ruta y dominio; session_get_cookie_params permite recuperar sus atributos.\n**session_destroy()** elimina los datos de esa sesión en el servidor; cada operación afecta a una parte distinta del estado.",
     "section": "4.6. Cierre de sesión",
     "reference": "PDF original UD3, págs. 44-47",
     "sourcePage": 44,
@@ -5268,7 +5988,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nsession_start();\nsession_destroy();\nheader('Location: login.php');\nexit;",
-    "check": "",
+    "check": "El fragmento destruye los **datos del servidor** y redirige.\nPara el cierre completo faltan vaciar las variables en memoria y **solicitar la eliminación de la cookie** con sus parámetros.",
     "section": "4.6. Cierre de sesión",
     "reference": "PDF original UD3, págs. 45-47",
     "sourcePage": 45,
@@ -5287,11 +6007,30 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**Autenticación** comprueba identidad y **autorización** decide las operaciones permitidas.\n**RBAC** asigna roles a usuarios y permisos a roles.\nLos permisos se comprueban en el servidor al acceder al recurso protegido.",
     "section": "5. Autorización y control de acceso",
     "reference": "PDF original UD3, págs. 48-49",
     "sourcePage": 48,
-    "conceptGroup": "DWCS-U3-rbac"
+    "conceptGroup": "DWCS-U3-rbac",
+    "comparison": {
+      "headers": [
+        "Concepto",
+        "Pregunta que responde",
+        "Ejemplo"
+      ],
+      "rows": [
+        [
+          "Autenticación",
+          "¿Quién eres?",
+          "Comprobar usuario y contraseña."
+        ],
+        [
+          "Autorización",
+          "¿Qué puedes hacer?",
+          "Permitir editar y denegar eliminar según el rol."
+        ]
+      ]
+    }
   },
   {
     "id": "DWCS-R20-U3-059",
@@ -5316,7 +6055,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "5. Autorización y control de acceso",
     "reference": "PDF original UD3, págs. 48-49",
     "sourcePage": 48,
-    "conceptGroup": "DWCS-U3-rbac"
+    "conceptGroup": "DWCS-U3-rbac",
+    "optionFeedback": [
+      "El rol del caso no permite eliminar, aunque la identidad esté comprobada.",
+      "Estar autenticada no concede todos los permisos.",
+      "Ocultar el botón no autoriza una petición enviada por otra vía.",
+      "Rechazar una operación no implica por sí solo que la autenticación haya dejado de ser válida."
+    ]
   },
   {
     "id": "DWCS-R20-U3-060",
@@ -5330,7 +6075,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nsession_start();\nif (!isset($_SESSION['id_usuario'])) {\n    header('Location: login.php');\n    exit;\n}\nif (($_SESSION['rol'] ?? '') !== 'admin') {\n    header('Location: privada.php');\n    exit;\n}\necho 'Administración';",
-    "check": "",
+    "check": "session_start recupera la sesión: **id_usuario existe** y supera la primera comprobación.\nEl rol usuario no es admin: redirige a **privada.php** y finaliza sin mostrar Administración.\nLa primera condición comprueba autenticación y la segunda autorización por rol.",
     "section": "5. Autorización y control de acceso",
     "reference": "PDF original UD3, págs. 48-49",
     "sourcePage": 48,
@@ -5349,7 +6094,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "",
-    "check": "",
+    "check": "**HTTP sin estado** no recuerda automáticamente preferencias ni cesta.\nUna **cookie** puede recordar el idioma en el cliente.\nLa **sesión** conserva la cesta en el servidor y el navegador transporta su SID; no se confían importes críticos a valores manipulables del cliente.",
     "section": "3. Uso de sesiones en PHP",
     "reference": "PDF original UD3, págs. 16-17",
     "sourcePage": 16,
@@ -5378,7 +6123,13 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "2. Cookies en PHP",
     "reference": "PDF original UD3, pág. 4",
     "sourcePage": 4,
-    "conceptGroup": "DWCS-U3-cookie-cycle"
+    "conceptGroup": "DWCS-U3-cookie-cycle",
+    "optionFeedback": [
+      "setcookie prepara una cabecera de respuesta; no añade automáticamente el valor a $_COOKIE.",
+      "Set-Cookie sale del servidor y no es una cookie recibida en esa misma petición.",
+      "PHP consulta las cookies que llegan en la nueva petición compatible.",
+      "No hace falta reiniciar el servidor: hace falta otra petición que incluya la cookie."
+    ]
   },
   {
     "id": "DWCS-R20-U3-074",
@@ -5406,7 +6157,14 @@ export const DWCS_QUESTIONS: Question[] = [
     "section": "4. Autenticación de usuarios",
     "reference": "PDF original UD3, pág. 27",
     "sourcePage": 27,
-    "conceptGroup": "DWCS-U3-auth-mechanisms"
+    "conceptGroup": "DWCS-U3-auth-mechanisms",
+    "optionFeedback": [
+      "El certificado se usa para acreditar identidad mediante su mecanismo de autenticación.",
+      "Asignar permisos a roles pertenece a la autorización.",
+      "Contrastar la contraseña permite verificar la identidad.",
+      "La mera existencia de una sesión puede corresponder a un visitante anónimo.",
+      "La huella es un mecanismo biométrico de autenticación."
+    ]
   },
   {
     "id": "DWCS-R20-U3-075",
@@ -5420,7 +6178,7 @@ export const DWCS_QUESTIONS: Question[] = [
     "options": [],
     "correct": [],
     "code": "<?php\nsession_start();\nunset($_SESSION['cesta']);",
-    "check": "",
+    "check": "Se elimina **cesta**, pero **usuario e idioma** conservan sus valores.\nLa sesión y su identificador continúan; unset de una clave no equivale a destruir toda la sesión.",
     "section": "3.1. Eliminación de variables y destrucción de sesiones",
     "reference": "PDF original UD3, págs. 23-24",
     "sourcePage": 23,

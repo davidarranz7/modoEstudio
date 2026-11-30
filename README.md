@@ -1,33 +1,58 @@
-# ESTUDIO 20.2 — Contorno Servidor (teoría)
+# ESTUDIO
 
-Esta versión contiene 253 preguntas teóricas de Desenvolvemento Web Contorno Servidor (UD1, UD2 y UD3), además de las 207 preguntas de Despregamento de la versión 19.0, conservadas byte a byte. No se recupera el banco antiguo de DWCS ni se añaden prácticas de escritura. El laboratorio PHP se conserva internamente para una futura ampliación.
+Preparación local del examen teórico de Despregamento (207 preguntas, UD1 y UD2) y Desenvolvemento Web Contorno Servidor (253 preguntas, UD1, UD2 y UD3).
 
-## Desarrollo en Windows
+## Arrancar
 
-```bash
+Usa Node 22 o una versión compatible. Ejecuta desde esta carpeta:
+
+```powershell
 npm ci
-npm run check
 npm start
 ```
 
-Abre http://localhost:4200. Utiliza Node 22. El ZIP no contiene node_modules, para instalar dependencias compatibles con el equipo.
+Abre http://localhost:4200. Detén el servidor con Ctrl+C antes de volver a instalar dependencias; Windows no puede sustituir esbuild.exe mientras está abierto.
 
-## Publicación estática
+## Estudiar
 
-```bash
+- **Estudiar:** responde antes de consultar la explicación y valora las ideas que te faltaban.
+- **Simular examen:** revisa y cambia respuestas con Anterior; las soluciones aparecen después de entregar.
+- **Repasar preguntas no superadas:** vuelve a practicar con explicación. Las respuestas escritas pendientes dejan la nota provisional hasta autoevaluarlas.
+
+Las elecciones, relaciones y borradores se conservan al retroceder y al reabrir la aplicación. Cada pregunta cuenta una sola vez. El repaso prioriza fallos, respuestas incompletas y conceptos nuevos manteniendo variedad. El modo oscuro se cambia desde Inicio o Ajustes.
+
+Al corregir, las 308 preguntas abiertas muestran entre dos y cuatro ideas esenciales para autoevaluarse. Los 107 test explican cada opción; las comparaciones y el glosario ayudan a estudiar el razonamiento. Las salidas de código se consultan después de responder, con vista aislada cuando contienen HTML.
+
+Los intentos anteriores conservan el enunciado y las opciones que se respondieron cuando una revisión cambia su significado. Los nuevos intentos utilizan el banco revisado.
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| src/app/core | Selección, corrección, progreso y datos de la aplicación |
+| src/app/data | Los dos bancos vigentes; sus identificadores se conservan |
+| src/app/features | Pantallas que se utilizan actualmente |
+| src/app/shared | Componentes compartidos, incluidos los bloques de código de lectura |
+| src/styles | Estilos actuales: base, páginas, componentes y flujo de estudio |
+| public/apuntes | PDF actuales y el archivo original de clase |
+| public/temario | Las imágenes utilizadas por las preguntas vigentes |
+| public/fonts e icons | Fuentes con sus licencias e iconos de la aplicación |
+| tools/checks | Validaciones del banco, las soluciones, la selección y la persistencia |
+| tools/lib y baselines | Utilidades de pruebas y referencias de los recursos conservados |
+| docs | Revisión didáctica del banco, pendiente de decidir cambios |
+
+node_modules contiene las dependencias instaladas. Las cachés y archivos temporales se guardan en node_modules/.cache. dist/modo-estudio/browser se genera al compilar; no contiene fuentes editables.
+
+## Comprobar
+
+```powershell
+npm run check
 npm run build
+npm run test:study
+# Comprobar también el motor de Safari:
+npm run test:study -- --webkit
 ```
 
-Publica `dist/modo-estudio/browser` mediante HTTPS, con la reescritura habitual de rutas Angular a index.html. En iPhone, abre el sitio publicado y utiliza Compartir → Añadir a pantalla de inicio. No requiere Docker ni un servidor PHP.
+La aplicación conserva el progreso local, favoritas, reportes e intentos actuales. Las respuestas abiertas se valoran por su razonamiento; no se comparan automáticamente con el texto de una solución. Los PDF se mantienen sin modificar.
 
-## Contenido y datos
-
-- `BANCO_DESPREGAMENTO_R19.md`: preguntas y soluciones completas, con referencias y rutas a las imágenes incluidas.
-- `MATRIZ_COBERTURA.md`: cobertura de los apartados.
-- `INFORME_R19.md`: pruebas, cambios y limitaciones.
-- `BANCO_DWCS_R20_2.md`: banco vigente completo; `INFORME_R20_2.md`: cambios y pruebas; `GUIA_EXAMEN_DWCS_R20_1.md`: prioridades de evaluación. Los documentos R20 y guías anteriores son históricos.
-- Los cinco PDF originales están en `public/apuntes`.
-- Inicio, asignaturas, favoritas, reportes y examen sobre 10 mantienen la interfaz anterior. La corrección de respuestas abiertas sigue siendo manual.
-- Se conservan las claves de almacenamiento de la R19: el progreso de Despregamento, sus favoritas, sus reportes y un examen en curso de esa versión no se reinician. El nuevo banco DWCS utiliza identificadores R20 y no importa preguntas antiguas de R17/R18.
-
-Los informes y scripts de versiones anteriores se mantienen únicamente como documentación histórica. Las comprobaciones activas son las de `npm run check`. Esta versión no incluye nuevos ejercicios de escritura de comandos ni un simulador Linux.
+El informe de [revisión del banco](docs/revision-banco.md) describe las mejoras aplicadas y la verificación realizada. La versión vigente se centra en teoría; las vistas HTML representan los resultados de referencia de los ejemplos.

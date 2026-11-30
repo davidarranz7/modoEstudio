@@ -8,12 +8,13 @@
       <button type="button" class="outline-button wide" (click)="study.abandon();router.navigateByUrl('/inicio')">Volver a Inicio</button>
     </main>
   }@else if(study.current();as card){
-    <div class="study-shell">
+    <div class="study-shell theory-study">
       <header class="study-header"><button class="icon-button" type="button" (click)="goHome()" aria-label="Salir y guardar"><app-icon name="close"/></button>
         <div><strong>{{position()}} <span>/ {{total()}}</span></strong><div class="study-track"><i [style.width.%]="progressPct()"></i></div></div>
         <button class="icon-button" type="button" (click)="togglePause()" aria-label="Pausar"><app-icon name="pause"/></button>
       </header>
       <main class="study-main"><div class="card-label"><span>{{findSubject(card.subjectId)?.shortName}} · Tema {{card.unit}} · {{themeName(card.subjectId,card.unit)}}</span><small>{{card.level==='medio'?'MEDIA':'ALTA'}} · {{card.format==='true-false'?'Verdadero / falso':card.format==='fill'?'Completar':card.format==='fix-code'?'Corregir código':card.kind==='code'?(card.subjectId==='dwcs'?'Interpretar código':'Interpretar configuración'):typeNames[card.kind]}}</small></div>
+        <app-previous-answers/>
         <article class="flashcard">
           <div class="question-context-head"><p class="context">Pregunta basada en el PDF de la unidad</p><button class="question-favorite" type="button" (click)="study.toggleStar(card.id)" [attr.aria-label]="study.record(card.id).starred?'Quitar favorita':'Guardar favorita'">{{study.record(card.id).starred?'★':'☆'}}</button></div>
           <app-question-report [questionId]="card.id"/>
@@ -21,7 +22,7 @@
           @if(card.scenario){<section class="case-context"><span class="case-kicker">CONTEXTO DEL EJERCICIO</span><p>{{card.scenario}}</p></section>}
           <h1>{{card.prompt}}</h1>
           @if(card.image){<figure class="question-image"><button type="button" (click)="imageOpen.set(true)" aria-label="Ampliar imagen del temario"><img [src]="'/temario/'+card.image" [alt]="card.imageCaption||'Imagen del material de clase'" loading="lazy"/></button><figcaption>{{card.imageCaption||'Imagen del material de clase'}} · Pulsa para ampliar</figcaption></figure>}
-          @if(card.code){<pre class="question-code"><code>{{card.code}}</code></pre>}
+          @if(card.code){<app-code-snippet [code]="card.code" [language]="codeLanguage(card)" label="Código de la pregunta" hint="Razona su funcionamiento antes de consultar la explicación."/>}
           @if(card.hints?.length && !session.revealed && !session.config.strict){
             <section class="study-hints">
               <strong>Ayudas progresivas (opcional)</strong>
@@ -31,7 +32,7 @@
           }
           @if(card.kind==='match' && card.pairs;as pairs){
             <p class="question-instruction">Relaciona cada concepto con su definición.</p>
-            @for(pair of pairs;track pair.left){<label class="match-row"><strong>{{pair.left}}</strong><select [disabled]="session.revealed" [value]="session.matched?.[pair.left]??''" (change)="study.chooseMatch(pair.left,$any($event.target).value)"><option value="">Elegir definición</option>@for(right of matchOptions(card);track right){<option [value]="right">{{right}}</option>}</select></label>}
+            @for(pair of matchRows();track pair.key){<label class="match-row"><strong>{{pair.left}}</strong><select [disabled]="session.revealed" (change)="study.chooseMatch(pair.left,$any($event.target).value,card.id)"><option value="" [selected]="!session.matched?.[pair.left]">Elegir definición</option>@for(right of matchOptions(card);track right){<option [value]="right" [selected]="session.matched?.[pair.left]===right">{{right}}</option>}</select></label>}
           }
           @if(card.kind==='order' && card.sequence){
             <p class="question-instruction">Ordena las fases usando las flechas.</p>
@@ -55,11 +56,9 @@
                   @for(index of card.correct;track index){<p>{{'ABCDEFGH'[index]}}. {{card.options[index]}}</p>}
                 </div>
               }
-              @if(card.kind==='match'&&card.pairs){<p class="answer-subhead">Relaciones correctas</p>@for(pair of card.pairs;track pair.left){<p>{{pair.left}} → {{pair.right}}</p>}}
+              @if(card.kind==='match'&&card.pairs){<p class="answer-subhead">Relaciones correctas</p>@for(pair of card.pairs;track pair.left){<p><strong>{{pair.left}}</strong> — {{session.matched?.[pair.left]===pair.right?'Correcta':'Incorrecta'}}</p>@if(session.matched?.[pair.left]!==pair.right){<p>Tu elección: {{session.matched?.[pair.left]||'Sin elegir'}}</p>}<p>Solución: {{pair.right}}</p>}}
               @if(card.kind==='order'&&card.sequence){<p class="answer-subhead">Orden correcto</p>@for(step of card.sequence;track step){<p>{{$index+1}}. {{step}}</p>}}
-              @if(card.subjectId==='dwcs' && card.expectedOutput!==undefined){<div class="expected-output-answer"><strong>Salida o resultado de la ejecución</strong><pre>{{card.expectedOutput}}</pre></div>}
-              @if((card.subjectId==='dwcs' || card.subjectId==='despregamento') && card.codeTask!=='write'){<app-dwcs-solution [solution]="card.solution"/>}@else{<p class="answer-text">{{card.solution}}</p>}
-              @if(card.check){<p class="small-muted">Criterios para corregir tu respuesta: {{card.check}}</p>}
+              @if((card.subjectId==='dwcs' || card.subjectId==='despregamento') && card.codeTask!=='write'){<app-dwcs-solution [solution]="card.solution" [question]="card"/>}@else{<p class="answer-text">{{card.solution}}</p>}
               @if(session.graded){<p class="small-muted">Puntuación: {{questionScore().toFixed(2)}} / 1</p>}
               <app-question-source [question]="card"/>
               @if(session.draft){<div class="own-draft"><strong>Tu respuesta</strong><pre>{{session.draft}}</pre></div>}
@@ -69,14 +68,16 @@
         </article>
       </main>
       <footer class="study-actions">
+        <div class="study-navigation"><button type="button" class="study-previous" [disabled]="!study.canGoPrevious()" (click)="previous()">← Anterior</button><span>{{session.config.strict?'Simulacro · soluciones al entregar':'Estudio · explicación en cada pregunta'}}</span></div>
         @if(!session.revealed){
-          <p>{{session.config.strict?'Modo examen: las soluciones aparecen al finalizar.':'Responde con calma. Puedes guardar y continuar más tarde.'}}</p>
-          <button class="primary-button wide" type="button" [disabled]="(card.kind==='single'||card.kind==='multi')&&!session.selected.length || (card.kind==='match' && !session.matched)" (click)="revealAnswer()">{{session.config.strict?'Guardar respuesta y continuar':['single','multi','match','order'].includes(card.kind)?'Comprobar respuesta':'Ver solución'}}</button>
-          <button class="study-skip" type="button" (click)="skip()">Omitir esta pregunta</button>
+          <p>{{session.config.strict?'Puedes volver atrás y cambiar respuestas antes de entregar.':'Intenta responder antes de consultar la explicación. Puedes guardar y continuar más tarde.'}}</p>
+          <button class="primary-button wide" type="button" [disabled]="(card.kind==='single'||card.kind==='multi')&&!session.selected.length || (card.kind==='match' && !allMatched(card))" (click)="revealAnswer()">{{session.config.strict?(position()===total()?'Entregar examen':'Guardar y siguiente'):['single','multi','match','order'].includes(card.kind)?'Comprobar respuesta':'Ver solución'}}</button>
+          <button class="study-skip" type="button" (click)="skip()">{{session.config.strict?(position()===total()?'Dejar en blanco y entregar':'Dejar en blanco y siguiente'):'Omitir esta pregunta'}}</button>
         }@else if(!session.graded){
-          <p>Compara tu respuesta con la solución. Puedes puntuarla o continuar sin corregir.</p><div class="rating-row">
-            <button type="button" class="bad" (click)="grade('bad')">Incorrecta</button>
-            <button type="button" class="good" (click)="grade('good')">Correcta</button>
+          <p>Compara las ideas y el razonamiento. No hace falta repetir literalmente la solución.</p><div class="rating-row">
+            <button type="button" class="bad" (click)="grade('bad')"><strong>No lo sabía</strong></button>
+            <button type="button" class="regular" (click)="grade('medium')"><strong>Incompleta</strong></button>
+            <button type="button" class="good" (click)="grade('good')"><strong>Bien explicada</strong></button>
           </div><button class="text-button" type="button" (click)="next()">Continuar sin puntuar</button>
         }@else{
           <p>{{session.lastGrade==='good'?'¡Buen trabajo!':'Repasa la explicación para mejorar'}}</p>

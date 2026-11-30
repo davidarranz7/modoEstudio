@@ -1,3 +1,5 @@
+import {CodeSnippetComponent} from '../../shared/code-snippet.component';
+import {questionCodeLanguage} from '../../core/solution-format';
 import { DwcsSolutionComponent } from '../../shared/dwcs-solution.component';
 import { QuestionReportComponent } from '../../shared/question-report.component';
 import { QuestionSourceComponent } from '../../shared/question-source.component';
@@ -17,11 +19,12 @@ import { selectQuestions } from '../../core/question-selection';
 @Component({
  selector: 'app-library',
  standalone: true,
- imports: [DwcsSolutionComponent,ImageViewerComponent,QuestionSourceComponent,QuestionReportComponent,IconComponent, HeaderComponent],
+ imports: [CodeSnippetComponent,DwcsSolutionComponent,ImageViewerComponent,QuestionSourceComponent,QuestionReportComponent,IconComponent, HeaderComponent],
  templateUrl: './library.component.html',
  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LibraryComponent {
+  readonly codeLanguage=questionCodeLanguage;
  readonly study = inject(StudyService);
  readonly catalog = inject(CatalogService);
  private readonly router = inject(Router);
@@ -145,7 +148,7 @@ export class LibraryComponent {
    archivosIniciales: q.starterFiles ?? null,
    entradaEjemplo: q.exampleInput ?? null,
    salidaEjemplo: q.exampleOutput ?? null,
-   salidaReal: q.expectedOutput ?? null,
+   salidaEsperada: q.expectedOutput ?? null,
    solucion: q.solution,
    criterios: q.check,
    imagen: q.image ?? null,
@@ -168,7 +171,7 @@ export class LibraryComponent {
     q.options.length ? `Opciones:\n${q.options.map((o,j) => `${j+1}. ${o}`).join('\n')}` : '',
     q.correct.length ? `Opciones correctas (índices 1..N): ${q.correct.map(x=>x+1).join(', ')}` : '',
     format('codigo','Código'), format('archivosIniciales','Archivos iniciales'), format('relaciones','Relaciones'), format('secuencia','Pasos'), format('entradaEjemplo','Entrada'),
-    format('salidaEjemplo','Ejemplo de salida'), format('salidaReal','Salida del programa'),
+    format('salidaEjemplo','Ejemplo de salida'), format('salidaEsperada','Salida esperada'),
     format('solucion','Solución guardada'), format('criterios','Criterios'),
     format('imagen','Imagen'), format('motivos','Marca'), format('observacion','Tu observación')
    ].filter(Boolean).join('\n');
